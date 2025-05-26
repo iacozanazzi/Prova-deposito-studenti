@@ -82,7 +82,7 @@ const Index = () => {
                 <Lock className="w-8 h-8 text-green-600" />
               </div>
               <h3 className="text-xl font-semibold mb-3">🔒 Sicurezza e affidabilità</h3>
-              <p className="text-gray-600">Le tue scatole saranno conservate in un magazzino custodito e asciutto.</p>
+              <p className="text-gray-600 my-[41px]">Le tue scatole saranno conservate in un magazzino custodito e asciutto.</p>
             </div>
           </div>
         </div>
