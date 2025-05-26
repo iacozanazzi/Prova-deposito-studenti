@@ -1,49 +1,39 @@
-
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { BookingModal } from "@/components/BookingModal";
 import { Package, MapPin, Calendar, Shield, Truck, Clock, DollarSign, Lock, Check, X } from "lucide-react";
-
 const Index = () => {
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [selectedPackage, setSelectedPackage] = useState<string | null>(null);
-
-  const packages = [
-    {
-      id: 'small',
-      name: 'Small',
-      dimensions: '40 x 30 x 30 cm',
-      volume: '~35 litri',
-      description: 'Libri, quaderni, vestiti leggeri',
-      price: 19
-    },
-    {
-      id: 'medium',
-      name: 'Medium',
-      dimensions: '60 x 40 x 40 cm',
-      volume: '~96 litri',
-      description: 'Pentole, vestiti, lenzuola, oggetti misti',
-      price: 29,
-      popular: true
-    },
-    {
-      id: 'large',
-      name: 'Large',
-      dimensions: '80 x 50 x 40 cm',
-      volume: '~160 litri',
-      description: 'Coperte, piccoli elettrodomestici, zaini',
-      price: 39
-    }
-  ];
-
+  const packages = [{
+    id: 'small',
+    name: 'Small',
+    dimensions: '40 x 30 x 30 cm',
+    volume: '~35 litri',
+    description: 'Libri, quaderni, vestiti leggeri',
+    price: 19
+  }, {
+    id: 'medium',
+    name: 'Medium',
+    dimensions: '60 x 40 x 40 cm',
+    volume: '~96 litri',
+    description: 'Pentole, vestiti, lenzuola, oggetti misti',
+    price: 29,
+    popular: true
+  }, {
+    id: 'large',
+    name: 'Large',
+    dimensions: '80 x 50 x 40 cm',
+    volume: '~160 litri',
+    description: 'Coperte, piccoli elettrodomestici, zaini',
+    price: 39
+  }];
   const handleBookNow = (packageId: string) => {
     setSelectedPackage(packageId);
     setIsBookingOpen(true);
   };
-
-  return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-orange-50">
+  return <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-orange-50">
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-gradient-to-r from-blue-600 to-indigo-700 text-white">
         <div className="absolute inset-0 bg-black/10"></div>
@@ -56,11 +46,7 @@ const Index = () => {
             <p className="text-xl lg:text-2xl mb-8 text-blue-100 max-w-4xl mx-auto">
               Impacchetta le tue cose, noi veniamo a prenderle, le custodiamo nel nostro deposito tutta l'estate e a Settembre te le riportiamo!
             </p>
-            <Button 
-              size="lg" 
-              className="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-8 py-4 text-lg rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 mb-4"
-              onClick={() => setIsBookingOpen(true)}
-            >
+            <Button size="lg" className="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-8 py-4 text-lg rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 mb-4" onClick={() => setIsBookingOpen(true)}>
               👉 Prenota ora, paga dopo
             </Button>
             <div className="text-sm text-orange-200">
@@ -82,7 +68,7 @@ const Index = () => {
                 <Clock className="w-8 h-8 text-blue-600" />
               </div>
               <h3 className="text-xl font-semibold mb-3">🕒 30 secondi e hai risolto tutto</h3>
-              <p className="text-gray-600">Prenota online, impacchetta e ci pensiamo noi. Non devi andare alle poste, fare la fila e perdere metà giornata.</p>
+              <p className="text-gray-600">Prenota online, impacchetta e ci pensiamo noi. Non devi perdere tempo con le poste.</p>
             </div>
             <div className="text-center p-6">
               <div className="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
@@ -219,18 +205,10 @@ const Index = () => {
           </div>
           
           <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-            {packages.map((pkg) => (
-              <Card 
-                key={pkg.id}
-                className={`relative overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 ${
-                  pkg.popular ? 'border-2 border-orange-500 shadow-lg' : 'border hover:border-blue-300'
-                }`}
-              >
-                {pkg.popular && (
-                  <div className="absolute top-0 right-0 bg-orange-500 text-white px-3 py-1 text-sm font-semibold rounded-bl-lg">
+            {packages.map(pkg => <Card key={pkg.id} className={`relative overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 ${pkg.popular ? 'border-2 border-orange-500 shadow-lg' : 'border hover:border-blue-300'}`}>
+                {pkg.popular && <div className="absolute top-0 right-0 bg-orange-500 text-white px-3 py-1 text-sm font-semibold rounded-bl-lg">
                     Più scelto
-                  </div>
-                )}
+                  </div>}
                 <CardHeader className="text-center pb-4">
                   <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
                     <Package className="w-8 h-8 text-blue-600" />
@@ -253,19 +231,11 @@ const Index = () => {
                       {pkg.description}
                     </div>
                   </div>
-                  <Button 
-                    className={`w-full ${
-                      pkg.popular 
-                        ? 'bg-orange-500 hover:bg-orange-600' 
-                        : 'bg-blue-600 hover:bg-blue-700'
-                    } transition-colors duration-200`}
-                    onClick={() => handleBookNow(pkg.id)}
-                  >
+                  <Button className={`w-full ${pkg.popular ? 'bg-orange-500 hover:bg-orange-600' : 'bg-blue-600 hover:bg-blue-700'} transition-colors duration-200`} onClick={() => handleBookNow(pkg.id)}>
                     Scegli {pkg.name}
                   </Button>
                 </CardContent>
-              </Card>
-            ))}
+              </Card>)}
           </div>
         </div>
       </section>
@@ -279,11 +249,7 @@ const Index = () => {
           <p className="text-xl mb-8 text-blue-100">
             Posti limitati disponibili. Non aspettare, prenota ora il tuo deposito estivo!
           </p>
-          <Button 
-            size="lg"
-            className="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-8 py-4 text-lg rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
-            onClick={() => setIsBookingOpen(true)}
-          >
+          <Button size="lg" className="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-8 py-4 text-lg rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105" onClick={() => setIsBookingOpen(true)}>
             👉 Prenota ora, paga dopo
           </Button>
         </div>
@@ -306,14 +272,7 @@ const Index = () => {
         </div>
       </footer>
 
-      <BookingModal 
-        isOpen={isBookingOpen}
-        onClose={() => setIsBookingOpen(false)}
-        packages={packages}
-        initialPackage={selectedPackage}
-      />
-    </div>
-  );
+      <BookingModal isOpen={isBookingOpen} onClose={() => setIsBookingOpen(false)} packages={packages} initialPackage={selectedPackage} />
+    </div>;
 };
-
 export default Index;
