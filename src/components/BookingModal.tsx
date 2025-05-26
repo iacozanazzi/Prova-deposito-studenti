@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { MapPin, Calendar, Package, ArrowLeft, ArrowRight } from "lucide-react";
+import { MapPin, Calendar, Package, ArrowLeft, ArrowRight, Plus, Minus } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 interface BookingModalProps {
@@ -26,8 +26,10 @@ interface BookingModalProps {
 
 export const BookingModal = ({ isOpen, onClose, packages, initialPackage }: BookingModalProps) => {
   const [step, setStep] = useState(1);
-  const [selectedPackage, setSelectedPackage] = useState(initialPackage || '');
   const [selectedLocation, setSelectedLocation] = useState('');
+  const [quantities, setQuantities] = useState<Record<string, number>>(
+    packages.reduce((acc, pkg) => ({ ...acc, [pkg.id]: initialPackage === pkg.id ? 1 : 0 }), {})
+  );
   const [formData, setFormData] = useState({
     nome: '',
     cognome: '',
@@ -42,15 +44,33 @@ export const BookingModal = ({ isOpen, onClose, packages, initialPackage }: Book
     { id: 'other', name: 'Altra località', date: 'Da concordare', extra: 6 }
   ];
 
-  const selectedPackageData = packages.find(pkg => pkg.id === selectedPackage);
-  const selectedLocationData = locations.find(loc => loc.id === selectedLocation);
-  const totalPrice = (selectedPackageData?.price || 0) + (selectedLocationData?.extra || 0);
+  const updateQuantity = (packageId: string, change: number) => {
+    setQuantities(prev => ({
+      ...prev,
+      [packageId]: Math.max(0, (prev[packageId] || 0) + change)
+    }));
+  };
+
+  const getTotalSelectedQuantity = () => {
+    return Object.values(quantities).reduce((sum, qty) => sum + qty, 0);
+  };
+
+  const getTotalPrice = () => {
+    const packageTotal = packages.reduce((sum, pkg) => {
+      return sum + (pkg.price * (quantities[pkg.id] || 0));
+    }, 0);
+    
+    const selectedLocationData = locations.find(loc => loc.id === selectedLocation);
+    const locationExtra = selectedLocationData?.extra || 0;
+    
+    return packageTotal + (getTotalSelectedQuantity() > 0 ? locationExtra : 0);
+  };
 
   const handleNext = () => {
-    if (step === 1 && !selectedPackage) {
+    if (step === 1 && getTotalSelectedQuantity() === 0) {
       toast({
-        title: "Seleziona un pacchetto",
-        description: "Devi selezionare una dimensione per continuare",
+        title: "Seleziona almeno una scatola",
+        description: "Devi selezionare almeno una scatola per continuare",
         variant: "destructive"
       });
       return;
@@ -87,7 +107,7 @@ export const BookingModal = ({ isOpen, onClose, packages, initialPackage }: Book
     
     // Reset form and close modal
     setStep(1);
-    setSelectedPackage('');
+    setQuantities(packages.reduce((acc, pkg) => ({ ...acc, [pkg.id]: 0 }), {}));
     setSelectedLocation('');
     setFormData({ nome: '', cognome: '', email: '', telefono: '' });
     onClose();
@@ -95,7 +115,7 @@ export const BookingModal = ({ isOpen, onClose, packages, initialPackage }: Book
 
   const handleClose = () => {
     setStep(1);
-    setSelectedPackage(initialPackage || '');
+    setQuantities(packages.reduce((acc, pkg) => ({ ...acc, [pkg.id]: initialPackage === pkg.id ? 1 : 0 }), {}));
     setSelectedLocation('');
     onClose();
   };
@@ -125,24 +145,23 @@ export const BookingModal = ({ isOpen, onClose, packages, initialPackage }: Book
           </div>
         </DialogHeader>
 
-        {/* Step 1: Package Selection */}
+        {/* Step 1: Package Selection with Quantities */}
         {step === 1 && (
           <div className="space-y-6">
             <div className="text-center">
-              <h3 className="text-lg font-semibold mb-2">Scegli la dimensione</h3>
-              <p className="text-gray-600">Seleziona il pacchetto più adatto alle tue esigenze</p>
+              <h3 className="text-lg font-semibold mb-2">Scegli le tue scatole</h3>
+              <p className="text-gray-600">Seleziona la quantità per ogni tipologia di scatola</p>
             </div>
             
             <div className="grid gap-4">
               {packages.map((pkg) => (
                 <Card
                   key={pkg.id}
-                  className={`cursor-pointer transition-all duration-200 ${
-                    selectedPackage === pkg.id
+                  className={`border transition-all duration-200 ${
+                    quantities[pkg.id] > 0
                       ? 'border-2 border-blue-500 bg-blue-50'
-                      : 'border hover:border-blue-300 hover:bg-gray-50'
+                      : 'hover:border-blue-300 hover:bg-gray-50'
                   }`}
-                  onClick={() => setSelectedPackage(pkg.id)}
                 >
                   <CardHeader className="pb-3">
                     <div className="flex justify-between items-start">
@@ -154,18 +173,68 @@ export const BookingModal = ({ isOpen, onClose, packages, initialPackage }: Book
                         </CardTitle>
                         <CardDescription>{pkg.dimensions} • {pkg.volume}</CardDescription>
                       </div>
-                      <div className="text-2xl font-bold text-blue-600">{pkg.price}€</div>
+                      <div className="text-right">
+                        <div className="text-2xl font-bold text-blue-600">{pkg.price}€</div>
+                        <div className="text-sm text-gray-500">per scatola</div>
+                      </div>
                     </div>
                   </CardHeader>
                   <CardContent className="pt-0">
-                    <p className="text-sm text-gray-600">{pkg.description}</p>
+                    <p className="text-sm text-gray-600 mb-4">{pkg.description}</p>
+                    
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm font-medium">Quantità:</span>
+                      <div className="flex items-center gap-3">
+                        <Button
+                          variant="outline"
+                          size="icon"
+                          className="h-8 w-8"
+                          onClick={() => updateQuantity(pkg.id, -1)}
+                          disabled={quantities[pkg.id] === 0}
+                        >
+                          <Minus className="w-4 h-4" />
+                        </Button>
+                        <span className="w-8 text-center font-semibold">
+                          {quantities[pkg.id] || 0}
+                        </span>
+                        <Button
+                          variant="outline"
+                          size="icon"
+                          className="h-8 w-8"
+                          onClick={() => updateQuantity(pkg.id, 1)}
+                        >
+                          <Plus className="w-4 h-4" />
+                        </Button>
+                      </div>
+                    </div>
+                    
+                    {quantities[pkg.id] > 0 && (
+                      <div className="mt-2 text-right">
+                        <span className="text-sm font-medium text-blue-600">
+                          Subtotale: {(pkg.price * quantities[pkg.id]).toFixed(0)}€
+                        </span>
+                      </div>
+                    )}
                   </CardContent>
                 </Card>
               ))}
             </div>
 
+            {getTotalSelectedQuantity() > 0 && (
+              <div className="bg-gray-50 p-4 rounded-lg">
+                <div className="flex justify-between items-center">
+                  <span className="font-medium">Totale scatole selezionate:</span>
+                  <span className="font-bold">{getTotalSelectedQuantity()}</span>
+                </div>
+                <div className="flex justify-between items-center mt-1">
+                  <span className="font-medium">Subtotale:</span>
+                  <span className="font-bold text-blue-600">{getTotalPrice()}€</span>
+                </div>
+              </div>
+            )}
+
             <div className="flex justify-end">
-              <Button onClick={handleNext} disabled={!selectedPackage}>
+              <Button onClick={handleNext} disabled={getTotalSelectedQuantity() === 0}>
                 Continua <ArrowRight className="w-4 h-4 ml-2" />
               </Button>
             </div>
@@ -177,7 +246,7 @@ export const BookingModal = ({ isOpen, onClose, packages, initialPackage }: Book
           <div className="space-y-6">
             <div className="text-center">
               <h3 className="text-lg font-semibold mb-2">Scegli il punto di ritiro</h3>
-              <p className="text-gray-600">Dove vuoi che ritiriamo i tuoi oggetti?</p>
+              <p className="text-gray-600">Dove vuoi che ritiriamo le tue scatole?</p>
             </div>
 
             <div className="grid gap-4">
@@ -237,18 +306,26 @@ export const BookingModal = ({ isOpen, onClose, packages, initialPackage }: Book
                 <CardTitle className="text-base">Riepilogo ordine</CardTitle>
               </CardHeader>
               <CardContent className="space-y-2">
-                <div className="flex justify-between text-sm">
-                  <span>Pacchetto {selectedPackageData?.name}</span>
-                  <span>{selectedPackageData?.price}€</span>
-                </div>
-                <div className="flex justify-between text-sm">
-                  <span>{selectedLocationData?.name}</span>
-                  <span>{selectedLocationData?.extra ? `+${selectedLocationData.extra}€` : 'Gratuito'}</span>
-                </div>
+                {packages.map((pkg) => {
+                  const qty = quantities[pkg.id];
+                  if (qty === 0) return null;
+                  return (
+                    <div key={pkg.id} className="flex justify-between text-sm">
+                      <span>{pkg.name} x{qty}</span>
+                      <span>{(pkg.price * qty)}€</span>
+                    </div>
+                  );
+                })}
+                {selectedLocation && locations.find(loc => loc.id === selectedLocation)?.extra && (
+                  <div className="flex justify-between text-sm">
+                    <span>{locations.find(loc => loc.id === selectedLocation)?.name}</span>
+                    <span>+{locations.find(loc => loc.id === selectedLocation)?.extra}€</span>
+                  </div>
+                )}
                 <hr />
                 <div className="flex justify-between font-semibold">
                   <span>Totale</span>
-                  <span>{totalPrice}€</span>
+                  <span>{getTotalPrice()}€</span>
                 </div>
               </CardContent>
             </Card>
