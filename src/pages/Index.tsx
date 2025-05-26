@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { BookingModal } from "@/components/BookingModal";
-import { Package, MapPin, Calendar, Shield, Truck } from "lucide-react";
+import { Package, MapPin, Calendar, Shield, Truck, Clock, DollarSign, Lock, Check, X } from "lucide-react";
 
 const Index = () => {
   const [isBookingOpen, setIsBookingOpen] = useState(false);
@@ -50,27 +50,27 @@ const Index = () => {
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-32">
           <div className="text-center">
             <h1 className="text-4xl lg:text-6xl font-bold mb-6 leading-tight">
-              Deposito<span className="text-orange-300">Studenti</span>
+              Svuota la tua stanza, <br />
+              <span className="text-orange-300">con zero stress</span>
             </h1>
-            <p className="text-xl lg:text-2xl mb-4 text-blue-100 max-w-3xl mx-auto">
-              Il tuo spazio sicuro per l'estate
-            </p>
-            <p className="text-lg mb-8 text-blue-200 max-w-2xl mx-auto">
-              Vai a casa per le vacanze estive senza preoccuparti dei tuoi oggetti. 
-              Li custodiamo noi per 2-3 mesi e te li restituiamo al tuo ritorno.
+            <p className="text-xl lg:text-2xl mb-8 text-blue-100 max-w-4xl mx-auto">
+              Impacchetta le tue cose, noi veniamo a prenderle, le custodiamo nel nostro deposito tutta l'estate e a Settembre te le riportiamo!
             </p>
             <Button 
               size="lg" 
-              className="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-8 py-4 text-lg rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+              className="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-8 py-4 text-lg rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 mb-4"
               onClick={() => setIsBookingOpen(true)}
             >
-              Prenota Ora
+              👉 Prenota ora, paga dopo
             </Button>
+            <div className="text-sm text-orange-200">
+              🟡 Pochi posti disponibili per Giugno
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Features Section */}
+      {/* Why Choose DepositoStudenti Section */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-3xl font-bold text-center mb-12 text-gray-900">
@@ -79,25 +79,129 @@ const Index = () => {
           <div className="grid md:grid-cols-3 gap-8">
             <div className="text-center p-6">
               <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Shield className="w-8 h-8 text-blue-600" />
+                <Clock className="w-8 h-8 text-blue-600" />
               </div>
-              <h3 className="text-xl font-semibold mb-3">Sicurezza Garantita</h3>
-              <p className="text-gray-600">I tuoi oggetti sono al sicuro nei nostri depositi controllati e assicurati</p>
+              <h3 className="text-xl font-semibold mb-3">🕒 30 secondi e hai risolto tutto</h3>
+              <p className="text-gray-600">Prenota online, impacchetta e ci pensiamo noi. Non devi andare alle poste, fare la fila e perdere metà giornata.</p>
             </div>
             <div className="text-center p-6">
               <div className="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Truck className="w-8 h-8 text-orange-600" />
+                <DollarSign className="w-8 h-8 text-orange-600" />
               </div>
-              <h3 className="text-xl font-semibold mb-3">Ritiro Gratuito</h3>
-              <p className="text-gray-600">Ritiriamo i tuoi oggetti direttamente nel campus universitario</p>
+              <h3 className="text-xl font-semibold mb-3">💸 Prezzi chiari, nessuna sorpresa</h3>
+              <p className="text-gray-600">A partire da 19 € per tutta l'estate, un bel risparmio rispetto a spedire tutte le tue cose!</p>
             </div>
             <div className="text-center p-6">
               <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Calendar className="w-8 h-8 text-green-600" />
+                <Lock className="w-8 h-8 text-green-600" />
               </div>
-              <h3 className="text-xl font-semibold mb-3">Flessibilità</h3>
-              <p className="text-gray-600">Custodiamo i tuoi oggetti per 2-3 mesi, perfetto per le vacanze estive</p>
+              <h3 className="text-xl font-semibold mb-3">🔒 Sicurezza e affidabilità</h3>
+              <p className="text-gray-600">Le tue scatole saranno conservate in un magazzino custodito e asciutto.</p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* How it Works Section */}
+      <section className="py-20 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+              🟦 Come funziona?
+            </h2>
+          </div>
+          
+          <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+            <Card className="text-center">
+              <CardHeader>
+                <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Package className="w-8 h-8 text-blue-600" />
+                </div>
+                <CardTitle className="text-xl">Prenota online</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-gray-600">Scegli il box (Small, Medium o Large) e indica dove ritirarlo.</p>
+              </CardContent>
+            </Card>
+
+            <Card className="text-center">
+              <CardHeader>
+                <div className="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Calendar className="w-8 h-8 text-orange-600" />
+                </div>
+                <CardTitle className="text-xl">Preparati al ritiro</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-gray-600">Il giorno del ritiro fatti trovare nella zona di ritiro con le tue scatole.</p>
+              </CardContent>
+            </Card>
+
+            <Card className="text-center">
+              <CardHeader>
+                <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Shield className="w-8 h-8 text-green-600" />
+                </div>
+                <CardTitle className="text-xl">Goditi l'estate</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-gray-600">Ci rivediamo a settembre, con tutto esattamente come l'hai lasciato.</p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* What You Can Leave Section */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+              🟦 Cosa puoi lasciare?
+            </h2>
+          </div>
+          
+          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            <Card className="bg-green-50 border-green-200">
+              <CardHeader>
+                <CardTitle className="text-xl text-green-800 flex items-center gap-2">
+                  <Check className="w-6 h-6" />
+                  Cosa puoi lasciare
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <div className="flex items-center gap-3">
+                  <Check className="w-5 h-5 text-green-600" />
+                  <span>Vestiti</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <Check className="w-5 h-5 text-green-600" />
+                  <span>Pentole e libri</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <Check className="w-5 h-5 text-green-600" />
+                  <span>Zaini, lenzuola, elettrodomestici piccoli</span>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-red-50 border-red-200">
+              <CardHeader>
+                <CardTitle className="text-xl text-red-800 flex items-center gap-2">
+                  <X className="w-6 h-6" />
+                  Cosa NON puoi lasciare
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <div className="flex items-center gap-3">
+                  <X className="w-5 h-5 text-red-600" />
+                  <span>Niente cibo, animali o oggetti illegali</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <X className="w-5 h-5 text-red-600" />
+                  <span>Niente gioielli o oggetti di valore</span>
+                </div>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </section>
@@ -180,7 +284,7 @@ const Index = () => {
             className="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-8 py-4 text-lg rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
             onClick={() => setIsBookingOpen(true)}
           >
-            Prenota Subito
+            👉 Prenota ora, paga dopo
           </Button>
         </div>
       </section>
