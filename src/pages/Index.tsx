@@ -49,9 +49,7 @@ const Index = () => {
             <Button size="lg" className="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-8 py-4 text-lg rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 mb-4" onClick={() => setIsBookingOpen(true)}>
               👉 Prenota ora, paga dopo
             </Button>
-            <div className="text-sm text-orange-200">
-              🟡 Pochi posti disponibili per Giugno
-            </div>
+            <div className="text-sm text-orange-200">Pochi posti disponibili per Giugno</div>
           </div>
         </div>
       </section>
@@ -67,21 +65,21 @@ const Index = () => {
               <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Clock className="w-8 h-8 text-blue-600" />
               </div>
-              <h3 className="text-xl font-semibold mb-3">🕒 30 secondi e hai risolto tutto</h3>
+              <h3 className="text-xl font-semibold mb-3">30 secondi e hai risolto tutto</h3>
               <p className="text-gray-600">Prenota online, impacchetta e ci pensiamo noi. Non devi perdere tempo con le poste.</p>
             </div>
             <div className="text-center p-6">
               <div className="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
                 <DollarSign className="w-8 h-8 text-orange-600" />
               </div>
-              <h3 className="text-xl font-semibold mb-3">💸 Prezzi chiari, nessuna sorpresa</h3>
+              <h3 className="text-xl font-semibold mb-3">Prezzi chiari, nessuna sorpresa</h3>
               <p className="text-gray-600">A partire da 19 € per tutta l'estate, un bel risparmio rispetto a spedire tutte le tue cose!</p>
             </div>
             <div className="text-center p-6">
               <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Lock className="w-8 h-8 text-green-600" />
               </div>
-              <h3 className="text-xl font-semibold mb-3">🔒 Sicurezza e affidabilità</h3>
+              <h3 className="text-xl font-semibold mb-3">Sicurezza e affidabilità</h3>
               <p className="text-gray-600 my-[41px]">Le tue scatole saranno conservate in un magazzino custodito e asciutto.</p>
             </div>
           </div>
@@ -92,9 +90,7 @@ const Index = () => {
       <section className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
-              🟦 Come funziona?
-            </h2>
+            <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">Come funziona?</h2>
           </div>
           
           <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
@@ -141,9 +137,7 @@ const Index = () => {
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
-              🟦 Cosa puoi lasciare?
-            </h2>
+            <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">Cosa puoi lasciare?</h2>
           </div>
           
           <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
