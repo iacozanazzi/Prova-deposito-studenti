@@ -1,92 +1,95 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    --background: 0 0% 100%; /* Bianco puro */
+    --foreground: 210 25% 18%; /* Blu notte per il testo */
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%; /* Bianco puro */
+    --card-foreground: 210 25% 18%; /* Blu notte */
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%; /* Bianco puro */
+    --popover-foreground: 210 25% 18%; /* Blu notte */
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 207 75% 57%; /* Blu acciaio chiaro */
+    --primary-foreground: 0 0% 100%; /* Bianco puro */
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 0 0% 96%; /* Grigio chiaro */
+    --secondary-foreground: 210 25% 18%; /* Blu notte */
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 0 0% 96%; /* Grigio chiaro */
+    --muted-foreground: 215 16% 47%; /* Grigio medio */
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 48 100% 67%; /* Giallo sole */
+    --accent-foreground: 210 25% 18%; /* Blu notte */
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --border: 0 0% 96%; /* Grigio chiaro */
+    --input: 0 0% 96%; /* Grigio chiaro */
+    --ring: 207 75% 57%; /* Blu acciaio chiaro */
 
     --radius: 0.5rem;
 
-    --sidebar-background: 0 0% 98%;
+    --sidebar-background: 0 0% 100%; /* Bianco puro */
+    --sidebar-foreground: 210 25% 18%; /* Blu notte */
+    --sidebar-primary: 207 75% 57%; /* Blu acciaio chiaro */
+    --sidebar-primary-foreground: 0 0% 100%; /* Bianco puro */
+    --sidebar-accent: 0 0% 96%; /* Grigio chiaro */
+    --sidebar-accent-foreground: 210 25% 18%; /* Blu notte */
+    --sidebar-border: 0 0% 96%; /* Grigio chiaro */
+    --sidebar-ring: 207 75% 57%; /* Blu acciaio chiaro */
 
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    /* Custom colors for the palette */
+    --yellow-sun: 48 100% 67%; /* #FFD54F */
+    --blue-steel: 207 75% 57%; /* #4A90E2 */
+    --white-pure: 0 0% 100%; /* #FFFFFF */
+    --gray-light: 0 0% 96%; /* #F5F5F5 */
+    --blue-night: 210 25% 18%; /* #2C3E50 */
+    --mint-green: 177 33% 81%; /* #B2DFDB */
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
+    --background: 210 25% 18%; /* Blu notte */
+    --foreground: 0 0% 100%; /* Bianco puro */
 
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
+    --card: 210 25% 18%; /* Blu notte */
+    --card-foreground: 0 0% 100%; /* Bianco puro */
 
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 210 25% 18%; /* Blu notte */
+    --popover-foreground: 0 0% 100%; /* Bianco puro */
 
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
+    --primary: 48 100% 67%; /* Giallo sole */
+    --primary-foreground: 210 25% 18%; /* Blu notte */
 
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 210 20% 25%; /* Blu notte più chiaro */
+    --secondary-foreground: 0 0% 100%; /* Bianco puro */
 
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
+    --muted: 210 20% 25%; /* Blu notte più chiaro */
+    --muted-foreground: 215 20% 65%; /* Grigio chiaro */
 
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
+    --accent: 207 75% 57%; /* Blu acciaio chiaro */
+    --accent-foreground: 0 0% 100%; /* Bianco puro */
 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --border: 210 20% 25%; /* Blu notte più chiaro */
+    --input: 210 20% 25%; /* Blu notte più chiaro */
+    --ring: 48 100% 67%; /* Giallo sole */
+
+    --sidebar-background: 210 25% 18%; /* Blu notte */
+    --sidebar-foreground: 0 0% 100%; /* Bianco puro */
+    --sidebar-primary: 48 100% 67%; /* Giallo sole */
+    --sidebar-primary-foreground: 210 25% 18%; /* Blu notte */
+    --sidebar-accent: 210 20% 25%; /* Blu notte più chiaro */
+    --sidebar-accent-foreground: 0 0% 100%; /* Bianco puro */
+    --sidebar-border: 210 20% 25%; /* Blu notte più chiaro */
+    --sidebar-ring: 48 100% 67%; /* Giallo sole */
   }
 }
 
@@ -97,5 +100,49 @@
 
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .bg-yellow-sun {
+    background-color: hsl(var(--yellow-sun));
+  }
+  .bg-blue-steel {
+    background-color: hsl(var(--blue-steel));
+  }
+  .bg-white-pure {
+    background-color: hsl(var(--white-pure));
+  }
+  .bg-gray-light {
+    background-color: hsl(var(--gray-light));
+  }
+  .bg-blue-night {
+    background-color: hsl(var(--blue-night));
+  }
+  .bg-mint-green {
+    background-color: hsl(var(--mint-green));
+  }
+  
+  .text-yellow-sun {
+    color: hsl(var(--yellow-sun));
+  }
+  .text-blue-steel {
+    color: hsl(var(--blue-steel));
+  }
+  .text-blue-night {
+    color: hsl(var(--blue-night));
+  }
+  .text-mint-green {
+    color: hsl(var(--mint-green));
+  }
+  
+  .border-yellow-sun {
+    border-color: hsl(var(--yellow-sun));
+  }
+  .border-blue-steel {
+    border-color: hsl(var(--blue-steel));
+  }
+  .border-mint-green {
+    border-color: hsl(var(--mint-green));
   }
 }
