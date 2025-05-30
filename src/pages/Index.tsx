@@ -4,11 +4,9 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { BookingModal } from "@/components/BookingModal";
 import { Package, MapPin, Calendar, Shield, Truck, Clock, DollarSign, Lock, Check, X } from "lucide-react";
 import { Linkedin } from "lucide-react";
-
 const Index = () => {
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [selectedPackage, setSelectedPackage] = useState<string | null>(null);
-
   const packages = [{
     id: 'small',
     name: 'Small',
@@ -32,12 +30,10 @@ const Index = () => {
     description: 'Coperte, piccoli elettrodomestici, zaini',
     price: 39
   }];
-
   const handleBookNow = (packageId: string) => {
     setSelectedPackage(packageId);
     setIsBookingOpen(true);
   };
-
   return <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-orange-50">
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-gradient-to-r from-blue-600 to-indigo-700 text-white">
@@ -256,11 +252,7 @@ const Index = () => {
             <Card className="text-center overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-2">
               <CardHeader className="pb-4">
                 <div className="w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden border-4 border-blue-100">
-                  <img 
-                    src="/lovable-uploads/5fe95d1c-5018-4c7d-a520-c1a1dd7c52cc.png" 
-                    alt="Niccolò Venier"
-                    className="w-full h-full object-cover"
-                  />
+                  <img alt="Niccolò Venier" className="w-full h-full object-cover" src="/lovable-uploads/b2790a57-1c35-4e4f-b9b0-c07a84ee86bd.jpg" />
                 </div>
                 <CardTitle className="text-2xl font-bold text-gray-900">Niccolò Venier</CardTitle>
                 <CardDescription className="text-blue-600 font-semibold">Co-founder & CEO</CardDescription>
@@ -273,19 +265,14 @@ const Index = () => {
                   </div>
                   <div className="flex items-center justify-center gap-2 text-sm text-gray-600">
                     <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
-                    <span className="font-medium">Intern presso KPMG</span>
+                    <span className="font-medium">Intern presso KPMG & Digital Marketing</span>
                   </div>
                 </div>
                 <p className="text-gray-600 text-sm leading-relaxed">
                   Studente di management con esperienza in consulenza. Ha vissuto personalmente il problema del deposito estivo e ha co-fondato DepositoStudenti per aiutare altri studenti.
                 </p>
                 <div className="pt-4">
-                  <a 
-                    href="https://www.linkedin.com/in/niccol%C3%B2-venier-romano-794b57134/" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-blue-600 hover:text-blue-800 transition-colors duration-200"
-                  >
+                  <a href="https://www.linkedin.com/in/niccol%C3%B2-venier-romano-794b57134/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-blue-600 hover:text-blue-800 transition-colors duration-200">
                     <Linkedin className="w-5 h-5" />
                     <span className="font-medium">LinkedIn</span>
                   </a>
@@ -297,11 +284,7 @@ const Index = () => {
             <Card className="text-center overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-2">
               <CardHeader className="pb-4">
                 <div className="w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden border-4 border-blue-100">
-                  <img 
-                    src="/lovable-uploads/10e13a52-23e9-45e8-98cc-bf218f3c17e6.png" 
-                    alt="Iacopo Zanazzi"
-                    className="w-full h-full object-cover"
-                  />
+                  <img src="/lovable-uploads/10e13a52-23e9-45e8-98cc-bf218f3c17e6.png" alt="Iacopo Zanazzi" className="w-full h-full object-cover" />
                 </div>
                 <CardTitle className="text-2xl font-bold text-gray-900">Iacopo Zanazzi</CardTitle>
                 <CardDescription className="text-blue-600 font-semibold">Co-founder & COO</CardDescription>
@@ -321,12 +304,7 @@ const Index = () => {
                   Studente di economia con esperienza nel marketing. Lavora in Red Bull e comprende le esigenze degli studenti universitari, portando competenze operative al team.
                 </p>
                 <div className="pt-4">
-                  <a 
-                    href="https://www.linkedin.com/in/iacopo-zanazzi-7730821a6/" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-blue-600 hover:text-blue-800 transition-colors duration-200"
-                  >
+                  <a href="https://www.linkedin.com/in/iacopo-zanazzi-7730821a6/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-blue-600 hover:text-blue-800 transition-colors duration-200">
                     <Linkedin className="w-5 h-5" />
                     <span className="font-medium">LinkedIn</span>
                   </a>
@@ -372,5 +350,4 @@ const Index = () => {
       <BookingModal isOpen={isBookingOpen} onClose={() => setIsBookingOpen(false)} packages={packages} initialPackage={selectedPackage} />
     </div>;
 };
-
 export default Index;
