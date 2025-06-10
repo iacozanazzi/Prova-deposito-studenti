@@ -47,9 +47,7 @@ const Index = () => {
             <p className="text-xl lg:text-2xl mb-8 text-blue-100 max-w-4xl mx-auto">
               Impacchetta le tue cose, noi veniamo a prenderle, le custodiamo nel nostro deposito tutta l'estate e a Settembre te le riportiamo!
             </p>
-            <Button size="lg" className="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-8 py-4 text-lg rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 mb-4" onClick={() => setIsBookingOpen(true)}>
-              👉 Prenota ora, paga dopo
-            </Button>
+            <Button size="lg" className="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-8 py-4 text-lg rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 mb-4" onClick={() => setIsBookingOpen(true)}>👉 Prenota ora, paga a Settembre</Button>
             <div className="text-sm text-orange-200">Pochi posti disponibili per Giugno</div>
           </div>
         </div>
@@ -321,9 +319,7 @@ Su casaforte.com avrei dovuto pagare 108€. Lì è nata l'idea di depositostude
           <p className="text-xl mb-8 text-blue-100">
             Posti limitati disponibili. Non aspettare, prenota ora il tuo deposito estivo!
           </p>
-          <Button size="lg" className="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-8 py-4 text-lg rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105" onClick={() => setIsBookingOpen(true)}>
-            👉 Prenota ora, paga dopo
-          </Button>
+          <Button size="lg" className="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-8 py-4 text-lg rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105" onClick={() => setIsBookingOpen(true)}>👉 Prenota ora, paga a Settembre</Button>
         </div>
       </section>
 
