@@ -269,8 +269,7 @@ const Index = () => {
                   </div>
                 </div>
                 <p className="text-gray-600 text-sm leading-relaxed">L’anno scorso dovevo liberare la mia stanza per l’estate e mi sono messo a cercare un deposito per le mie cose.
-
-Su casaforte.com avrei dovuto pagare 108€. Abbiamo pensato di creare questo servizio per dare la possibilità a studenti come me e te di avere un deposito ad un prezzo decente.</p>
+Su casaforte.com avrei dovuto pagare 108€. Lì è nata l'idea di depositostudenti.com.</p>
                 <div className="pt-4">
                   <a href="https://www.linkedin.com/in/niccol%C3%B2-venier-romano-794b57134/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-blue-600 hover:text-blue-800 transition-colors duration-200">
                     <Linkedin className="w-5 h-5" />
@@ -300,9 +299,7 @@ Su casaforte.com avrei dovuto pagare 108€. Abbiamo pensato di creare questo se
                     <span className="font-medium">Marketeer Team Leader - Red Bull</span>
                   </div>
                 </div>
-                <p className="text-gray-600 text-sm leading-relaxed">
-                  Studente di economia con esperienza nel marketing. Lavora in Red Bull e comprende le esigenze degli studenti universitari, portando competenze operative al team.
-                </p>
+                <p className="text-gray-600 text-sm leading-relaxed">Abbiamo pensato di creare questo servizio per dare la possibilità a studenti come me e te di avere un deposito ad un prezzo decente e lo abbiamo reso il più comodo possibile.</p>
                 <div className="pt-4">
                   <a href="https://www.linkedin.com/in/iacopo-zanazzi-7730821a6/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-blue-600 hover:text-blue-800 transition-colors duration-200">
                     <Linkedin className="w-5 h-5" />
