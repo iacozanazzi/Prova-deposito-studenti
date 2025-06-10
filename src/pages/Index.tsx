@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { BookingModal } from "@/components/BookingModal";
 import { Package, MapPin, Calendar, Shield, Truck, Clock, DollarSign, Lock, Check, X } from "lucide-react";
 import { Linkedin } from "lucide-react";
+
 const Index = () => {
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [selectedPackage, setSelectedPackage] = useState<string | null>(null);
@@ -266,7 +268,7 @@ const Index = () => {
                     <span className="font-medium">Intern presso KPMG & Digital Marketing</span>
                   </div>
                 </div>
-                <p className="text-gray-600 text-sm leading-relaxed">L’anno scorso dovevo liberare la mia stanza per l’estate e mi sono messo a cercare un deposito per le mie cose.
+                <p className="text-gray-600 text-sm leading-relaxed">L’anno scorso dovevo liberare la mia stanza per l'estate e mi sono messo a cercare un deposito per le mie cose.
 Su casaforte.com avrei dovuto pagare 108€. Lì è nata l'idea di depositostudenti.com.</p>
                 <div className="pt-4">
                   <a href="https://www.linkedin.com/in/niccol%C3%B2-venier-romano-794b57134/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-blue-600 hover:text-blue-800 transition-colors duration-200">
@@ -307,6 +309,91 @@ Su casaforte.com avrei dovuto pagare 108€. Lì è nata l'idea di depositostude
               </CardContent>
             </Card>
           </div>
+        </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="py-20 bg-gray-50">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+              Domande Frequenti
+            </h2>
+          </div>
+          
+          <Accordion type="single" collapsible className="space-y-4">
+            <AccordionItem value="item-1" className="bg-white rounded-lg border shadow-sm">
+              <AccordionTrigger className="px-6 py-4 text-left hover:no-underline">
+                <div className="flex items-center gap-3">
+                  <span className="text-2xl">🧳</span>
+                  <span className="font-semibold text-gray-900">Come funziona Depositostudenti.com?</span>
+                </div>
+              </AccordionTrigger>
+              <AccordionContent className="px-6 pb-4 text-gray-600">
+                Ci occupiamo noi del ritiro, dello stoccaggio e della riconsegna dei tuoi effetti personali. Tu prenoti online, noi veniamo a prenderli direttamente in residenza e te li riportiamo a settembre.
+              </AccordionContent>
+            </AccordionItem>
+
+            <AccordionItem value="item-2" className="bg-white rounded-lg border shadow-sm">
+              <AccordionTrigger className="px-6 py-4 text-left hover:no-underline">
+                <div className="flex items-center gap-3">
+                  <span className="text-2xl">📍</span>
+                  <span className="font-semibold text-gray-900">Dove operate?</span>
+                </div>
+              </AccordionTrigger>
+              <AccordionContent className="px-6 pb-4 text-gray-600">
+                Attualmente serviamo le residenze universitarie di Venezia (es. San Giobbe, Santa Marta e simili). Stiamo espandendoci in nuove città: se vuoi segnalarci la tua, scrivici!
+              </AccordionContent>
+            </AccordionItem>
+
+            <AccordionItem value="item-3" className="bg-white rounded-lg border shadow-sm">
+              <AccordionTrigger className="px-6 py-4 text-left hover:no-underline">
+                <div className="flex items-center gap-3">
+                  <span className="text-2xl">💸</span>
+                  <span className="font-semibold text-gray-900">Quanto costa il servizio?</span>
+                </div>
+              </AccordionTrigger>
+              <AccordionContent className="px-6 pb-4 text-gray-600">
+                I prezzi variano in base al numero di scatole e alla durata del deposito. Il costo è più basso rispetto alla spedizione o al noleggio di box. Paghi solo al momento della riconsegna, senza anticipo.
+              </AccordionContent>
+            </AccordionItem>
+
+            <AccordionItem value="item-4" className="bg-white rounded-lg border shadow-sm">
+              <AccordionTrigger className="px-6 py-4 text-left hover:no-underline">
+                <div className="flex items-center gap-3">
+                  <span className="text-2xl">📦</span>
+                  <span className="font-semibold text-gray-900">Quante scatole posso lasciare?</span>
+                </div>
+              </AccordionTrigger>
+              <AccordionContent className="px-6 pb-4 text-gray-600">
+                Fino a 5 scatole per studente. Se ti servono spazi extra o oggetti fuori misura (es. valigie, ventilatori, zaini), contattaci e troviamo una soluzione personalizzata.
+              </AccordionContent>
+            </AccordionItem>
+
+            <AccordionItem value="item-5" className="bg-white rounded-lg border shadow-sm">
+              <AccordionTrigger className="px-6 py-4 text-left hover:no-underline">
+                <div className="flex items-center gap-3">
+                  <span className="text-2xl">🛡️</span>
+                  <span className="font-semibold text-gray-900">Le mie cose sono al sicuro?</span>
+                </div>
+              </AccordionTrigger>
+              <AccordionContent className="px-6 pb-4 text-gray-600">
+                Sì, le scatole sono conservate in magazzini sorvegliati e asciutti. Ogni deposito è coperto da assicurazione base.
+              </AccordionContent>
+            </AccordionItem>
+
+            <AccordionItem value="item-6" className="bg-white rounded-lg border shadow-sm">
+              <AccordionTrigger className="px-6 py-4 text-left hover:no-underline">
+                <div className="flex items-center gap-3">
+                  <span className="text-2xl">🕒</span>
+                  <span className="font-semibold text-gray-900">Cosa succede se arrivo in ritardo il giorno della consegna o del ritiro?</span>
+                </div>
+              </AccordionTrigger>
+              <AccordionContent className="px-6 pb-4 text-gray-600">
+                È importante rispettare l'orario concordato. In caso di ritardo oltre 30 minuti, è prevista una penale di 10€ per organizzare una nuova finestra di consegna.
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
         </div>
       </section>
 
