@@ -1,3 +1,4 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -97,5 +98,66 @@
 
   body {
     @apply bg-background text-foreground;
+  }
+
+  /* Transizioni fluide per elementi interattivi */
+  button, 
+  a, 
+  input, 
+  textarea, 
+  select, 
+  [role="button"], 
+  [tabindex]:not([tabindex="-1"]),
+  .card,
+  .accordion-trigger,
+  .dropdown-trigger {
+    transition: color 0.3s ease-in-out, 
+                background-color 0.3s ease-in-out, 
+                box-shadow 0.3s ease-in-out, 
+                transform 0.3s ease-in-out, 
+                opacity 0.3s ease-in-out;
+  }
+
+  /* Transizioni per hover e focus */
+  button:hover,
+  a:hover,
+  input:focus,
+  textarea:focus,
+  select:focus,
+  [role="button"]:hover,
+  .card:hover {
+    transform: translateY(-2px);
+  }
+
+  /* Transizioni specifiche per card */
+  .card {
+    transition: color 0.3s ease-in-out, 
+                background-color 0.3s ease-in-out, 
+                box-shadow 0.3s ease-in-out, 
+                transform 0.3s ease-in-out, 
+                opacity 0.3s ease-in-out,
+                border-color 0.3s ease-in-out;
+  }
+
+  .card:hover {
+    box-shadow: 0 10px 25px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  }
+
+  /* Transizioni per elementi form */
+  input:focus,
+  textarea:focus,
+  select:focus {
+    box-shadow: 0 0 0 2px hsl(var(--ring));
+    transform: none;
+  }
+
+  /* Transizioni per accordion */
+  .accordion-trigger {
+    transition: all 0.3s ease-in-out;
+  }
+
+  /* Transizioni per dropdown */
+  .dropdown-content {
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
   }
 }
