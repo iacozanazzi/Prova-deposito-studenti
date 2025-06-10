@@ -65,22 +65,22 @@ const Index = () => {
               <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Clock className="w-8 h-8 text-blue-600" />
               </div>
-              <h3 className="text-xl font-semibold mb-3">30 secondi e hai risolto tutto</h3>
-              <p className="text-gray-600">Prenota online, impacchetta e ci pensiamo noi. Non devi perdere tempo con le poste.</p>
+              <h3 className="text-xl font-semibold mb-3">Prenota in 3 click, al resto pensiamo noi.</h3>
+              <p className="text-gray-600">Prenota online, impacchetta e goditi l'estate.</p>
             </div>
             <div className="text-center p-6">
               <div className="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
                 <DollarSign className="w-8 h-8 text-orange-600" />
               </div>
-              <h3 className="text-xl font-semibold mb-3">Prezzi chiari, nessuna sorpresa</h3>
-              <p className="text-gray-600">A partire da 19 € per tutta l'estate, un bel risparmio rispetto a spedire tutte le tue cose!</p>
+              <h3 className="text-xl font-semibold mb-3">Prezzi bassi e paghi a settembre</h3>
+              <p className="text-gray-600">Nessun anticipo, paghi quando ti restituiamo le box.</p>
             </div>
             <div className="text-center p-6">
               <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Lock className="w-8 h-8 text-green-600" />
               </div>
               <h3 className="text-xl font-semibold mb-3">Sicurezza e affidabilità</h3>
-              <p className="text-gray-600 my-[41px]">Le tue scatole saranno conservate in un magazzino custodito e asciutto.</p>
+              <p className="text-gray-600 my-[41px]">Le tue scatole staranno in un magazzino custodito.</p>
             </div>
           </div>
         </div>
@@ -111,7 +111,7 @@ const Index = () => {
                 <div className="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
                   <Calendar className="w-8 h-8 text-orange-600" />
                 </div>
-                <CardTitle className="text-xl">Ritiriamo le box in campus</CardTitle>
+                <CardTitle className="text-xl">Ritiriamo nel tuo campus</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-gray-600">Il giorno del ritiro fatti trovare fuori dal tuo campus con le scatole che custodiremo.</p>
