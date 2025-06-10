@@ -242,8 +242,7 @@ const Index = () => {
               Il nostro team
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Due studenti che hanno vissuto il problema in prima persona e hanno deciso di risolverlo
-            </p>
+          </p>
           </div>
           
           <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
