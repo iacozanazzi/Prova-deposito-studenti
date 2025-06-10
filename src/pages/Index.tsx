@@ -5,7 +5,6 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { BookingModal } from "@/components/BookingModal";
 import { Package, MapPin, Calendar, Shield, Truck, Clock, DollarSign, Lock, Check, X } from "lucide-react";
 import { Linkedin } from "lucide-react";
-
 const Index = () => {
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [selectedPackage, setSelectedPackage] = useState<string | null>(null);
@@ -326,7 +325,7 @@ Su casaforte.com avrei dovuto pagare 108€. Lì è nata l'idea di depositostude
               <AccordionTrigger className="px-6 py-4 text-left hover:no-underline">
                 <div className="flex items-center gap-3">
                   <span className="text-2xl">🧳</span>
-                  <span className="font-semibold text-gray-900">Come funziona Depositostudenti.com?</span>
+                  <span className="font-semibold text-gray-900">Come funziona?</span>
                 </div>
               </AccordionTrigger>
               <AccordionContent className="px-6 pb-4 text-gray-600">
