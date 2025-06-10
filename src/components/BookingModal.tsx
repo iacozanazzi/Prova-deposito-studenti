@@ -41,7 +41,7 @@ export const BookingModal = ({ isOpen, onClose, packages, initialPackage }: Book
   const locations = [
     { id: 'san-giobbe', name: 'Campus San Giobbe', date: '23 giugno', extra: 0 },
     { id: 'santa-fosca', name: 'Campus Santa Fosca', date: '22 giugno', extra: 0 },
-    { id: 'other', name: 'Altra località', date: 'Da concordare', extra: 6 }
+    { id: 'santa-marta', name: 'Campus Santa Marta', date: '21 giugno', extra: 0 }
   ];
 
   const updateQuantity = (packageId: string, change: number) => {
