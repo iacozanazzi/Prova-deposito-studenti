@@ -115,7 +115,7 @@ const Index = () => {
                 <CardTitle className="text-xl">Preparati al ritiro</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-gray-600">Il giorno del ritiro fatti trovare nella zona di ritiro con le tue scatole.</p>
+                <p className="text-gray-600">Il giorno del ritiro fatti trovare nella zona di ritiro del tuo campus con le tue scatole.</p>
               </CardContent>
             </Card>
 
