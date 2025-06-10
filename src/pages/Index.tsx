@@ -255,7 +255,7 @@ const Index = () => {
                   <img alt="Niccolò Venier" className="w-full h-full object-cover" src="/lovable-uploads/b2790a57-1c35-4e4f-b9b0-c07a84ee86bd.jpg" />
                 </div>
                 <CardTitle className="text-2xl font-bold text-gray-900">Niccolò Venier</CardTitle>
-                <CardDescription className="text-blue-600 font-semibold">Co-founder & CEO</CardDescription>
+                <CardDescription className="text-blue-600 font-semibold">Co-founder</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="space-y-2">
@@ -268,9 +268,9 @@ const Index = () => {
                     <span className="font-medium">Intern presso KPMG & Digital Marketing</span>
                   </div>
                 </div>
-                <p className="text-gray-600 text-sm leading-relaxed">
-                  Studente di management con esperienza in consulenza. Ha vissuto personalmente il problema del deposito estivo e ha co-fondato DepositoStudenti per aiutare altri studenti.
-                </p>
+                <p className="text-gray-600 text-sm leading-relaxed">L’anno scorso dovevo liberare la mia stanza per l’estate e mi sono messo a cercare un deposito per le mie cose.
+
+Su casaforte.com avrei dovuto pagare 108€. Abbiamo pensato di creare questo servizio per dare la possibilità a studenti come me e te di avere un deposito ad un prezzo decente.</p>
                 <div className="pt-4">
                   <a href="https://www.linkedin.com/in/niccol%C3%B2-venier-romano-794b57134/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-blue-600 hover:text-blue-800 transition-colors duration-200">
                     <Linkedin className="w-5 h-5" />
@@ -287,7 +287,7 @@ const Index = () => {
                   <img src="/lovable-uploads/10e13a52-23e9-45e8-98cc-bf218f3c17e6.png" alt="Iacopo Zanazzi" className="w-full h-full object-cover" />
                 </div>
                 <CardTitle className="text-2xl font-bold text-gray-900">Iacopo Zanazzi</CardTitle>
-                <CardDescription className="text-blue-600 font-semibold">Co-founder & COO</CardDescription>
+                <CardDescription className="text-blue-600 font-semibold">Co-founder</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="space-y-2">
