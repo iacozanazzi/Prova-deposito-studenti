@@ -112,10 +112,10 @@ const Index = () => {
                 <div className="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
                   <Calendar className="w-8 h-8 text-orange-600" />
                 </div>
-                <CardTitle className="text-xl">Preparati al ritiro</CardTitle>
+                <CardTitle className="text-xl">Ritiriamo le box in campus</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-gray-600">Il giorno del ritiro fatti trovare nella zona di ritiro del tuo campus con le tue scatole.</p>
+                <p className="text-gray-600">Il giorno del ritiro fatti trovare fuori dal tuo campus con le scatole che custodiremo.</p>
               </CardContent>
             </Card>
 
