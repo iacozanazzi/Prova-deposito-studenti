@@ -159,7 +159,7 @@ const Index = () => {
                 </div>
                 <div className="flex items-center gap-3">
                   <Check className="w-5 h-5 text-green-600" />
-                  <span>Zaini, lenzuola, elettrodomestici piccoli</span>
+                  <span>Zaini, lenzuola, elettrodomestici</span>
                 </div>
               </CardContent>
             </Card>
