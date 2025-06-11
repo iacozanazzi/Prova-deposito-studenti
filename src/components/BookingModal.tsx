@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -99,26 +100,43 @@ export const BookingModal = ({ isOpen, onClose, packages, initialPackage }: Book
       return;
     }
 
-    // Prepare webhook data
+    // Prepare webhook data with separate fields for each box type
     const selectedLocationData = locations.find(loc => loc.id === selectedLocation);
-    const selectedPackages = packages.filter(pkg => quantities[pkg.id] > 0);
+    
+    // Find packages by type (assuming naming convention or add logic to identify box types)
+    const piccolaPackage = packages.find(pkg => pkg.name.toLowerCase().includes('piccol') || pkg.id === 'piccola');
+    const mediaPackage = packages.find(pkg => pkg.name.toLowerCase().includes('medi') || pkg.id === 'media');
+    const grandePackage = packages.find(pkg => pkg.name.toLowerCase().includes('grand') || pkg.id === 'grande');
     
     const webhookData = {
-      customer: formData,
-      location: {
-        id: selectedLocation,
-        name: selectedLocationData?.name,
-        date: selectedLocationData?.date
-      },
-      packages: selectedPackages.map(pkg => ({
-        ...pkg,
-        quantity: quantities[pkg.id],
-        subtotal: pkg.price * quantities[pkg.id]
-      })),
-      totals: {
-        totalQuantity: getTotalSelectedQuantity(),
-        totalPrice: getTotalPrice()
-      },
+      // Customer data
+      customer_nome: formData.nome,
+      customer_cognome: formData.cognome,
+      customer_email: formData.email,
+      customer_telefono: formData.telefono,
+      
+      // Location data
+      location_id: selectedLocation,
+      location_name: selectedLocationData?.name || '',
+      location_date: selectedLocationData?.date || '',
+      
+      // Box data - Piccole
+      quantita_scatole_piccole: piccolaPackage ? (quantities[piccolaPackage.id] || 0) : 0,
+      prezzo_scatole_piccole: piccolaPackage ? (piccolaPackage.price * (quantities[piccolaPackage.id] || 0)) : 0,
+      
+      // Box data - Medie
+      quantita_scatole_medie: mediaPackage ? (quantities[mediaPackage.id] || 0) : 0,
+      prezzo_scatole_medie: mediaPackage ? (mediaPackage.price * (quantities[mediaPackage.id] || 0)) : 0,
+      
+      // Box data - Grandi
+      quantita_scatole_grandi: grandePackage ? (quantities[grandePackage.id] || 0) : 0,
+      prezzo_scatole_grandi: grandePackage ? (grandePackage.price * (quantities[grandePackage.id] || 0)) : 0,
+      
+      // Totals
+      totale_quantita: getTotalSelectedQuantity(),
+      prezzo_totale: getTotalPrice(),
+      
+      // Metadata
       timestamp: new Date().toISOString()
     };
 
