@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -103,10 +102,37 @@ export const BookingModal = ({ isOpen, onClose, packages, initialPackage }: Book
     // Prepare webhook data with separate fields for each box type
     const selectedLocationData = locations.find(loc => loc.id === selectedLocation);
     
-    // Find packages by type (assuming naming convention or add logic to identify box types)
-    const piccolaPackage = packages.find(pkg => pkg.name.toLowerCase().includes('piccol') || pkg.id === 'piccola');
-    const mediaPackage = packages.find(pkg => pkg.name.toLowerCase().includes('medi') || pkg.id === 'media');
-    const grandePackage = packages.find(pkg => pkg.name.toLowerCase().includes('grand') || pkg.id === 'grande');
+    // Find packages by type with more flexible matching
+    const piccolaPackage = packages.find(pkg => 
+      pkg.name.toLowerCase().includes('piccol') || 
+      pkg.id.toLowerCase().includes('piccol') ||
+      pkg.name.toLowerCase().includes('small') ||
+      pkg.dimensions.includes('30x20x15')
+    );
+    
+    const mediaPackage = packages.find(pkg => 
+      pkg.name.toLowerCase().includes('medi') || 
+      pkg.id.toLowerCase().includes('medi') ||
+      pkg.name.toLowerCase().includes('medium') ||
+      pkg.dimensions.includes('40x30x20')
+    );
+    
+    const grandePackage = packages.find(pkg => 
+      pkg.name.toLowerCase().includes('grand') || 
+      pkg.id.toLowerCase().includes('grand') ||
+      pkg.name.toLowerCase().includes('large') ||
+      pkg.name.toLowerCase().includes('big') ||
+      pkg.dimensions.includes('50x40x30')
+    );
+    
+    // Debug logging to see what packages are found
+    console.log('Available packages:', packages.map(p => ({ id: p.id, name: p.name, dimensions: p.dimensions })));
+    console.log('Found packages:', {
+      piccola: piccolaPackage ? { id: piccolaPackage.id, name: piccolaPackage.name } : null,
+      media: mediaPackage ? { id: mediaPackage.id, name: mediaPackage.name } : null,
+      grande: grandePackage ? { id: grandePackage.id, name: grandePackage.name } : null
+    });
+    console.log('Current quantities:', quantities);
     
     const webhookData = {
       // Customer data
@@ -139,6 +165,8 @@ export const BookingModal = ({ isOpen, onClose, packages, initialPackage }: Book
       // Metadata
       timestamp: new Date().toISOString()
     };
+
+    console.log('Webhook data being sent:', webhookData);
 
     try {
       const response = await fetch('https://hook.eu2.make.com/whrew6a5rn4cbnv2gz0gc23fkk69ktfh', {
