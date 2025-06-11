@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -101,48 +100,40 @@ export const BookingModal = ({ isOpen, onClose, packages, initialPackage }: Book
     }
 
     try {
-      // Prepare data for webhook - FLAT STRUCTURE for Make.com
-      const selectedPackages = packages.filter(pkg => quantities[pkg.id] > 0);
+      // Prepare data for webhook
+      const selectedPackages = packages.filter(pkg => quantities[pkg.id] > 0).map(pkg => ({
+        id: pkg.id,
+        name: pkg.name,
+        dimensions: pkg.dimensions,
+        volume: pkg.volume,
+        price: pkg.price,
+        quantity: quantities[pkg.id]
+      }));
+
       const selectedLocationData = locations.find(loc => loc.id === selectedLocation);
 
-      // Create flat webhook data structure
-      const webhookData: any = {
-        // Timestamp
+      const webhookData = {
         timestamp: new Date().toISOString(),
-        
-        // Customer information
-        customer_nome: formData.nome,
-        customer_cognome: formData.cognome,
-        customer_email: formData.email,
-        customer_telefono: formData.telefono,
-        
-        // Location information
-        location_id: selectedLocation,
-        location_name: selectedLocationData?.name || '',
-        location_date: selectedLocationData?.date || '',
-        location_extra: selectedLocationData?.extra || 0,
-        
-        // Booking totals
-        booking_totalQuantity: getTotalSelectedQuantity(),
-        booking_totalPrice: getTotalPrice(),
-        
-        // Number of different packages selected
-        packages_count: selectedPackages.length
+        customer: {
+          nome: formData.nome,
+          cognome: formData.cognome,
+          email: formData.email,
+          telefono: formData.telefono
+        },
+        booking: {
+          packages: selectedPackages,
+          location: {
+            id: selectedLocation,
+            name: selectedLocationData?.name,
+            date: selectedLocationData?.date,
+            extra: selectedLocationData?.extra || 0
+          },
+          totalQuantity: getTotalSelectedQuantity(),
+          totalPrice: getTotalPrice()
+        }
       };
 
-      // Add individual package details as separate fields
-      selectedPackages.forEach((pkg, index) => {
-        const qty = quantities[pkg.id];
-        webhookData[`package${index + 1}_id`] = pkg.id;
-        webhookData[`package${index + 1}_name`] = pkg.name;
-        webhookData[`package${index + 1}_dimensions`] = pkg.dimensions;
-        webhookData[`package${index + 1}_volume`] = pkg.volume;
-        webhookData[`package${index + 1}_price`] = pkg.price;
-        webhookData[`package${index + 1}_quantity`] = qty;
-        webhookData[`package${index + 1}_subtotal`] = pkg.price * qty;
-      });
-
-      console.log("Sending flat data structure to webhook:", webhookData);
+      console.log("Sending data to webhook:", webhookData);
 
       // Send data to Make.com webhook
       const response = await fetch('https://hook.eu2.make.com/wvcwhil1n0l8ficqc3qicj611tijh57k', {
@@ -164,7 +155,7 @@ export const BookingModal = ({ isOpen, onClose, packages, initialPackage }: Book
       
       // Reset form and close modal
       setStep(1);
-      setQuantities(packages.reduce((acc, pkg) => ({ ...acc, [pkg.id]: initialPackage === pkg.id ? 1 : 0 }), {}));
+      setQuantities(packages.reduce((acc, pkg) => ({ ...acc, [pkg.id]: 0 }), {}));
       setSelectedLocation('');
       setFormData({ nome: '', cognome: '', email: '', telefono: '' });
       onClose();
