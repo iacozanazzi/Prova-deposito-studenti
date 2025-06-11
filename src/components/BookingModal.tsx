@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -90,7 +89,7 @@ export const BookingModal = ({ isOpen, onClose, packages, initialPackage }: Book
     setStep(step - 1);
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     if (!formData.nome || !formData.cognome || !formData.email || !formData.telefono) {
       toast({
         title: "Compila tutti i campi",
@@ -100,17 +99,61 @@ export const BookingModal = ({ isOpen, onClose, packages, initialPackage }: Book
       return;
     }
 
-    toast({
-      title: "Prenotazione ricevuta!",
-      description: "Ti contatteremo presto per confermare tutti i dettagli",
-    });
+    // Prepare webhook data
+    const selectedLocationData = locations.find(loc => loc.id === selectedLocation);
+    const selectedPackages = packages.filter(pkg => quantities[pkg.id] > 0);
     
-    // Reset form and close modal
-    setStep(1);
-    setQuantities(packages.reduce((acc, pkg) => ({ ...acc, [pkg.id]: 0 }), {}));
-    setSelectedLocation('');
-    setFormData({ nome: '', cognome: '', email: '', telefono: '' });
-    onClose();
+    const webhookData = {
+      customer: formData,
+      location: {
+        id: selectedLocation,
+        name: selectedLocationData?.name,
+        date: selectedLocationData?.date
+      },
+      packages: selectedPackages.map(pkg => ({
+        ...pkg,
+        quantity: quantities[pkg.id],
+        subtotal: pkg.price * quantities[pkg.id]
+      })),
+      totals: {
+        totalQuantity: getTotalSelectedQuantity(),
+        totalPrice: getTotalPrice()
+      },
+      timestamp: new Date().toISOString()
+    };
+
+    try {
+      const response = await fetch('https://hook.eu2.make.com/whrew6a5rn4cbnv2gz0gc23fkk69ktfh', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(webhookData)
+      });
+
+      if (response.ok) {
+        toast({
+          title: "Prenotazione ricevuta!",
+          description: "Ti contatteremo presto per confermare tutti i dettagli",
+        });
+        
+        // Reset form and close modal
+        setStep(1);
+        setQuantities(packages.reduce((acc, pkg) => ({ ...acc, [pkg.id]: 0 }), {}));
+        setSelectedLocation('');
+        setFormData({ nome: '', cognome: '', email: '', telefono: '' });
+        onClose();
+      } else {
+        throw new Error('Failed to send booking data');
+      }
+    } catch (error) {
+      console.error('Error sending webhook:', error);
+      toast({
+        title: "Errore nell'invio",
+        description: "Si è verificato un errore durante l'invio della prenotazione. Riprova.",
+        variant: "destructive"
+      });
+    }
   };
 
   const handleClose = () => {
