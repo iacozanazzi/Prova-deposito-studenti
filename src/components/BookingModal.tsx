@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -41,7 +40,8 @@ export const BookingModal = ({ isOpen, onClose, packages, initialPackage }: Book
   const locations = [
     { id: 'san-giobbe', name: 'Campus San Giobbe', date: '23 giugno', extra: 0 },
     { id: 'santa-fosca', name: 'Campus X Mestre', date: '22 giugno', extra: 0 },
-    { id: 'santa-marta', name: 'Campus Santa Marta', date: '21 giugno', extra: 0 }
+    { id: 'santa-marta', name: 'Campus Santa Marta', date: '21 giugno', extra: 0 },
+    { id: 'campus-combo', name: 'Campus Combo', date: '24 giugno', extra: 0 }
   ];
 
   const updateQuantity = (packageId: string, change: number) => {
