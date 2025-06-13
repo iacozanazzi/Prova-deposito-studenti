@@ -3,8 +3,10 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { BookingModal } from "@/components/BookingModal";
+import WhatsAppFloat from "@/components/WhatsAppFloat";
 import { Package, MapPin, Calendar, Shield, Truck, Clock, DollarSign, Lock, Check, X } from "lucide-react";
 import { Linkedin } from "lucide-react";
+
 const Index = () => {
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [selectedPackage, setSelectedPackage] = useState<string | null>(null);
@@ -426,6 +428,9 @@ Su casaforte.com avrei dovuto pagare 108€. Lì è nata l'idea di depositostude
       </footer>
 
       <BookingModal isOpen={isBookingOpen} onClose={() => setIsBookingOpen(false)} packages={packages} initialPackage={selectedPackage} />
+      
+      <WhatsAppFloat />
     </div>;
 };
+
 export default Index;
