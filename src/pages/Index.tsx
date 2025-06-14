@@ -1,13 +1,17 @@
+
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { BookingModal } from "@/components/BookingModal";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
+import LanguageToggle from "@/components/LanguageToggle";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { Package, MapPin, Calendar, Shield, Truck, Clock, DollarSign, Lock, Check, X } from "lucide-react";
 import { Linkedin } from "lucide-react";
 
 const Index = () => {
+  const { t } = useLanguage();
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [selectedPackage, setSelectedPackage] = useState<string | null>(null);
   const packages = [{
@@ -42,16 +46,21 @@ const Index = () => {
       <section className="relative overflow-hidden bg-gradient-to-r from-blue-600 to-indigo-700 text-white">
         <div className="absolute inset-0 bg-black/10"></div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-32">
+          {/* Language Toggle - positioned absolutely in top right */}
+          <div className="absolute top-8 right-8">
+            <LanguageToggle />
+          </div>
+          
           <div className="text-center">
             <h1 className="text-4xl lg:text-6xl font-bold mb-6 leading-tight">
-              Svuota la tua stanza, <br />
-              <span className="text-orange-300">con zero stress</span>
+              {t('hero.title')} <br />
+              <span className="text-orange-300">{t('hero.titleHighlight')}</span>
             </h1>
             <p className="text-xl lg:text-2xl mb-8 text-blue-100 max-w-4xl mx-auto">
-              Impacchetta le tue cose, noi veniamo a prenderle, le custodiamo nel nostro deposito tutta l'estate e a Settembre te le riportiamo!
+              {t('hero.subtitle')}
             </p>
-            <Button size="lg" className="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-8 py-4 text-lg rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 mb-4" onClick={() => setIsBookingOpen(true)}>👉 Prenota ora, paga a Settembre</Button>
-            <div className="text-sm text-orange-200">Pochi posti disponibili per Giugno</div>
+            <Button size="lg" className="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-8 py-4 text-lg rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 mb-4" onClick={() => setIsBookingOpen(true)}>{t('hero.cta')}</Button>
+            <div className="text-sm text-orange-200">{t('hero.availability')}</div>
           </div>
         </div>
       </section>
@@ -60,29 +69,29 @@ const Index = () => {
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-3xl font-bold text-center mb-12 text-gray-900">
-            Perché scegliere DepositoStudenti?
+            {t('whyChoose.title')}
           </h2>
           <div className="grid md:grid-cols-3 gap-8">
             <div className="text-center p-6">
               <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Clock className="w-8 h-8 text-blue-600" />
               </div>
-              <h3 className="text-xl font-semibold mb-3">Prenota in 3 click, al resto pensiamo noi.</h3>
-              <p className="text-gray-600">Prenota online, impacchetta e goditi l'estate.</p>
+              <h3 className="text-xl font-semibold mb-3">{t('whyChoose.easy.title')}</h3>
+              <p className="text-gray-600">{t('whyChoose.easy.desc')}</p>
             </div>
             <div className="text-center p-6">
               <div className="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
                 <DollarSign className="w-8 h-8 text-orange-600" />
               </div>
-              <h3 className="text-xl font-semibold mb-3">Prezzi bassi e paghi a settembre</h3>
-              <p className="text-gray-600">Nessun anticipo, paghi quando ti restituiamo le box.</p>
+              <h3 className="text-xl font-semibold mb-3">{t('whyChoose.price.title')}</h3>
+              <p className="text-gray-600">{t('whyChoose.price.desc')}</p>
             </div>
             <div className="text-center p-6">
               <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Lock className="w-8 h-8 text-green-600" />
               </div>
-              <h3 className="text-xl font-semibold mb-3">Sicurezza e affidabilità</h3>
-              <p className="text-gray-600 my-[41px]">Le tue scatole staranno in un magazzino custodito.</p>
+              <h3 className="text-xl font-semibold mb-3">{t('whyChoose.security.title')}</h3>
+              <p className="text-gray-600 my-[41px]">{t('whyChoose.security.desc')}</p>
             </div>
           </div>
         </div>
@@ -92,7 +101,7 @@ const Index = () => {
       <section className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">Come funziona?</h2>
+            <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">{t('howItWorks.title')}</h2>
           </div>
           
           <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
@@ -101,10 +110,10 @@ const Index = () => {
                 <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
                   <Package className="w-8 h-8 text-blue-600" />
                 </div>
-                <CardTitle className="text-xl">Prenota online</CardTitle>
+                <CardTitle className="text-xl">{t('howItWorks.step1.title')}</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-gray-600">Scegli il box (Small, Medium o Large) e indica dove ritirarlo.</p>
+                <p className="text-gray-600">{t('howItWorks.step1.desc')}</p>
               </CardContent>
             </Card>
 
@@ -113,10 +122,10 @@ const Index = () => {
                 <div className="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
                   <Calendar className="w-8 h-8 text-orange-600" />
                 </div>
-                <CardTitle className="text-xl">Ritiriamo nel tuo campus</CardTitle>
+                <CardTitle className="text-xl">{t('howItWorks.step2.title')}</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-gray-600">Il giorno del ritiro fatti trovare fuori dal tuo campus con le scatole che custodiremo.</p>
+                <p className="text-gray-600">{t('howItWorks.step2.desc')}</p>
               </CardContent>
             </Card>
 
@@ -125,10 +134,10 @@ const Index = () => {
                 <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
                   <Shield className="w-8 h-8 text-green-600" />
                 </div>
-                <CardTitle className="text-xl">Goditi l'estate</CardTitle>
+                <CardTitle className="text-xl">{t('howItWorks.step3.title')}</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-gray-600">Ci rivediamo a settembre, con tutto esattamente come l'hai lasciato.</p>
+                <p className="text-gray-600">{t('howItWorks.step3.desc')}</p>
               </CardContent>
             </Card>
           </div>
@@ -139,7 +148,7 @@ const Index = () => {
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">Cosa puoi lasciare?</h2>
+            <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">{t('whatYouCanLeave.title')}</h2>
           </div>
           
           <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
@@ -147,21 +156,21 @@ const Index = () => {
               <CardHeader>
                 <CardTitle className="text-xl text-green-800 flex items-center gap-2">
                   <Check className="w-6 h-6" />
-                  Cosa puoi lasciare
+                  {t('whatYouCanLeave.allowed.title')}
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">
                 <div className="flex items-center gap-3">
                   <Check className="w-5 h-5 text-green-600" />
-                  <span>Vestiti</span>
+                  <span>{t('whatYouCanLeave.allowed.clothes')}</span>
                 </div>
                 <div className="flex items-center gap-3">
                   <Check className="w-5 h-5 text-green-600" />
-                  <span>Pentole e libri</span>
+                  <span>{t('whatYouCanLeave.allowed.kitchen')}</span>
                 </div>
                 <div className="flex items-center gap-3">
                   <Check className="w-5 h-5 text-green-600" />
-                  <span>Zaini, lenzuola, elettrodomestici</span>
+                  <span>{t('whatYouCanLeave.allowed.misc')}</span>
                 </div>
               </CardContent>
             </Card>
@@ -170,17 +179,17 @@ const Index = () => {
               <CardHeader>
                 <CardTitle className="text-xl text-red-800 flex items-center gap-2">
                   <X className="w-6 h-6" />
-                  Cosa NON puoi lasciare
+                  {t('whatYouCanLeave.notAllowed.title')}
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">
                 <div className="flex items-center gap-3">
                   <X className="w-5 h-5 text-red-600" />
-                  <span>Niente cibo, animali o oggetti illegali</span>
+                  <span>{t('whatYouCanLeave.notAllowed.food')}</span>
                 </div>
                 <div className="flex items-center gap-3">
                   <X className="w-5 h-5 text-red-600" />
-                  <span>Niente gioielli o oggetti di valore</span>
+                  <span>{t('whatYouCanLeave.notAllowed.valuables')}</span>
                 </div>
               </CardContent>
             </Card>
@@ -193,17 +202,17 @@ const Index = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
-              Scegli la dimensione perfetta
+              {t('pricing.title')}
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Offriamo tre diverse opzioni per soddisfare tutte le tue esigenze di storage
+              {t('pricing.subtitle')}
             </p>
           </div>
           
           <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
             {packages.map(pkg => <Card key={pkg.id} className={`relative overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 ${pkg.popular ? 'border-2 border-orange-500 shadow-lg' : 'border hover:border-blue-300'}`}>
                 {pkg.popular && <div className="absolute top-0 right-0 bg-orange-500 text-white px-3 py-1 text-sm font-semibold rounded-bl-lg">
-                    Più scelto
+                    {t('pricing.popular')}
                   </div>}
                 <CardHeader className="text-center pb-4">
                   <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
@@ -228,7 +237,7 @@ const Index = () => {
                     </div>
                   </div>
                   <Button className={`w-full ${pkg.popular ? 'bg-orange-500 hover:bg-orange-600' : 'bg-blue-600 hover:bg-blue-700'} transition-colors duration-200`} onClick={() => handleBookNow(pkg.id)}>
-                    Scegli {pkg.name}
+                    {t('pricing.choose')} {pkg.name}
                   </Button>
                 </CardContent>
               </Card>)}
@@ -241,7 +250,7 @@ const Index = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
-              Il nostro team
+              {t('team.title')}
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
           </p>
@@ -268,7 +277,7 @@ const Index = () => {
                     <span className="font-medium">Intern presso KPMG & Digital Marketing</span>
                   </div>
                 </div>
-                <p className="text-gray-600 text-sm leading-relaxed">L’anno scorso dovevo liberare la mia stanza per l'estate e mi sono messo a cercare un deposito per le mie cose.
+                <p className="text-gray-600 text-sm leading-relaxed">L'anno scorso dovevo liberare la mia stanza per l'estate e mi sono messo a cercare un deposito per le mie cose.
 Su casaforte.com avrei dovuto pagare 108€. Lì è nata l'idea di depositostudenti.com.</p>
                 <div className="pt-4">
                   <a href="https://www.linkedin.com/in/niccol%C3%B2-venier-romano-794b57134/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-blue-600 hover:text-blue-800 transition-colors duration-200">
@@ -317,7 +326,7 @@ Su casaforte.com avrei dovuto pagare 108€. Lì è nata l'idea di depositostude
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
-              Domande Frequenti
+              {t('faq.title')}
             </h2>
           </div>
           
@@ -401,12 +410,12 @@ Su casaforte.com avrei dovuto pagare 108€. Lì è nata l'idea di depositostude
       <section className="py-20 bg-gradient-to-r from-blue-600 to-indigo-700 text-white">
         <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
           <h2 className="text-3xl lg:text-4xl font-bold mb-6">
-            Prenota oggi il tuo spazio
+            {t('cta.title')}
           </h2>
           <p className="text-xl mb-8 text-blue-100">
-            Posti limitati disponibili. Non aspettare, prenota ora il tuo deposito estivo!
+            {t('cta.subtitle')}
           </p>
-          <Button size="lg" className="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-8 py-4 text-lg rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105" onClick={() => setIsBookingOpen(true)}>👉 Prenota ora, paga a Settembre</Button>
+          <Button size="lg" className="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-8 py-4 text-lg rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105" onClick={() => setIsBookingOpen(true)}>{t('cta.button')}</Button>
         </div>
       </section>
 
@@ -415,13 +424,13 @@ Su casaforte.com avrei dovuto pagare 108€. Lì è nata l'idea di depositostude
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h3 className="text-2xl font-bold mb-4">DepositoStudenti</h3>
-            <p className="text-gray-400 mb-4">Il tuo partner per il deposito estivo</p>
+            <p className="text-gray-400 mb-4">{t('footer.tagline')}</p>
             <div className="flex justify-center space-x-6 text-sm text-gray-400">
               <span>© 2024 DepositoStudenti</span>
               <span>•</span>
-              <span>Privacy Policy</span>
+              <span>{t('footer.privacy')}</span>
               <span>•</span>
-              <span>Termini di Servizio</span>
+              <span>{t('footer.terms')}</span>
             </div>
           </div>
         </div>
