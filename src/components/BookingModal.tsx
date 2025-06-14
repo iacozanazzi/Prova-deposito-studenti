@@ -7,7 +7,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { MapPin, Calendar, Package, ArrowLeft, ArrowRight, Plus, Minus } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-
 interface BookingModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -22,50 +21,65 @@ interface BookingModalProps {
   }>;
   initialPackage?: string | null;
 }
-
-export const BookingModal = ({ isOpen, onClose, packages, initialPackage }: BookingModalProps) => {
+export const BookingModal = ({
+  isOpen,
+  onClose,
+  packages,
+  initialPackage
+}: BookingModalProps) => {
   const [step, setStep] = useState(1);
   const [selectedLocation, setSelectedLocation] = useState('');
-  const [quantities, setQuantities] = useState<Record<string, number>>(
-    packages.reduce((acc, pkg) => ({ ...acc, [pkg.id]: initialPackage === pkg.id ? 1 : 0 }), {})
-  );
+  const [quantities, setQuantities] = useState<Record<string, number>>(packages.reduce((acc, pkg) => ({
+    ...acc,
+    [pkg.id]: initialPackage === pkg.id ? 1 : 0
+  }), {}));
   const [formData, setFormData] = useState({
     nome: '',
     cognome: '',
     email: '',
     telefono: ''
   });
-  const { toast } = useToast();
-
-  const locations = [
-    { id: 'san-giobbe', name: 'Campus San Giobbe', date: '23 giugno', extra: 0 },
-    { id: 'santa-fosca', name: 'Campus X Mestre', date: '22 giugno', extra: 0 },
-    { id: 'santa-marta', name: 'Campus Santa Marta', date: '21 giugno', extra: 0 },
-    { id: 'campus-combo', name: 'Campus Combo', date: '24 giugno', extra: 0 }
-  ];
-
+  const {
+    toast
+  } = useToast();
+  const locations = [{
+    id: 'san-giobbe',
+    name: 'Campus San Giobbe',
+    date: '23 giugno',
+    extra: 0
+  }, {
+    id: 'santa-fosca',
+    name: 'Campus X Mestre',
+    date: '22 giugno',
+    extra: 0
+  }, {
+    id: 'santa-marta',
+    name: 'Campus Santa Marta',
+    date: '21 giugno',
+    extra: 0
+  }, {
+    id: 'campus-combo',
+    name: 'Campus Combo',
+    date: '24 giugno',
+    extra: 0
+  }];
   const updateQuantity = (packageId: string, change: number) => {
     setQuantities(prev => ({
       ...prev,
       [packageId]: Math.max(0, (prev[packageId] || 0) + change)
     }));
   };
-
   const getTotalSelectedQuantity = () => {
     return Object.values(quantities).reduce((sum, qty) => sum + qty, 0);
   };
-
   const getTotalPrice = () => {
     const packageTotal = packages.reduce((sum, pkg) => {
-      return sum + (pkg.price * (quantities[pkg.id] || 0));
+      return sum + pkg.price * (quantities[pkg.id] || 0);
     }, 0);
-    
     const selectedLocationData = locations.find(loc => loc.id === selectedLocation);
     const locationExtra = selectedLocationData?.extra || 0;
-    
     return packageTotal + (getTotalSelectedQuantity() > 0 ? locationExtra : 0);
   };
-
   const handleNext = () => {
     if (step === 1 && getTotalSelectedQuantity() === 0) {
       toast({
@@ -85,11 +99,9 @@ export const BookingModal = ({ isOpen, onClose, packages, initialPackage }: Book
     }
     setStep(step + 1);
   };
-
   const handleBack = () => {
     setStep(step - 1);
   };
-
   const handleSubmit = async () => {
     if (!formData.nome || !formData.cognome || !formData.email || !formData.telefono) {
       toast({
@@ -102,40 +114,24 @@ export const BookingModal = ({ isOpen, onClose, packages, initialPackage }: Book
 
     // Prepare webhook data with separate fields for each box type
     const selectedLocationData = locations.find(loc => loc.id === selectedLocation);
-    
+
     // Improved logic to find packages by multiple criteria
     const piccolaPackage = packages.find(pkg => {
       const name = pkg.name.toLowerCase();
       const id = pkg.id.toLowerCase();
-      return name.includes('piccol') || 
-             name.includes('small') || 
-             id.includes('piccol') || 
-             id.includes('small') ||
-             pkg.dimensions.includes('30x20x15');
+      return name.includes('piccol') || name.includes('small') || id.includes('piccol') || id.includes('small') || pkg.dimensions.includes('30x20x15');
     });
-    
     const mediaPackage = packages.find(pkg => {
       const name = pkg.name.toLowerCase();
       const id = pkg.id.toLowerCase();
-      return name.includes('medi') || 
-             name.includes('medium') || 
-             id.includes('medi') || 
-             id.includes('medium') ||
-             pkg.dimensions.includes('40x30x20');
+      return name.includes('medi') || name.includes('medium') || id.includes('medi') || id.includes('medium') || pkg.dimensions.includes('40x30x20');
     });
-    
     const grandePackage = packages.find(pkg => {
       const name = pkg.name.toLowerCase();
       const id = pkg.id.toLowerCase();
-      return name.includes('grand') || 
-             name.includes('large') || 
-             name.includes('big') ||
-             id.includes('grand') || 
-             id.includes('large') || 
-             id.includes('big') ||
-             pkg.dimensions.includes('50x40x30');
+      return name.includes('grand') || name.includes('large') || name.includes('big') || id.includes('grand') || id.includes('large') || id.includes('big') || pkg.dimensions.includes('50x40x30');
     });
-    
+
     // Enhanced debug logging
     console.log('=== PACKAGE IDENTIFICATION DEBUG ===');
     console.log('All available packages:');
@@ -147,83 +143,89 @@ export const BookingModal = ({ isOpen, onClose, packages, initialPackage }: Book
         currentQuantity: quantities[pkg.id] || 0
       });
     });
-    
     console.log('\nFound packages:');
-    console.log('Piccola/Small package:', piccolaPackage ? { id: piccolaPackage.id, name: piccolaPackage.name, quantity: quantities[piccolaPackage.id] || 0 } : 'NOT FOUND');
-    console.log('Media/Medium package:', mediaPackage ? { id: mediaPackage.id, name: mediaPackage.name, quantity: quantities[mediaPackage.id] || 0 } : 'NOT FOUND');
-    console.log('Grande/Large package:', grandePackage ? { id: grandePackage.id, name: grandePackage.name, quantity: quantities[grandePackage.id] || 0 } : 'NOT FOUND');
-    
+    console.log('Piccola/Small package:', piccolaPackage ? {
+      id: piccolaPackage.id,
+      name: piccolaPackage.name,
+      quantity: quantities[piccolaPackage.id] || 0
+    } : 'NOT FOUND');
+    console.log('Media/Medium package:', mediaPackage ? {
+      id: mediaPackage.id,
+      name: mediaPackage.name,
+      quantity: quantities[mediaPackage.id] || 0
+    } : 'NOT FOUND');
+    console.log('Grande/Large package:', grandePackage ? {
+      id: grandePackage.id,
+      name: grandePackage.name,
+      quantity: quantities[grandePackage.id] || 0
+    } : 'NOT FOUND');
     console.log('\nCurrent quantities object:', quantities);
-    
+
     // Calculate quantities and prices with fallback logic
-    const quantitaPiccole = piccolaPackage ? (quantities[piccolaPackage.id] || 0) : 0;
-    const quantitaMediae = mediaPackage ? (quantities[mediaPackage.id] || 0) : 0;
-    const quantitaGrandi = grandePackage ? (quantities[grandePackage.id] || 0) : 0;
-    
-    const prezzoPiccole = piccolaPackage ? (piccolaPackage.price * quantitaPiccole) : 0;
-    const prezzoMediae = mediaPackage ? (mediaPackage.price * quantitaMediae) : 0;
-    const prezzoGrandi = grandePackage ? (grandePackage.price * quantitaGrandi) : 0;
-    
+    const quantitaPiccole = piccolaPackage ? quantities[piccolaPackage.id] || 0 : 0;
+    const quantitaMediae = mediaPackage ? quantities[mediaPackage.id] || 0 : 0;
+    const quantitaGrandi = grandePackage ? quantities[grandePackage.id] || 0 : 0;
+    const prezzoPiccole = piccolaPackage ? piccolaPackage.price * quantitaPiccole : 0;
+    const prezzoMediae = mediaPackage ? mediaPackage.price * quantitaMediae : 0;
+    const prezzoGrandi = grandePackage ? grandePackage.price * quantitaGrandi : 0;
     console.log('\nCalculated values:');
     console.log('Piccole - quantity:', quantitaPiccole, 'price:', prezzoPiccole);
     console.log('Medie - quantity:', quantitaMediae, 'price:', prezzoMediae);
     console.log('Grandi - quantity:', quantitaGrandi, 'price:', prezzoGrandi);
-    
     const webhookData = {
       // Customer data
       customer_nome: formData.nome,
       customer_cognome: formData.cognome,
       customer_email: formData.email,
       customer_telefono: formData.telefono,
-      
       // Location data
       location_id: selectedLocation,
       location_name: selectedLocationData?.name || '',
       location_date: selectedLocationData?.date || '',
-      
       // Box data - Piccole/Small
       quantita_scatole_piccole: quantitaPiccole,
       prezzo_scatole_piccole: prezzoPiccole,
-      
       // Box data - Medie/Medium
       quantita_scatole_medie: quantitaMediae,
       prezzo_scatole_medie: prezzoMediae,
-      
       // Box data - Grandi/Large
       quantita_scatole_grandi: quantitaGrandi,
       prezzo_scatole_grandi: prezzoGrandi,
-      
       // Totals
       totale_quantita: getTotalSelectedQuantity(),
       prezzo_totale: getTotalPrice(),
-      
       // Metadata
       timestamp: new Date().toISOString()
     };
-
     console.log('\n=== FINAL WEBHOOK DATA ===');
     console.log('Webhook data being sent:', JSON.stringify(webhookData, null, 2));
-
     try {
       const response = await fetch('https://hook.eu2.make.com/whrew6a5rn4cbnv2gz0gc23fkk69ktfh', {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
+          'Content-Type': 'application/json'
         },
         body: JSON.stringify(webhookData)
       });
-
       if (response.ok) {
         toast({
           title: "Prenotazione ricevuta!",
-          description: "Ti contatteremo presto per confermare tutti i dettagli",
+          description: "Ti contatteremo presto per confermare tutti i dettagli"
         });
-        
+
         // Reset form and close modal
         setStep(1);
-        setQuantities(packages.reduce((acc, pkg) => ({ ...acc, [pkg.id]: 0 }), {}));
+        setQuantities(packages.reduce((acc, pkg) => ({
+          ...acc,
+          [pkg.id]: 0
+        }), {}));
         setSelectedLocation('');
-        setFormData({ nome: '', cognome: '', email: '', telefono: '' });
+        setFormData({
+          nome: '',
+          cognome: '',
+          email: '',
+          telefono: ''
+        });
         onClose();
       } else {
         throw new Error('Failed to send booking data');
@@ -237,16 +239,16 @@ export const BookingModal = ({ isOpen, onClose, packages, initialPackage }: Book
       });
     }
   };
-
   const handleClose = () => {
     setStep(1);
-    setQuantities(packages.reduce((acc, pkg) => ({ ...acc, [pkg.id]: initialPackage === pkg.id ? 1 : 0 }), {}));
+    setQuantities(packages.reduce((acc, pkg) => ({
+      ...acc,
+      [pkg.id]: initialPackage === pkg.id ? 1 : 0
+    }), {}));
     setSelectedLocation('');
     onClose();
   };
-
-  return (
-    <Dialog open={isOpen} onOpenChange={handleClose}>
+  return <Dialog open={isOpen} onOpenChange={handleClose}>
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="text-2xl font-bold text-center">
@@ -254,40 +256,22 @@ export const BookingModal = ({ isOpen, onClose, packages, initialPackage }: Book
           </DialogTitle>
           <div className="flex justify-center mt-4">
             <div className="flex space-x-2">
-              {[1, 2, 3].map((num) => (
-                <div
-                  key={num}
-                  className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
-                    step >= num
-                      ? 'bg-blue-600 text-white'
-                      : 'bg-gray-200 text-gray-400'
-                  }`}
-                >
+              {[1, 2, 3].map(num => <div key={num} className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${step >= num ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-400'}`}>
                   {num}
-                </div>
-              ))}
+                </div>)}
             </div>
           </div>
         </DialogHeader>
 
         {/* Step 1: Package Selection with Quantities */}
-        {step === 1 && (
-          <div className="space-y-6">
+        {step === 1 && <div className="space-y-6">
             <div className="text-center">
-              <h3 className="text-lg font-semibold mb-2">Scegli le tue scatole</h3>
-              <p className="text-gray-600">Seleziona la quantità per ogni tipologia di scatola</p>
+              <h3 className="text-lg font-semibold mb-2">Choose your boxes</h3>
+              <p className="text-gray-600">Select the quantity you need for each type</p>
             </div>
             
             <div className="grid gap-4">
-              {packages.map((pkg) => (
-                <Card
-                  key={pkg.id}
-                  className={`border transition-all duration-200 ${
-                    quantities[pkg.id] > 0
-                      ? 'border-2 border-blue-500 bg-blue-50'
-                      : 'hover:border-blue-300 hover:bg-gray-50'
-                  }`}
-                >
+              {packages.map(pkg => <Card key={pkg.id} className={`border transition-all duration-200 ${quantities[pkg.id] > 0 ? 'border-2 border-blue-500 bg-blue-50' : 'hover:border-blue-300 hover:bg-gray-50'}`}>
                   <CardHeader className="pb-3">
                     <div className="flex justify-between items-start">
                       <div>
@@ -310,43 +294,28 @@ export const BookingModal = ({ isOpen, onClose, packages, initialPackage }: Book
                     <div className="flex items-center justify-between">
                       <span className="text-sm font-medium">Quantità:</span>
                       <div className="flex items-center gap-3">
-                        <Button
-                          variant="outline"
-                          size="icon"
-                          className="h-8 w-8"
-                          onClick={() => updateQuantity(pkg.id, -1)}
-                          disabled={quantities[pkg.id] === 0}
-                        >
+                        <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => updateQuantity(pkg.id, -1)} disabled={quantities[pkg.id] === 0}>
                           <Minus className="w-4 h-4" />
                         </Button>
                         <span className="w-8 text-center font-semibold">
                           {quantities[pkg.id] || 0}
                         </span>
-                        <Button
-                          variant="outline"
-                          size="icon"
-                          className="h-8 w-8"
-                          onClick={() => updateQuantity(pkg.id, 1)}
-                        >
+                        <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => updateQuantity(pkg.id, 1)}>
                           <Plus className="w-4 h-4" />
                         </Button>
                       </div>
                     </div>
                     
-                    {quantities[pkg.id] > 0 && (
-                      <div className="mt-2 text-right">
+                    {quantities[pkg.id] > 0 && <div className="mt-2 text-right">
                         <span className="text-sm font-medium text-blue-600">
                           Subtotale: {(pkg.price * quantities[pkg.id]).toFixed(0)}€
                         </span>
-                      </div>
-                    )}
+                      </div>}
                   </CardContent>
-                </Card>
-              ))}
+                </Card>)}
             </div>
 
-            {getTotalSelectedQuantity() > 0 && (
-              <div className="bg-gray-50 p-4 rounded-lg">
+            {getTotalSelectedQuantity() > 0 && <div className="bg-gray-50 p-4 rounded-lg">
                 <div className="flex justify-between items-center">
                   <span className="font-medium">Totale scatole selezionate:</span>
                   <span className="font-bold">{getTotalSelectedQuantity()}</span>
@@ -355,36 +324,24 @@ export const BookingModal = ({ isOpen, onClose, packages, initialPackage }: Book
                   <span className="font-medium">Subtotale:</span>
                   <span className="font-bold text-blue-600">{getTotalPrice()}€</span>
                 </div>
-              </div>
-            )}
+              </div>}
 
             <div className="flex justify-end">
               <Button onClick={handleNext} disabled={getTotalSelectedQuantity() === 0}>
                 Continua <ArrowRight className="w-4 h-4 ml-2" />
               </Button>
             </div>
-          </div>
-        )}
+          </div>}
 
         {/* Step 2: Location Selection */}
-        {step === 2 && (
-          <div className="space-y-6">
+        {step === 2 && <div className="space-y-6">
             <div className="text-center">
               <h3 className="text-lg font-semibold mb-2">Scegli il punto di ritiro</h3>
               <p className="text-gray-600">Dove vuoi che ritiriamo le tue scatole?</p>
             </div>
 
             <div className="grid gap-4">
-              {locations.map((location) => (
-                <Card
-                  key={location.id}
-                  className={`cursor-pointer transition-all duration-200 ${
-                    selectedLocation === location.id
-                      ? 'border-2 border-blue-500 bg-blue-50'
-                      : 'border hover:border-blue-300 hover:bg-gray-50'
-                  }`}
-                  onClick={() => setSelectedLocation(location.id)}
-                >
+              {locations.map(location => <Card key={location.id} className={`cursor-pointer transition-all duration-200 ${selectedLocation === location.id ? 'border-2 border-blue-500 bg-blue-50' : 'border hover:border-blue-300 hover:bg-gray-50'}`} onClick={() => setSelectedLocation(location.id)}>
                   <CardHeader>
                     <div className="flex justify-between items-center">
                       <div className="flex items-center gap-3">
@@ -397,13 +354,10 @@ export const BookingModal = ({ isOpen, onClose, packages, initialPackage }: Book
                           </CardDescription>
                         </div>
                       </div>
-                      {location.extra > 0 && (
-                        <Badge variant="outline">+{location.extra}€</Badge>
-                      )}
+                      {location.extra > 0 && <Badge variant="outline">+{location.extra}€</Badge>}
                     </div>
                   </CardHeader>
-                </Card>
-              ))}
+                </Card>)}
             </div>
 
             <div className="flex justify-between">
@@ -414,12 +368,10 @@ export const BookingModal = ({ isOpen, onClose, packages, initialPackage }: Book
                 Continua <ArrowRight className="w-4 h-4 ml-2" />
               </Button>
             </div>
-          </div>
-        )}
+          </div>}
 
         {/* Step 3: User Information */}
-        {step === 3 && (
-          <div className="space-y-6">
+        {step === 3 && <div className="space-y-6">
             <div className="text-center">
               <h3 className="text-lg font-semibold mb-2">I tuoi dati</h3>
               <p className="text-gray-600">Compila i tuoi dati per completare la prenotazione</p>
@@ -431,22 +383,18 @@ export const BookingModal = ({ isOpen, onClose, packages, initialPackage }: Book
                 <CardTitle className="text-base">Riepilogo ordine</CardTitle>
               </CardHeader>
               <CardContent className="space-y-2">
-                {packages.map((pkg) => {
-                  const qty = quantities[pkg.id];
-                  if (qty === 0) return null;
-                  return (
-                    <div key={pkg.id} className="flex justify-between text-sm">
+                {packages.map(pkg => {
+              const qty = quantities[pkg.id];
+              if (qty === 0) return null;
+              return <div key={pkg.id} className="flex justify-between text-sm">
                       <span>{pkg.name} x{qty}</span>
-                      <span>{(pkg.price * qty)}€</span>
-                    </div>
-                  );
-                })}
-                {selectedLocation && locations.find(loc => loc.id === selectedLocation)?.extra && (
-                  <div className="flex justify-between text-sm">
+                      <span>{pkg.price * qty}€</span>
+                    </div>;
+            })}
+                {selectedLocation && locations.find(loc => loc.id === selectedLocation)?.extra && <div className="flex justify-between text-sm">
                     <span>{locations.find(loc => loc.id === selectedLocation)?.name}</span>
                     <span>+{locations.find(loc => loc.id === selectedLocation)?.extra}€</span>
-                  </div>
-                )}
+                  </div>}
                 <hr />
                 <div className="flex justify-between font-semibold">
                   <span>Totale</span>
@@ -459,41 +407,31 @@ export const BookingModal = ({ isOpen, onClose, packages, initialPackage }: Book
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <Label htmlFor="nome">Nome *</Label>
-                <Input
-                  id="nome"
-                  value={formData.nome}
-                  onChange={(e) => setFormData({...formData, nome: e.target.value})}
-                  placeholder="Il tuo nome"
-                />
+                <Input id="nome" value={formData.nome} onChange={e => setFormData({
+              ...formData,
+              nome: e.target.value
+            })} placeholder="Il tuo nome" />
               </div>
               <div>
                 <Label htmlFor="cognome">Cognome *</Label>
-                <Input
-                  id="cognome"
-                  value={formData.cognome}
-                  onChange={(e) => setFormData({...formData, cognome: e.target.value})}
-                  placeholder="Il tuo cognome"
-                />
+                <Input id="cognome" value={formData.cognome} onChange={e => setFormData({
+              ...formData,
+              cognome: e.target.value
+            })} placeholder="Il tuo cognome" />
               </div>
               <div className="col-span-2">
                 <Label htmlFor="email">Email *</Label>
-                <Input
-                  id="email"
-                  type="email"
-                  value={formData.email}
-                  onChange={(e) => setFormData({...formData, email: e.target.value})}
-                  placeholder="la-tua-email@esempio.com"
-                />
+                <Input id="email" type="email" value={formData.email} onChange={e => setFormData({
+              ...formData,
+              email: e.target.value
+            })} placeholder="la-tua-email@esempio.com" />
               </div>
               <div className="col-span-2">
                 <Label htmlFor="telefono">Numero di telefono *</Label>
-                <Input
-                  id="telefono"
-                  type="tel"
-                  value={formData.telefono}
-                  onChange={(e) => setFormData({...formData, telefono: e.target.value})}
-                  placeholder="+39 123 456 7890"
-                />
+                <Input id="telefono" type="tel" value={formData.telefono} onChange={e => setFormData({
+              ...formData,
+              telefono: e.target.value
+            })} placeholder="+39 123 456 7890" />
               </div>
             </div>
 
@@ -508,9 +446,7 @@ export const BookingModal = ({ isOpen, onClose, packages, initialPackage }: Book
                 <p className="text-xs text-gray-500 mt-1">posti limitati</p>
               </div>
             </div>
-          </div>
-        )}
+          </div>}
       </DialogContent>
-    </Dialog>
-  );
+    </Dialog>;
 };
