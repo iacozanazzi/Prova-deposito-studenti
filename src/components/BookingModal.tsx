@@ -7,6 +7,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { MapPin, Calendar, Package, ArrowLeft, ArrowRight, Plus, Minus } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { supabase } from "@/integrations/supabase/client";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 interface BookingModalProps {
   isOpen: boolean;
@@ -35,7 +37,9 @@ export const BookingModal = ({ isOpen, onClose, packages, initialPackage }: Book
     email: '',
     telefono: ''
   });
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
+  const { language } = useLanguage();
 
   const locations = [
     { id: 'san-giobbe', name: 'Campus San Giobbe', date: '23 giugno', extra: 0 },
@@ -100,141 +104,111 @@ export const BookingModal = ({ isOpen, onClose, packages, initialPackage }: Book
       return;
     }
 
-    // Prepare webhook data with separate fields for each box type
-    const selectedLocationData = locations.find(loc => loc.id === selectedLocation);
-    
-    // Improved logic to find packages by multiple criteria
-    const piccolaPackage = packages.find(pkg => {
-      const name = pkg.name.toLowerCase();
-      const id = pkg.id.toLowerCase();
-      return name.includes('piccol') || 
-             name.includes('small') || 
-             id.includes('piccol') || 
-             id.includes('small') ||
-             pkg.dimensions.includes('30x20x15');
-    });
-    
-    const mediaPackage = packages.find(pkg => {
-      const name = pkg.name.toLowerCase();
-      const id = pkg.id.toLowerCase();
-      return name.includes('medi') || 
-             name.includes('medium') || 
-             id.includes('medi') || 
-             id.includes('medium') ||
-             pkg.dimensions.includes('40x30x20');
-    });
-    
-    const grandePackage = packages.find(pkg => {
-      const name = pkg.name.toLowerCase();
-      const id = pkg.id.toLowerCase();
-      return name.includes('grand') || 
-             name.includes('large') || 
-             name.includes('big') ||
-             id.includes('grand') || 
-             id.includes('large') || 
-             id.includes('big') ||
-             pkg.dimensions.includes('50x40x30');
-    });
-    
-    // Enhanced debug logging
-    console.log('=== PACKAGE IDENTIFICATION DEBUG ===');
-    console.log('All available packages:');
-    packages.forEach((pkg, index) => {
-      console.log(`Package ${index + 1}:`, {
-        id: pkg.id,
-        name: pkg.name,
-        dimensions: pkg.dimensions,
-        currentQuantity: quantities[pkg.id] || 0
-      });
-    });
-    
-    console.log('\nFound packages:');
-    console.log('Piccola/Small package:', piccolaPackage ? { id: piccolaPackage.id, name: piccolaPackage.name, quantity: quantities[piccolaPackage.id] || 0 } : 'NOT FOUND');
-    console.log('Media/Medium package:', mediaPackage ? { id: mediaPackage.id, name: mediaPackage.name, quantity: quantities[mediaPackage.id] || 0 } : 'NOT FOUND');
-    console.log('Grande/Large package:', grandePackage ? { id: grandePackage.id, name: grandePackage.name, quantity: quantities[grandePackage.id] || 0 } : 'NOT FOUND');
-    
-    console.log('\nCurrent quantities object:', quantities);
-    
-    // Calculate quantities and prices with fallback logic
-    const quantitaPiccole = piccolaPackage ? (quantities[piccolaPackage.id] || 0) : 0;
-    const quantitaMediae = mediaPackage ? (quantities[mediaPackage.id] || 0) : 0;
-    const quantitaGrandi = grandePackage ? (quantities[grandePackage.id] || 0) : 0;
-    
-    const prezzoPiccole = piccolaPackage ? (piccolaPackage.price * quantitaPiccole) : 0;
-    const prezzoMediae = mediaPackage ? (mediaPackage.price * quantitaMediae) : 0;
-    const prezzoGrandi = grandePackage ? (grandePackage.price * quantitaGrandi) : 0;
-    
-    console.log('\nCalculated values:');
-    console.log('Piccole - quantity:', quantitaPiccole, 'price:', prezzoPiccole);
-    console.log('Medie - quantity:', quantitaMediae, 'price:', prezzoMediae);
-    console.log('Grandi - quantity:', quantitaGrandi, 'price:', prezzoGrandi);
-    
-    const webhookData = {
-      // Customer data
-      customer_nome: formData.nome,
-      customer_cognome: formData.cognome,
-      customer_email: formData.email,
-      customer_telefono: formData.telefono,
-      
-      // Location data
-      location_id: selectedLocation,
-      location_name: selectedLocationData?.name || '',
-      location_date: selectedLocationData?.date || '',
-      
-      // Box data - Piccole/Small
-      quantita_scatole_piccole: quantitaPiccole,
-      prezzo_scatole_piccole: prezzoPiccole,
-      
-      // Box data - Medie/Medium
-      quantita_scatole_medie: quantitaMediae,
-      prezzo_scatole_medie: prezzoMediae,
-      
-      // Box data - Grandi/Large
-      quantita_scatole_grandi: quantitaGrandi,
-      prezzo_scatole_grandi: prezzoGrandi,
-      
-      // Totals
-      totale_quantita: getTotalSelectedQuantity(),
-      prezzo_totale: getTotalPrice(),
-      
-      // Metadata
-      timestamp: new Date().toISOString()
-    };
-
-    console.log('\n=== FINAL WEBHOOK DATA ===');
-    console.log('Webhook data being sent:', JSON.stringify(webhookData, null, 2));
+    setIsSubmitting(true);
 
     try {
-      const response = await fetch('https://hook.eu2.make.com/whrew6a5rn4cbnv2gz0gc23fkk69ktfh', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(webhookData)
+      // Prepare booking data for Supabase
+      const selectedLocationData = locations.find(loc => loc.id === selectedLocation);
+      
+      // Find packages by multiple criteria (same logic as before)
+      const piccolaPackage = packages.find(pkg => {
+        const name = pkg.name.toLowerCase();
+        const id = pkg.id.toLowerCase();
+        return name.includes('piccol') || 
+               name.includes('small') || 
+               id.includes('piccol') || 
+               id.includes('small') ||
+               pkg.dimensions.includes('30x20x15');
+      });
+      
+      const mediaPackage = packages.find(pkg => {
+        const name = pkg.name.toLowerCase();
+        const id = pkg.id.toLowerCase();
+        return name.includes('medi') || 
+               name.includes('medium') || 
+               id.includes('medi') || 
+               id.includes('medium') ||
+               pkg.dimensions.includes('40x30x20');
+      });
+      
+      const grandePackage = packages.find(pkg => {
+        const name = pkg.name.toLowerCase();
+        const id = pkg.id.toLowerCase();
+        return name.includes('grand') || 
+               name.includes('large') || 
+               name.includes('big') ||
+               id.includes('grand') || 
+               id.includes('large') || 
+               id.includes('big') ||
+               pkg.dimensions.includes('50x40x30');
       });
 
-      if (response.ok) {
-        toast({
-          title: "Prenotazione ricevuta!",
-          description: "Ti contatteremo presto per confermare tutti i dettagli",
-        });
-        
-        // Reset form and close modal
-        setStep(1);
-        setQuantities(packages.reduce((acc, pkg) => ({ ...acc, [pkg.id]: 0 }), {}));
-        setSelectedLocation('');
-        setFormData({ nome: '', cognome: '', email: '', telefono: '' });
-        onClose();
-      } else {
-        throw new Error('Failed to send booking data');
+      const quantitaPiccole = piccolaPackage ? (quantities[piccolaPackage.id] || 0) : 0;
+      const quantitaMediae = mediaPackage ? (quantities[mediaPackage.id] || 0) : 0;
+      const quantitaGrandi = grandePackage ? (quantities[grandePackage.id] || 0) : 0;
+      
+      const prezzoPiccole = piccolaPackage ? (piccolaPackage.price * quantitaPiccole) : 0;
+      const prezzoMediae = mediaPackage ? (mediaPackage.price * quantitaMediae) : 0;
+      const prezzoGrandi = grandePackage ? (grandePackage.price * quantitaGrandi) : 0;
+
+      // Save to Supabase
+      const bookingData = {
+        customer_nome: formData.nome,
+        customer_cognome: formData.cognome,
+        customer_email: formData.email,
+        customer_telefono: formData.telefono,
+        location_id: selectedLocation,
+        location_name: selectedLocationData?.name || '',
+        location_date: selectedLocationData?.date || '',
+        quantita_scatole_piccole: quantitaPiccole,
+        prezzo_scatole_piccole: prezzoPiccole,
+        quantita_scatole_medie: quantitaMediae,
+        prezzo_scatole_medie: prezzoMediae,
+        quantita_scatole_grandi: quantitaGrandi,
+        prezzo_scatole_grandi: prezzoGrandi,
+        totale_quantita: getTotalSelectedQuantity(),
+        prezzo_totale: getTotalPrice(),
+        customer_language: language,
+        status: 'pending'
+      };
+
+      console.log('Saving booking to Supabase:', bookingData);
+
+      const { data, error } = await supabase
+        .from('bookings')
+        .insert([bookingData])
+        .select()
+        .single();
+
+      if (error) {
+        console.error('Supabase error:', error);
+        throw new Error('Failed to save booking: ' + error.message);
       }
+
+      console.log('Booking saved successfully:', data);
+
+      // Show success message
+      toast({
+        title: "Prenotazione ricevuta!",
+        description: "Ti contatteremo presto per confermare tutti i dettagli. Riceverai anche un'email di conferma.",
+      });
+      
+      // Reset form and close modal
+      setStep(1);
+      setQuantities(packages.reduce((acc, pkg) => ({ ...acc, [pkg.id]: 0 }), {}));
+      setSelectedLocation('');
+      setFormData({ nome: '', cognome: '', email: '', telefono: '' });
+      onClose();
+
     } catch (error) {
-      console.error('Error sending webhook:', error);
+      console.error('Error saving booking:', error);
       toast({
         title: "Errore nell'invio",
         description: "Si è verificato un errore durante l'invio della prenotazione. Riprova.",
         variant: "destructive"
       });
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -464,6 +438,7 @@ export const BookingModal = ({ isOpen, onClose, packages, initialPackage }: Book
                   value={formData.nome}
                   onChange={(e) => setFormData({...formData, nome: e.target.value})}
                   placeholder="Il tuo nome"
+                  disabled={isSubmitting}
                 />
               </div>
               <div>
@@ -473,6 +448,7 @@ export const BookingModal = ({ isOpen, onClose, packages, initialPackage }: Book
                   value={formData.cognome}
                   onChange={(e) => setFormData({...formData, cognome: e.target.value})}
                   placeholder="Il tuo cognome"
+                  disabled={isSubmitting}
                 />
               </div>
               <div className="col-span-2">
@@ -483,6 +459,7 @@ export const BookingModal = ({ isOpen, onClose, packages, initialPackage }: Book
                   value={formData.email}
                   onChange={(e) => setFormData({...formData, email: e.target.value})}
                   placeholder="la-tua-email@esempio.com"
+                  disabled={isSubmitting}
                 />
               </div>
               <div className="col-span-2">
@@ -493,17 +470,22 @@ export const BookingModal = ({ isOpen, onClose, packages, initialPackage }: Book
                   value={formData.telefono}
                   onChange={(e) => setFormData({...formData, telefono: e.target.value})}
                   placeholder="+39 123 456 7890"
+                  disabled={isSubmitting}
                 />
               </div>
             </div>
 
             <div className="flex justify-between">
-              <Button variant="outline" onClick={handleBack}>
+              <Button variant="outline" onClick={handleBack} disabled={isSubmitting}>
                 <ArrowLeft className="w-4 h-4 mr-2" /> Indietro
               </Button>
               <div className="text-right">
-                <Button onClick={handleSubmit} className="bg-green-600 hover:bg-green-700">
-                  Prenota il tuo posto
+                <Button 
+                  onClick={handleSubmit} 
+                  className="bg-green-600 hover:bg-green-700"
+                  disabled={isSubmitting}
+                >
+                  {isSubmitting ? 'Invio in corso...' : 'Prenota il tuo posto'}
                 </Button>
                 <p className="text-xs text-gray-500 mt-1">posti limitati</p>
               </div>
