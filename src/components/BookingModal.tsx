@@ -317,11 +317,11 @@ export const BookingModal = ({
 
             {getTotalSelectedQuantity() > 0 && <div className="bg-gray-50 p-4 rounded-lg">
                 <div className="flex justify-between items-center">
-                  <span className="font-medium">Totale scatole selezionate:</span>
+                  <span className="font-medium">Total :</span>
                   <span className="font-bold">{getTotalSelectedQuantity()}</span>
                 </div>
                 <div className="flex justify-between items-center mt-1">
-                  <span className="font-medium">Subtotale:</span>
+                  <span className="font-medium">Subtotal:</span>
                   <span className="font-bold text-blue-600">{getTotalPrice()}€</span>
                 </div>
               </div>}
