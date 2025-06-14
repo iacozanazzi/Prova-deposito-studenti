@@ -9,75 +9,7 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
-      bookings: {
-        Row: {
-          created_at: string
-          customer_cognome: string
-          customer_email: string
-          customer_language: string | null
-          customer_nome: string
-          customer_telefono: string
-          id: string
-          location_date: string
-          location_id: string
-          location_name: string
-          prezzo_scatole_grandi: number | null
-          prezzo_scatole_medie: number | null
-          prezzo_scatole_piccole: number | null
-          prezzo_totale: number
-          quantita_scatole_grandi: number | null
-          quantita_scatole_medie: number | null
-          quantita_scatole_piccole: number | null
-          status: string | null
-          totale_quantita: number
-          updated_at: string
-        }
-        Insert: {
-          created_at?: string
-          customer_cognome: string
-          customer_email: string
-          customer_language?: string | null
-          customer_nome: string
-          customer_telefono: string
-          id?: string
-          location_date: string
-          location_id: string
-          location_name: string
-          prezzo_scatole_grandi?: number | null
-          prezzo_scatole_medie?: number | null
-          prezzo_scatole_piccole?: number | null
-          prezzo_totale: number
-          quantita_scatole_grandi?: number | null
-          quantita_scatole_medie?: number | null
-          quantita_scatole_piccole?: number | null
-          status?: string | null
-          totale_quantita: number
-          updated_at?: string
-        }
-        Update: {
-          created_at?: string
-          customer_cognome?: string
-          customer_email?: string
-          customer_language?: string | null
-          customer_nome?: string
-          customer_telefono?: string
-          id?: string
-          location_date?: string
-          location_id?: string
-          location_name?: string
-          prezzo_scatole_grandi?: number | null
-          prezzo_scatole_medie?: number | null
-          prezzo_scatole_piccole?: number | null
-          prezzo_totale?: number
-          quantita_scatole_grandi?: number | null
-          quantita_scatole_medie?: number | null
-          quantita_scatole_piccole?: number | null
-          status?: string | null
-          totale_quantita?: number
-          updated_at?: string
-        }
-        Relationships: []
-      }
+      [_ in never]: never
     }
     Views: {
       [_ in never]: never
