@@ -1,4 +1,3 @@
-
 import React, { createContext, useContext, useState, useEffect } from 'react';
 
 type Language = 'it' | 'en';
@@ -74,7 +73,7 @@ const translations = {
   en: {
     // Hero section
     'hero.title': 'Empty your room,',
-    'hero.titleHighlight': 'zero stress',
+    'hero.titleHighlight': 'stress free',
     'hero.subtitle': 'Pack your things, we\'ll come pick them up, store them in our warehouse all summer, and return them to you in September!',
     'hero.cta': '👉 Book now, pay in September',
     'hero.availability': 'Limited spots available for June',
