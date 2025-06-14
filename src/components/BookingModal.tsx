@@ -327,7 +327,7 @@ export const BookingModal = ({
               </div>}
 
             <div className="flex justify-end">
-              <Button onClick={handleNext} disabled={getTotalSelectedQuantity() === 0}>
+              <Button onClick={handleNext} disabled={getTotalSelectedQuantity() === 0} className="text-base">
                 Continua <ArrowRight className="w-4 h-4 ml-2" />
               </Button>
             </div>
