@@ -251,9 +251,7 @@ export const BookingModal = ({
   return <Dialog open={isOpen} onOpenChange={handleClose}>
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle className="text-2xl font-bold text-center">
-            Prenota il tuo deposito
-          </DialogTitle>
+          <DialogTitle className="text-2xl font-bold text-center">Book your deposit</DialogTitle>
           <div className="flex justify-center mt-4">
             <div className="flex space-x-2">
               {[1, 2, 3].map(num => <div key={num} className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${step >= num ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-400'}`}>
@@ -336,8 +334,8 @@ export const BookingModal = ({
         {/* Step 2: Location Selection */}
         {step === 2 && <div className="space-y-6">
             <div className="text-center">
-              <h3 className="text-lg font-semibold mb-2">Scegli il punto di ritiro</h3>
-              <p className="text-gray-600">Dove vuoi che ritiriamo le tue scatole?</p>
+              <h3 className="text-lg font-semibold mb-2">Choose your pick up site</h3>
+              <p className="text-gray-600">Where do you want us to pick up your boxes?</p>
             </div>
 
             <div className="grid gap-4">
