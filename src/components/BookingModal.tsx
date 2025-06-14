@@ -7,6 +7,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { MapPin, Calendar, Package, ArrowLeft, ArrowRight, Plus, Minus } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useLanguage } from "@/contexts/LanguageContext";
+
 interface BookingModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -21,12 +23,14 @@ interface BookingModalProps {
   }>;
   initialPackage?: string | null;
 }
+
 export const BookingModal = ({
   isOpen,
   onClose,
   packages,
   initialPackage
 }: BookingModalProps) => {
+  const { t, language } = useLanguage();
   const [step, setStep] = useState(1);
   const [selectedLocation, setSelectedLocation] = useState('');
   const [quantities, setQuantities] = useState<Record<string, number>>(packages.reduce((acc, pkg) => ({
@@ -42,27 +46,29 @@ export const BookingModal = ({
   const {
     toast
   } = useToast();
+  
   const locations = [{
     id: 'san-giobbe',
     name: 'Campus San Giobbe',
-    date: '23 giugno',
+    date: language === 'en' ? 'June 23rd' : '23 giugno',
     extra: 0
   }, {
     id: 'santa-fosca',
     name: 'Campus X Mestre',
-    date: '22 giugno',
+    date: language === 'en' ? 'June 22nd' : '22 giugno',
     extra: 0
   }, {
     id: 'santa-marta',
     name: 'Campus Santa Marta',
-    date: '21 giugno',
+    date: language === 'en' ? 'June 21st' : '21 giugno',
     extra: 0
   }, {
     id: 'campus-combo',
     name: 'Campus Combo',
-    date: '24 giugno',
+    date: language === 'en' ? 'June 24th' : '24 giugno',
     extra: 0
   }];
+
   const updateQuantity = (packageId: string, change: number) => {
     setQuantities(prev => ({
       ...prev,
@@ -80,19 +86,20 @@ export const BookingModal = ({
     const locationExtra = selectedLocationData?.extra || 0;
     return packageTotal + (getTotalSelectedQuantity() > 0 ? locationExtra : 0);
   };
+
   const handleNext = () => {
     if (step === 1 && getTotalSelectedQuantity() === 0) {
       toast({
-        title: "Seleziona almeno una scatola",
-        description: "Devi selezionare almeno una scatola per continuare",
+        title: language === 'en' ? "Select at least one box" : "Seleziona almeno una scatola",
+        description: language === 'en' ? "You must select at least one box to continue" : "Devi selezionare almeno una scatola per continuare",
         variant: "destructive"
       });
       return;
     }
     if (step === 2 && !selectedLocation) {
       toast({
-        title: "Seleziona una località",
-        description: "Devi selezionare un punto di ritiro per continuare",
+        title: language === 'en' ? "Select a location" : "Seleziona una località",
+        description: language === 'en' ? "You must select a pickup location to continue" : "Devi selezionare un punto di ritiro per continuare",
         variant: "destructive"
       });
       return;
@@ -102,11 +109,12 @@ export const BookingModal = ({
   const handleBack = () => {
     setStep(step - 1);
   };
+
   const handleSubmit = async () => {
     if (!formData.nome || !formData.cognome || !formData.email || !formData.telefono) {
       toast({
-        title: "Compila tutti i campi",
-        description: "Tutti i campi sono obbligatori per completare la prenotazione",
+        title: language === 'en' ? "Fill all fields" : "Compila tutti i campi",
+        description: language === 'en' ? "All fields are required to complete the booking" : "Tutti i campi sono obbligatori per completare la prenotazione",
         variant: "destructive"
       });
       return;
@@ -209,8 +217,8 @@ export const BookingModal = ({
       });
       if (response.ok) {
         toast({
-          title: "Prenotazione ricevuta!",
-          description: "Ti contatteremo presto per confermare tutti i dettagli"
+          title: language === 'en' ? "Booking received!" : "Prenotazione ricevuta!",
+          description: language === 'en' ? "We'll contact you soon to confirm all details" : "Ti contatteremo presto per confermare tutti i dettagli"
         });
 
         // Reset form and close modal
@@ -233,12 +241,13 @@ export const BookingModal = ({
     } catch (error) {
       console.error('Error sending webhook:', error);
       toast({
-        title: "Errore nell'invio",
-        description: "Si è verificato un errore durante l'invio della prenotazione. Riprova.",
+        title: language === 'en' ? "Error sending" : "Errore nell'invio",
+        description: language === 'en' ? "An error occurred while sending the booking. Please try again." : "Si è verificato un errore durante l'invio della prenotazione. Riprova.",
         variant: "destructive"
       });
     }
   };
+
   const handleClose = () => {
     setStep(1);
     setQuantities(packages.reduce((acc, pkg) => ({
@@ -248,10 +257,13 @@ export const BookingModal = ({
     setSelectedLocation('');
     onClose();
   };
+
   return <Dialog open={isOpen} onOpenChange={handleClose}>
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle className="text-2xl font-bold text-center">Book your deposit</DialogTitle>
+          <DialogTitle className="text-2xl font-bold text-center">
+            {language === 'en' ? 'Book your deposit' : 'Prenota il tuo deposito'}
+          </DialogTitle>
           <div className="flex justify-center mt-4">
             <div className="flex space-x-2">
               {[1, 2, 3].map(num => <div key={num} className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${step >= num ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-400'}`}>
@@ -264,8 +276,12 @@ export const BookingModal = ({
         {/* Step 1: Package Selection with Quantities */}
         {step === 1 && <div className="space-y-6">
             <div className="text-center">
-              <h3 className="text-lg font-semibold mb-2">Choose your boxes</h3>
-              <p className="text-gray-600">Select the quantity you need for each type</p>
+              <h3 className="text-lg font-semibold mb-2">
+                {language === 'en' ? 'Choose your boxes' : 'Scegli le tue scatole'}
+              </h3>
+              <p className="text-gray-600">
+                {language === 'en' ? 'Select the quantity you need for each type' : 'Seleziona la quantità che ti serve per ogni tipo'}
+              </p>
             </div>
             
             <div className="grid gap-4">
@@ -276,13 +292,17 @@ export const BookingModal = ({
                         <CardTitle className="flex items-center gap-2">
                           <Package className="w-5 h-5 text-blue-600" />
                           {pkg.name}
-                          {pkg.popular && <Badge variant="secondary">Popular</Badge>}
+                          {pkg.popular && <Badge variant="secondary">
+                            {language === 'en' ? 'Popular' : 'Popolare'}
+                          </Badge>}
                         </CardTitle>
                         <CardDescription>{pkg.dimensions} • {pkg.volume}</CardDescription>
                       </div>
                       <div className="text-right">
                         <div className="text-2xl font-bold text-blue-600">{pkg.price}€</div>
-                        <div className="text-sm text-gray-500">each box</div>
+                        <div className="text-sm text-gray-500">
+                          {language === 'en' ? 'each box' : 'ogni scatola'}
+                        </div>
                       </div>
                     </div>
                   </CardHeader>
@@ -290,7 +310,9 @@ export const BookingModal = ({
                     <p className="text-sm text-gray-600 mb-4">{pkg.description}</p>
                     
                     <div className="flex items-center justify-between">
-                      <span className="text-sm font-medium">Quantity:</span>
+                      <span className="text-sm font-medium">
+                        {language === 'en' ? 'Quantity:' : 'Quantità:'}
+                      </span>
                       <div className="flex items-center gap-3">
                         <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => updateQuantity(pkg.id, -1)} disabled={quantities[pkg.id] === 0}>
                           <Minus className="w-4 h-4" />
@@ -306,7 +328,7 @@ export const BookingModal = ({
                     
                     {quantities[pkg.id] > 0 && <div className="mt-2 text-right">
                         <span className="text-sm font-medium text-blue-600">
-                          Subtotale: {(pkg.price * quantities[pkg.id]).toFixed(0)}€
+                          {language === 'en' ? 'Subtotal:' : 'Subtotale:'} {(pkg.price * quantities[pkg.id]).toFixed(0)}€
                         </span>
                       </div>}
                   </CardContent>
@@ -315,18 +337,22 @@ export const BookingModal = ({
 
             {getTotalSelectedQuantity() > 0 && <div className="bg-gray-50 p-4 rounded-lg">
                 <div className="flex justify-between items-center">
-                  <span className="font-medium">Total :</span>
+                  <span className="font-medium">
+                    {language === 'en' ? 'Total boxes:' : 'Totale scatole:'}
+                  </span>
                   <span className="font-bold">{getTotalSelectedQuantity()}</span>
                 </div>
                 <div className="flex justify-between items-center mt-1">
-                  <span className="font-medium">Subtotal:</span>
+                  <span className="font-medium">
+                    {language === 'en' ? 'Subtotal:' : 'Subtotale:'}
+                  </span>
                   <span className="font-bold text-blue-600">{getTotalPrice()}€</span>
                 </div>
               </div>}
 
             <div className="flex justify-end">
               <Button onClick={handleNext} disabled={getTotalSelectedQuantity() === 0} className="text-base">
-                Continua <ArrowRight className="w-4 h-4 ml-2" />
+                {language === 'en' ? 'Continue' : 'Continua'} <ArrowRight className="w-4 h-4 ml-2" />
               </Button>
             </div>
           </div>}
@@ -334,8 +360,12 @@ export const BookingModal = ({
         {/* Step 2: Location Selection */}
         {step === 2 && <div className="space-y-6">
             <div className="text-center">
-              <h3 className="text-lg font-semibold mb-2">Choose your pick up site</h3>
-              <p className="text-gray-600">Where do you want us to pick up your boxes?</p>
+              <h3 className="text-lg font-semibold mb-2">
+                {language === 'en' ? 'Choose your pickup site' : 'Scegli il tuo punto di ritiro'}
+              </h3>
+              <p className="text-gray-600">
+                {language === 'en' ? 'Where do you want us to pick up your boxes?' : 'Dove vuoi che veniamo a prendere le tue scatole?'}
+              </p>
             </div>
 
             <div className="grid gap-4">
@@ -360,10 +390,10 @@ export const BookingModal = ({
 
             <div className="flex justify-between">
               <Button variant="outline" onClick={handleBack}>
-                <ArrowLeft className="w-4 h-4 mr-2" /> Indietro
+                <ArrowLeft className="w-4 h-4 mr-2" /> {language === 'en' ? 'Back' : 'Indietro'}
               </Button>
               <Button onClick={handleNext} disabled={!selectedLocation}>
-                Continua <ArrowRight className="w-4 h-4 ml-2" />
+                {language === 'en' ? 'Continue' : 'Continua'} <ArrowRight className="w-4 h-4 ml-2" />
               </Button>
             </div>
           </div>}
@@ -371,14 +401,20 @@ export const BookingModal = ({
         {/* Step 3: User Information */}
         {step === 3 && <div className="space-y-6">
             <div className="text-center">
-              <h3 className="text-lg font-semibold mb-2">I tuoi dati</h3>
-              <p className="text-gray-600">Compila i tuoi dati per completare la prenotazione</p>
+              <h3 className="text-lg font-semibold mb-2">
+                {language === 'en' ? 'Your details' : 'I tuoi dati'}
+              </h3>
+              <p className="text-gray-600">
+                {language === 'en' ? 'Fill in your details to complete the booking' : 'Compila i tuoi dati per completare la prenotazione'}
+              </p>
             </div>
 
             {/* Order Summary */}
             <Card className="bg-gray-50">
               <CardHeader className="pb-3">
-                <CardTitle className="text-base">Riepilogo ordine</CardTitle>
+                <CardTitle className="text-base">
+                  {language === 'en' ? 'Order summary' : 'Riepilogo ordine'}
+                </CardTitle>
               </CardHeader>
               <CardContent className="space-y-2">
                 {packages.map(pkg => {
@@ -395,7 +431,7 @@ export const BookingModal = ({
                   </div>}
                 <hr />
                 <div className="flex justify-between font-semibold">
-                  <span>Totale</span>
+                  <span>{language === 'en' ? 'Total' : 'Totale'}</span>
                   <span>{getTotalPrice()}€</span>
                 </div>
               </CardContent>
@@ -404,28 +440,34 @@ export const BookingModal = ({
             {/* Form */}
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <Label htmlFor="nome">Nome *</Label>
+                <Label htmlFor="nome">
+                  {language === 'en' ? 'First name *' : 'Nome *'}
+                </Label>
                 <Input id="nome" value={formData.nome} onChange={e => setFormData({
               ...formData,
               nome: e.target.value
-            })} placeholder="Il tuo nome" />
+            })} placeholder={language === 'en' ? 'Your first name' : 'Il tuo nome'} />
               </div>
               <div>
-                <Label htmlFor="cognome">Cognome *</Label>
+                <Label htmlFor="cognome">
+                  {language === 'en' ? 'Last name *' : 'Cognome *'}
+                </Label>
                 <Input id="cognome" value={formData.cognome} onChange={e => setFormData({
               ...formData,
               cognome: e.target.value
-            })} placeholder="Il tuo cognome" />
+            })} placeholder={language === 'en' ? 'Your last name' : 'Il tuo cognome'} />
               </div>
               <div className="col-span-2">
                 <Label htmlFor="email">Email *</Label>
                 <Input id="email" type="email" value={formData.email} onChange={e => setFormData({
               ...formData,
               email: e.target.value
-            })} placeholder="la-tua-email@esempio.com" />
+            })} placeholder={language === 'en' ? 'your-email@example.com' : 'la-tua-email@esempio.com'} />
               </div>
               <div className="col-span-2">
-                <Label htmlFor="telefono">Numero di telefono *</Label>
+                <Label htmlFor="telefono">
+                  {language === 'en' ? 'Phone number *' : 'Numero di telefono *'}
+                </Label>
                 <Input id="telefono" type="tel" value={formData.telefono} onChange={e => setFormData({
               ...formData,
               telefono: e.target.value
@@ -435,13 +477,15 @@ export const BookingModal = ({
 
             <div className="flex justify-between">
               <Button variant="outline" onClick={handleBack}>
-                <ArrowLeft className="w-4 h-4 mr-2" /> Indietro
+                <ArrowLeft className="w-4 h-4 mr-2" /> {language === 'en' ? 'Back' : 'Indietro'}
               </Button>
               <div className="text-right">
                 <Button onClick={handleSubmit} className="bg-green-600 hover:bg-green-700">
-                  Prenota il tuo posto
+                  {language === 'en' ? 'Book your spot' : 'Prenota il tuo posto'}
                 </Button>
-                <p className="text-xs text-gray-500 mt-1">posti limitati</p>
+                <p className="text-xs text-gray-500 mt-1">
+                  {language === 'en' ? 'limited spots' : 'posti limitati'}
+                </p>
               </div>
             </div>
           </div>}
