@@ -292,7 +292,7 @@ export const BookingModal = ({
                     <p className="text-sm text-gray-600 mb-4">{pkg.description}</p>
                     
                     <div className="flex items-center justify-between">
-                      <span className="text-sm font-medium">Quantità:</span>
+                      <span className="text-sm font-medium">Quantity:</span>
                       <div className="flex items-center gap-3">
                         <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => updateQuantity(pkg.id, -1)} disabled={quantities[pkg.id] === 0}>
                           <Minus className="w-4 h-4" />
