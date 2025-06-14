@@ -11,7 +11,7 @@ interface LanguageContextType {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
-// Traduzioni - per ora solo italiano, aggiungerai tu l'inglese
+// Traduzioni
 const translations = {
   it: {
     // Hero section
@@ -72,7 +72,62 @@ const translations = {
     'footer.terms': 'Termini di Servizio',
   },
   en: {
-    // Per ora vuoto - aggiungerai tu le traduzioni
+    // Hero section
+    'hero.title': 'Empty your room,',
+    'hero.titleHighlight': 'zero stress',
+    'hero.subtitle': 'Pack your things, we\'ll come pick them up, store them in our warehouse all summer, and return them to you in September!',
+    'hero.cta': '👉 Book now, pay in September',
+    'hero.availability': 'Limited spots available for June',
+    
+    // Why choose section
+    'whyChoose.title': 'Why choose DepositoStudenti?',
+    'whyChoose.easy.title': 'Book in 3 clicks, we\'ll take care of everything else.',
+    'whyChoose.easy.desc': 'Book online, pack your stuff, and enjoy the summer.',
+    'whyChoose.price.title': 'Low prices, pay in September',
+    'whyChoose.price.desc': 'No upfront payment – you pay only when we return your boxes.',
+    'whyChoose.security.title': 'Safe and reliable',
+    'whyChoose.security.desc': 'Your boxes will be kept in a secure, monitored warehouse.',
+    
+    // How it works
+    'howItWorks.title': 'How it works',
+    'howItWorks.step1.title': 'Book online',
+    'howItWorks.step1.desc': 'Choose your box (Small, Medium, or Large) and tell us where to pick it up.',
+    'howItWorks.step2.title': 'We collect from your campus',
+    'howItWorks.step2.desc': 'On pickup day, be ready outside your campus with your packed boxes.',
+    'howItWorks.step3.title': 'Enjoy your summer',
+    'howItWorks.step3.desc': 'We\'ll see you in September, with everything just like you left it.',
+    
+    // What you can leave
+    'whatYouCanLeave.title': 'What can you store?',
+    'whatYouCanLeave.allowed.title': 'Allowed',
+    'whatYouCanLeave.allowed.clothes': 'Clothes',
+    'whatYouCanLeave.allowed.kitchen': 'Pots and books',
+    'whatYouCanLeave.allowed.misc': 'Backpacks, sheets, small appliances',
+    'whatYouCanLeave.notAllowed.title': 'Not allowed',
+    'whatYouCanLeave.notAllowed.food': 'No food, animals, or illegal items',
+    'whatYouCanLeave.notAllowed.valuables': 'No jewelry or valuables',
+    
+    // Pricing
+    'pricing.title': 'Choose the perfect size',
+    'pricing.subtitle': 'We offer three different options to meet your storage needs',
+    'pricing.popular': 'Most popular',
+    'pricing.choose': 'Choose',
+    
+    // Team
+    'team.title': 'Our Team',
+    
+    // FAQ
+    'faq.title': 'FAQs',
+    
+    // CTA
+    'cta.title': 'Book your space today',
+    'cta.subtitle': 'Limited spots available. Don\'t wait, book your summer storage now!',
+    'cta.button': '👉 Book now, pay in September',
+    
+    // Footer
+    'footer.tagline': 'Your partner for summer storage',
+    'footer.privacy': 'Privacy Policy',
+    'footer.terms': 'Terms of Service',
   }
 };
 

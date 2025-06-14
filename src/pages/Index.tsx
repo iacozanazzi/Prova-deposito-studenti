@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -11,36 +10,111 @@ import { Package, MapPin, Calendar, Shield, Truck, Clock, DollarSign, Lock, Chec
 import { Linkedin } from "lucide-react";
 
 const Index = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [selectedPackage, setSelectedPackage] = useState<string | null>(null);
+  
   const packages = [{
     id: 'small',
     name: 'Small',
     dimensions: '40 x 30 x 30 cm',
-    volume: '~35 litri',
-    description: 'Libri, quaderni, vestiti leggeri',
+    volume: language === 'en' ? '~35 liters' : '~35 litri',
+    description: language === 'en' ? 'Books, notebooks, light clothes' : 'Libri, quaderni, vestiti leggeri',
     price: 19
   }, {
     id: 'medium',
     name: 'Medium',
     dimensions: '60 x 40 x 40 cm',
-    volume: '~96 litri',
-    description: 'Pentole, vestiti, lenzuola, oggetti misti',
+    volume: language === 'en' ? '~96 liters' : '~96 litri',
+    description: language === 'en' ? 'Pots, clothes, sheets, mixed items' : 'Pentole, vestiti, lenzuola, oggetti misti',
     price: 29,
     popular: true
   }, {
     id: 'large',
     name: 'Large',
     dimensions: '80 x 50 x 40 cm',
-    volume: '~160 litri',
-    description: 'Coperte, piccoli elettrodomestici, zaini',
+    volume: language === 'en' ? '~160 liters' : '~160 litri',
+    description: language === 'en' ? 'Blankets, small appliances, backpacks' : 'Coperte, piccoli elettrodomestici, zaini',
     price: 39
   }];
+
   const handleBookNow = (packageId: string) => {
     setSelectedPackage(packageId);
     setIsBookingOpen(true);
   };
+
+  // Team member data with translations
+  const teamMembers = [
+    {
+      name: 'Niccolò Venier',
+      role: 'Co-founder',
+      image: '/lovable-uploads/b2790a57-1c35-4e4f-b9b0-c07a84ee86bd.jpg',
+      education: language === 'en' ? 'CEMS Master in Management – Bocconi' : 'Master in Management CEMS - Bocconi',
+      experience: language === 'en' ? 'Intern at KPMG & Digital Marketing' : 'Intern presso KPMG & Digital Marketing',
+      bio: language === 'en' 
+        ? 'Last year, I had to empty my room for the summer and started looking for storage. On casaforte.com it would\'ve cost me €108. That\'s when the idea for depositostudenti.com was born.'
+        : 'L\'anno scorso dovevo liberare la mia stanza per l\'estate e mi sono messo a cercare un deposito per le mie cose. Su casaforte.com avrei dovuto pagare 108€. Lì è nata l\'idea di depositostudenti.com.',
+      linkedin: 'https://www.linkedin.com/in/niccol%C3%B2-venier-romano-794b57134/'
+    },
+    {
+      name: 'Iacopo Zanazzi',
+      role: 'Co-founder',
+      image: '/lovable-uploads/10e13a52-23e9-45e8-98cc-bf218f3c17e6.png',
+      education: language === 'en' ? 'Economics and Business – Ca\' Foscari' : 'Economia e Commercio - Ca\' Foscari',
+      experience: language === 'en' ? 'Student Marketeer Team Leader – Red Bull' : 'Marketeer Team Leader - Red Bull',
+      bio: language === 'en'
+        ? 'We created this service to give students like you and me access to affordable storage, and made it as convenient as possible.'
+        : 'Abbiamo pensato di creare questo servizio per dare la possibilità a studenti come me e te di avere un deposito ad un prezzo decente e lo abbiamo reso il più comodo possibile.',
+      linkedin: 'https://www.linkedin.com/in/iacopo-zanazzi-7730821a6/'
+    }
+  ];
+
+  // FAQ data with translations
+  const faqItems = [
+    {
+      icon: '🧳',
+      question: language === 'en' ? 'How does it work?' : 'Come funziona?',
+      answer: language === 'en' 
+        ? 'We handle pickup, storage, and return of your items. You book online, we collect them directly from your residence, and deliver them back in September.'
+        : 'Ci occupiamo noi del ritiro, dello stoccaggio e della riconsegna dei tuoi effetti personali. Tu prenoti online, noi veniamo a prenderli direttamente in residenza e te li riportiamo a settembre.'
+    },
+    {
+      icon: '📍',
+      question: language === 'en' ? 'Where do you operate?' : 'Dove operate?',
+      answer: language === 'en'
+        ? 'Currently, we serve student residences in Venice (e.g., San Giobbe, Santa Marta, and similar). We\'re expanding to other cities – if you\'d like to suggest yours, let us know!'
+        : 'Attualmente serviamo le residenze universitarie di Venezia (es. San Giobbe, Santa Marta e simili). Stiamo espandendoci in nuove città: se vuoi segnalarci la tua, scrivici!'
+    },
+    {
+      icon: '💸',
+      question: language === 'en' ? 'How much does it cost?' : 'Quanto costa il servizio?',
+      answer: language === 'en'
+        ? 'Prices depend on the number of boxes and storage duration. It\'s cheaper than shipping or renting a storage unit. You pay only upon return – no upfront costs.'
+        : 'I prezzi variano in base al numero di scatole e alla durata del deposito. Il costo è più basso rispetto alla spedizione o al noleggio di box. Paghi solo al momento della riconsegna, senza anticipo.'
+    },
+    {
+      icon: '📦',
+      question: language === 'en' ? 'How many boxes can I store?' : 'Quante scatole posso lasciare?',
+      answer: language === 'en'
+        ? 'Up to 5 boxes per student. If you need more space or have oversized items (e.g., suitcases, fans, backpacks), contact us – we\'ll find a custom solution.'
+        : 'Fino a 5 scatole per studente. Se ti servono spazi extra o oggetti fuori misura (es. valigie, ventilatori, zaini), contattaci e troviamo una soluzione personalizzata.'
+    },
+    {
+      icon: '🛡️',
+      question: language === 'en' ? 'Is my stuff safe?' : 'Le mie cose sono al sicuro?',
+      answer: language === 'en'
+        ? 'Yes, all boxes are stored in dry, monitored warehouses. Every deposit includes basic insurance.'
+        : 'Sì, le scatole sono conservate in magazzini sorvegliati e asciutti. Ogni deposito è coperto da assicurazione base.'
+    },
+    {
+      icon: '🕒',
+      question: language === 'en' ? 'What if I\'m late on pickup or delivery day?' : 'Cosa succede se arrivo in ritardo il giorno della consegna o del ritiro?',
+      answer: language === 'en'
+        ? 'It\'s important to respect the agreed time. If you\'re more than 30 minutes late, a €10 fee applies to reschedule your delivery.'
+        : 'È importante rispettare l\'orario concordato. In caso di ritardo oltre 30 minuti, è prevista una penale di 10€ per organizzare una nuova finestra di consegna.'
+    }
+  ];
+
   return <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-orange-50">
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-gradient-to-r from-blue-600 to-indigo-700 text-white">
@@ -252,71 +326,39 @@ const Index = () => {
             <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
               {t('team.title')}
             </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-          </p>
           </div>
           
           <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            {/* Niccolò Card */}
-            <Card className="text-center overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-2">
-              <CardHeader className="pb-4">
-                <div className="w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden border-4 border-blue-100">
-                  <img alt="Niccolò Venier" className="w-full h-full object-cover" src="/lovable-uploads/b2790a57-1c35-4e4f-b9b0-c07a84ee86bd.jpg" />
-                </div>
-                <CardTitle className="text-2xl font-bold text-gray-900">Niccolò Venier</CardTitle>
-                <CardDescription className="text-blue-600 font-semibold">Co-founder</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="space-y-2">
-                  <div className="flex items-center justify-center gap-2 text-sm text-gray-600">
-                    <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
-                    <span className="font-medium">Master in Management CEMS - Bocconi</span>
+            {teamMembers.map((member, index) => (
+              <Card key={index} className="text-center overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-2">
+                <CardHeader className="pb-4">
+                  <div className="w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden border-4 border-blue-100">
+                    <img alt={member.name} className="w-full h-full object-cover" src={member.image} />
                   </div>
-                  <div className="flex items-center justify-center gap-2 text-sm text-gray-600">
-                    <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
-                    <span className="font-medium">Intern presso KPMG & Digital Marketing</span>
+                  <CardTitle className="text-2xl font-bold text-gray-900">{member.name}</CardTitle>
+                  <CardDescription className="text-blue-600 font-semibold">{member.role}</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-center gap-2 text-sm text-gray-600">
+                      <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                      <span className="font-medium">{member.education}</span>
+                    </div>
+                    <div className="flex items-center justify-center gap-2 text-sm text-gray-600">
+                      <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
+                      <span className="font-medium">{member.experience}</span>
+                    </div>
                   </div>
-                </div>
-                <p className="text-gray-600 text-sm leading-relaxed">L'anno scorso dovevo liberare la mia stanza per l'estate e mi sono messo a cercare un deposito per le mie cose.
-Su casaforte.com avrei dovuto pagare 108€. Lì è nata l'idea di depositostudenti.com.</p>
-                <div className="pt-4">
-                  <a href="https://www.linkedin.com/in/niccol%C3%B2-venier-romano-794b57134/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-blue-600 hover:text-blue-800 transition-colors duration-200">
-                    <Linkedin className="w-5 h-5" />
-                    <span className="font-medium">LinkedIn</span>
-                  </a>
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Iacopo Card */}
-            <Card className="text-center overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-2">
-              <CardHeader className="pb-4">
-                <div className="w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden border-4 border-blue-100">
-                  <img src="/lovable-uploads/10e13a52-23e9-45e8-98cc-bf218f3c17e6.png" alt="Iacopo Zanazzi" className="w-full h-full object-cover" />
-                </div>
-                <CardTitle className="text-2xl font-bold text-gray-900">Iacopo Zanazzi</CardTitle>
-                <CardDescription className="text-blue-600 font-semibold">Co-founder</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="space-y-2">
-                  <div className="flex items-center justify-center gap-2 text-sm text-gray-600">
-                    <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
-                    <span className="font-medium">Economia e Commercio - Ca' Foscari</span>
+                  <p className="text-gray-600 text-sm leading-relaxed">{member.bio}</p>
+                  <div className="pt-4">
+                    <a href={member.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-blue-600 hover:text-blue-800 transition-colors duration-200">
+                      <Linkedin className="w-5 h-5" />
+                      <span className="font-medium">LinkedIn</span>
+                    </a>
                   </div>
-                  <div className="flex items-center justify-center gap-2 text-sm text-gray-600">
-                    <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
-                    <span className="font-medium">Marketeer Team Leader - Red Bull</span>
-                  </div>
-                </div>
-                <p className="text-gray-600 text-sm leading-relaxed">Abbiamo pensato di creare questo servizio per dare la possibilità a studenti come me e te di avere un deposito ad un prezzo decente e lo abbiamo reso il più comodo possibile.</p>
-                <div className="pt-4">
-                  <a href="https://www.linkedin.com/in/iacopo-zanazzi-7730821a6/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-blue-600 hover:text-blue-800 transition-colors duration-200">
-                    <Linkedin className="w-5 h-5" />
-                    <span className="font-medium">LinkedIn</span>
-                  </a>
-                </div>
-              </CardContent>
-            </Card>
+                </CardContent>
+              </Card>
+            ))}
           </div>
         </div>
       </section>
@@ -331,77 +373,19 @@ Su casaforte.com avrei dovuto pagare 108€. Lì è nata l'idea di depositostude
           </div>
           
           <Accordion type="single" collapsible className="space-y-4">
-            <AccordionItem value="item-1" className="bg-white rounded-lg border shadow-sm">
-              <AccordionTrigger className="px-6 py-4 text-left hover:no-underline">
-                <div className="flex items-center gap-3">
-                  <span className="text-2xl">🧳</span>
-                  <span className="font-semibold text-gray-900">Come funziona?</span>
-                </div>
-              </AccordionTrigger>
-              <AccordionContent className="px-6 pb-4 text-gray-600">
-                Ci occupiamo noi del ritiro, dello stoccaggio e della riconsegna dei tuoi effetti personali. Tu prenoti online, noi veniamo a prenderli direttamente in residenza e te li riportiamo a settembre.
-              </AccordionContent>
-            </AccordionItem>
-
-            <AccordionItem value="item-2" className="bg-white rounded-lg border shadow-sm">
-              <AccordionTrigger className="px-6 py-4 text-left hover:no-underline">
-                <div className="flex items-center gap-3">
-                  <span className="text-2xl">📍</span>
-                  <span className="font-semibold text-gray-900">Dove operate?</span>
-                </div>
-              </AccordionTrigger>
-              <AccordionContent className="px-6 pb-4 text-gray-600">
-                Attualmente serviamo le residenze universitarie di Venezia (es. San Giobbe, Santa Marta e simili). Stiamo espandendoci in nuove città: se vuoi segnalarci la tua, scrivici!
-              </AccordionContent>
-            </AccordionItem>
-
-            <AccordionItem value="item-3" className="bg-white rounded-lg border shadow-sm">
-              <AccordionTrigger className="px-6 py-4 text-left hover:no-underline">
-                <div className="flex items-center gap-3">
-                  <span className="text-2xl">💸</span>
-                  <span className="font-semibold text-gray-900">Quanto costa il servizio?</span>
-                </div>
-              </AccordionTrigger>
-              <AccordionContent className="px-6 pb-4 text-gray-600">
-                I prezzi variano in base al numero di scatole e alla durata del deposito. Il costo è più basso rispetto alla spedizione o al noleggio di box. Paghi solo al momento della riconsegna, senza anticipo.
-              </AccordionContent>
-            </AccordionItem>
-
-            <AccordionItem value="item-4" className="bg-white rounded-lg border shadow-sm">
-              <AccordionTrigger className="px-6 py-4 text-left hover:no-underline">
-                <div className="flex items-center gap-3">
-                  <span className="text-2xl">📦</span>
-                  <span className="font-semibold text-gray-900">Quante scatole posso lasciare?</span>
-                </div>
-              </AccordionTrigger>
-              <AccordionContent className="px-6 pb-4 text-gray-600">
-                Fino a 5 scatole per studente. Se ti servono spazi extra o oggetti fuori misura (es. valigie, ventilatori, zaini), contattaci e troviamo una soluzione personalizzata.
-              </AccordionContent>
-            </AccordionItem>
-
-            <AccordionItem value="item-5" className="bg-white rounded-lg border shadow-sm">
-              <AccordionTrigger className="px-6 py-4 text-left hover:no-underline">
-                <div className="flex items-center gap-3">
-                  <span className="text-2xl">🛡️</span>
-                  <span className="font-semibold text-gray-900">Le mie cose sono al sicuro?</span>
-                </div>
-              </AccordionTrigger>
-              <AccordionContent className="px-6 pb-4 text-gray-600">
-                Sì, le scatole sono conservate in magazzini sorvegliati e asciutti. Ogni deposito è coperto da assicurazione base.
-              </AccordionContent>
-            </AccordionItem>
-
-            <AccordionItem value="item-6" className="bg-white rounded-lg border shadow-sm">
-              <AccordionTrigger className="px-6 py-4 text-left hover:no-underline">
-                <div className="flex items-center gap-3">
-                  <span className="text-2xl">🕒</span>
-                  <span className="font-semibold text-gray-900">Cosa succede se arrivo in ritardo il giorno della consegna o del ritiro?</span>
-                </div>
-              </AccordionTrigger>
-              <AccordionContent className="px-6 pb-4 text-gray-600">
-                È importante rispettare l'orario concordato. In caso di ritardo oltre 30 minuti, è prevista una penale di 10€ per organizzare una nuova finestra di consegna.
-              </AccordionContent>
-            </AccordionItem>
+            {faqItems.map((item, index) => (
+              <AccordionItem key={index} value={`item-${index + 1}`} className="bg-white rounded-lg border shadow-sm">
+                <AccordionTrigger className="px-6 py-4 text-left hover:no-underline">
+                  <div className="flex items-center gap-3">
+                    <span className="text-2xl">{item.icon}</span>
+                    <span className="font-semibold text-gray-900">{item.question}</span>
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent className="px-6 pb-4 text-gray-600">
+                  {item.answer}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
           </Accordion>
         </div>
       </section>
