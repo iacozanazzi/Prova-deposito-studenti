@@ -278,13 +278,13 @@ export const BookingModal = ({
                         <CardTitle className="flex items-center gap-2">
                           <Package className="w-5 h-5 text-blue-600" />
                           {pkg.name}
-                          {pkg.popular && <Badge variant="secondary">Più scelto</Badge>}
+                          {pkg.popular && <Badge variant="secondary">Popular</Badge>}
                         </CardTitle>
                         <CardDescription>{pkg.dimensions} • {pkg.volume}</CardDescription>
                       </div>
                       <div className="text-right">
                         <div className="text-2xl font-bold text-blue-600">{pkg.price}€</div>
-                        <div className="text-sm text-gray-500">per scatola</div>
+                        <div className="text-sm text-gray-500">each box</div>
                       </div>
                     </div>
                   </CardHeader>
