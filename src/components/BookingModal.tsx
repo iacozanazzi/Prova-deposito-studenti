@@ -33,6 +33,7 @@ export const BookingModal = ({
   const { t, language } = useLanguage();
   const [step, setStep] = useState(1);
   const [selectedLocation, setSelectedLocation] = useState('');
+  const [selectedDate, setSelectedDate] = useState('');
   const [quantities, setQuantities] = useState<Record<string, number>>(packages.reduce((acc, pkg) => ({
     ...acc,
     [pkg.id]: initialPackage === pkg.id ? 1 : 0
@@ -50,24 +51,29 @@ export const BookingModal = ({
   const locations = [{
     id: 'san-giobbe',
     name: 'Campus San Giobbe',
-    date: language === 'en' ? 'June 23rd' : '23 giugno',
     extra: 0
   }, {
     id: 'santa-fosca',
     name: 'Campus X Mestre',
-    date: language === 'en' ? 'June 22nd' : '22 giugno',
     extra: 0
   }, {
     id: 'santa-marta',
     name: 'Campus Santa Marta',
-    date: language === 'en' ? 'June 21st' : '21 giugno',
     extra: 0
   }, {
     id: 'campus-combo',
     name: 'Campus Combo',
-    date: language === 'en' ? 'June 24th' : '24 giugno',
     extra: 0
   }];
+
+  const availableDates = [
+    { id: '21-june', label: language === 'en' ? 'June 21st' : '21 giugno' },
+    { id: '22-june', label: language === 'en' ? 'June 22nd' : '22 giugno' },
+    { id: '23-june', label: language === 'en' ? 'June 23rd' : '23 giugno' },
+    { id: '24-june', label: language === 'en' ? 'June 24th' : '24 giugno' },
+    { id: '29-june', label: language === 'en' ? 'June 29th' : '29 giugno' },
+    { id: '30-june', label: language === 'en' ? 'June 30th' : '30 giugno' }
+  ];
 
   const updateQuantity = (packageId: string, change: number) => {
     setQuantities(prev => ({
@@ -75,9 +81,11 @@ export const BookingModal = ({
       [packageId]: Math.max(0, (prev[packageId] || 0) + change)
     }));
   };
+  
   const getTotalSelectedQuantity = () => {
     return Object.values(quantities).reduce((sum, qty) => sum + qty, 0);
   };
+  
   const getTotalPrice = () => {
     const packageTotal = packages.reduce((sum, pkg) => {
       return sum + pkg.price * (quantities[pkg.id] || 0);
@@ -104,8 +112,17 @@ export const BookingModal = ({
       });
       return;
     }
+    if (step === 3 && !selectedDate) {
+      toast({
+        title: language === 'en' ? "Select a date" : "Seleziona una data",
+        description: language === 'en' ? "You must select a pickup date to continue" : "Devi selezionare una data di ritiro per continuare",
+        variant: "destructive"
+      });
+      return;
+    }
     setStep(step + 1);
   };
+  
   const handleBack = () => {
     setStep(step - 1);
   };
@@ -122,6 +139,7 @@ export const BookingModal = ({
 
     // Prepare webhook data with separate fields for each box type
     const selectedLocationData = locations.find(loc => loc.id === selectedLocation);
+    const selectedDateData = availableDates.find(date => date.id === selectedDate);
 
     // Improved logic to find packages by multiple criteria
     const piccolaPackage = packages.find(pkg => {
@@ -189,7 +207,7 @@ export const BookingModal = ({
       // Location data
       location_id: selectedLocation,
       location_name: selectedLocationData?.name || '',
-      location_date: selectedLocationData?.date || '',
+      location_date: selectedDateData?.label || '',
       // Box data - Piccole/Small
       quantita_scatole_piccole: quantitaPiccole,
       prezzo_scatole_piccole: prezzoPiccole,
@@ -228,6 +246,7 @@ export const BookingModal = ({
           [pkg.id]: 0
         }), {}));
         setSelectedLocation('');
+        setSelectedDate('');
         setFormData({
           nome: '',
           cognome: '',
@@ -255,6 +274,7 @@ export const BookingModal = ({
       [pkg.id]: initialPackage === pkg.id ? 1 : 0
     }), {}));
     setSelectedLocation('');
+    setSelectedDate('');
     onClose();
   };
 
@@ -266,7 +286,7 @@ export const BookingModal = ({
           </DialogTitle>
           <div className="flex justify-center mt-4">
             <div className="flex space-x-2">
-              {[1, 2, 3].map(num => <div key={num} className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${step >= num ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-400'}`}>
+              {[1, 2, 3, 4].map(num => <div key={num} className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${step >= num ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-400'}`}>
                   {num}
                 </div>)}
             </div>
@@ -357,11 +377,11 @@ export const BookingModal = ({
             </div>
           </div>}
 
-        {/* Step 2: Location Selection */}
+        {/* Step 2: Location Selection (without dates) */}
         {step === 2 && <div className="space-y-6">
             <div className="text-center">
               <h3 className="text-lg font-semibold mb-2">
-                {language === 'en' ? 'Choose your pickup site' : 'Scegli il tuo punto di ritiro'}
+                {language === 'en' ? 'Choose your pickup location' : 'Scegli il tuo punto di ritiro'}
               </h3>
               <p className="text-gray-600">
                 {language === 'en' ? 'Where do you want us to pick up your boxes?' : 'Dove vuoi che veniamo a prendere le tue scatole?'}
@@ -376,10 +396,6 @@ export const BookingModal = ({
                         <MapPin className="w-5 h-5 text-blue-600" />
                         <div>
                           <CardTitle className="text-base">{location.name}</CardTitle>
-                          <CardDescription className="flex items-center gap-1">
-                            <Calendar className="w-4 h-4" />
-                            {location.date}
-                          </CardDescription>
                         </div>
                       </div>
                       {location.extra > 0 && <Badge variant="outline">+{location.extra}€</Badge>}
@@ -398,8 +414,40 @@ export const BookingModal = ({
             </div>
           </div>}
 
-        {/* Step 3: User Information */}
+        {/* Step 3: Date Selection */}
         {step === 3 && <div className="space-y-6">
+            <div className="text-center">
+              <h3 className="text-lg font-semibold mb-2">
+                {language === 'en' ? 'Choose your pickup date' : 'Scegli la data di ritiro'}
+              </h3>
+              <p className="text-gray-600">
+                {language === 'en' ? 'When would you like us to pick up your boxes?' : 'Quando vuoi che veniamo a prendere le tue scatole?'}
+              </p>
+            </div>
+
+            <div className="grid gap-4">
+              {availableDates.map(date => <Card key={date.id} className={`cursor-pointer transition-all duration-200 ${selectedDate === date.id ? 'border-2 border-blue-500 bg-blue-50' : 'border hover:border-blue-300 hover:bg-gray-50'}`} onClick={() => setSelectedDate(date.id)}>
+                  <CardHeader>
+                    <div className="flex items-center gap-3">
+                      <Calendar className="w-5 h-5 text-blue-600" />
+                      <CardTitle className="text-base">{date.label}</CardTitle>
+                    </div>
+                  </CardHeader>
+                </Card>)}
+            </div>
+
+            <div className="flex justify-between">
+              <Button variant="outline" onClick={handleBack}>
+                <ArrowLeft className="w-4 h-4 mr-2" /> {language === 'en' ? 'Back' : 'Indietro'}
+              </Button>
+              <Button onClick={handleNext} disabled={!selectedDate}>
+                {language === 'en' ? 'Continue' : 'Continua'} <ArrowRight className="w-4 h-4 ml-2" />
+              </Button>
+            </div>
+          </div>}
+
+        {/* Step 4: User Information */}
+        {step === 4 && <div className="space-y-6">
             <div className="text-center">
               <h3 className="text-lg font-semibold mb-2">
                 {language === 'en' ? 'Your details' : 'I tuoi dati'}
