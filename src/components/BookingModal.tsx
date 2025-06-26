@@ -401,7 +401,7 @@ export const BookingModal = ({
                                 <Minus className="w-4 h-4" />
                               </Button>
                               <span className="w-8 text-center font-semibold">
-                                {quantities[pkg.id] || 0}
+                                {quantities[pkg.id] > 0 ? quantities[pkg.id] : ''}
                               </span>
                               <Button
                                 variant="outline"
