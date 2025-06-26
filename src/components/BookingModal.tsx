@@ -603,22 +603,6 @@ export const BookingModal = ({
 
         {/* Fixed Bottom Bar */}
         <div className="flex-shrink-0 border-t bg-white p-6 shadow-lg">
-          {/* Price Summary - Always visible when items are selected */}
-          {getTotalSelectedQuantity() > 0 && (
-            <div className="bg-blue-50 p-4 rounded-lg mb-4 border border-blue-200">
-              <div className="flex justify-between items-center">
-                <div className="text-sm">
-                  <span className="font-medium">
-                    {language === 'en' ? 'Total boxes:' : 'Totale scatole:'} {getTotalSelectedQuantity()}
-                  </span>
-                </div>
-                <div className="text-lg font-bold text-blue-600">
-                  {getTotalPrice()}€
-                </div>
-              </div>
-            </div>
-          )}
-
           {/* Navigation Buttons */}
           <div className="flex justify-between">
             {step > 1 ? (
