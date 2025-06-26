@@ -99,10 +99,14 @@ export const BookingModal = ({
   ];
 
   const updateQuantity = (packageId: string, change: number) => {
-    setQuantities(prev => ({
-      ...prev,
-      [packageId]: Math.max(0, (prev[packageId] || 0) + change)
-    }));
+    setQuantities(prev => {
+      const newQuantities = {
+        ...prev,
+        [packageId]: Math.max(0, (prev[packageId] || 0) + change)
+      };
+      console.log('Updated quantities:', newQuantities);
+      return newQuantities;
+    });
   };
   
   const getTotalSelectedQuantity = () => {
@@ -294,6 +298,17 @@ export const BookingModal = ({
     if (step === 2) return selectedLocation !== '';
     if (step === 3) return selectedDate !== '';
     return true;
+  };
+
+  // Get filtered packages for order summary
+  const getSelectedPackages = () => {
+    const selectedPackages = packages.filter(pkg => {
+      const qty = quantities[pkg.id] || 0;
+      console.log(`Package ${pkg.name}: quantity = ${qty}`);
+      return qty > 0;
+    });
+    console.log('Selected packages for order summary:', selectedPackages);
+    return selectedPackages;
   };
 
   return (
@@ -510,17 +525,15 @@ export const BookingModal = ({
                       </CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-2">
-                      {packages
-                        .filter(pkg => quantities[pkg.id] > 0)
-                        .map(pkg => {
-                          const qty = quantities[pkg.id];
-                          return (
-                            <div key={pkg.id} className="flex justify-between text-sm">
-                              <span>{pkg.name} x{qty}</span>
-                              <span>{pkg.price * qty}€</span>
-                            </div>
-                          );
-                        })}
+                      {getSelectedPackages().map(pkg => {
+                        const qty = quantities[pkg.id] || 0;
+                        return (
+                          <div key={pkg.id} className="flex justify-between text-sm">
+                            <span>{pkg.name} x{qty}</span>
+                            <span>{pkg.price * qty}€</span>
+                          </div>
+                        );
+                      })}
                       {selectedLocation && locations.find(loc => loc.id === selectedLocation)?.extra && (
                         <div className="flex justify-between text-sm">
                           <span>{locations.find(loc => loc.id === selectedLocation)?.name}</span>
