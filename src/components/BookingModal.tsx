@@ -35,6 +35,29 @@ export const BookingModal = ({
   const [step, setStep] = useState(1);
   const [selectedLocation, setSelectedLocation] = useState('');
   const [selectedDate, setSelectedDate] = useState('');
+  
+  // Sort packages by size: large -> medium -> small
+  const sortedPackages = [...packages].sort((a, b) => {
+    const getSizeOrder = (pkg: typeof a) => {
+      const name = pkg.name.toLowerCase();
+      const id = pkg.id.toLowerCase();
+      const dimensions = pkg.dimensions.toLowerCase();
+      
+      if (name.includes('grand') || name.includes('large') || name.includes('big') || 
+          id.includes('grand') || id.includes('large') || id.includes('big') || 
+          dimensions.includes('50x40x30')) return 0;
+      if (name.includes('medi') || name.includes('medium') || 
+          id.includes('medi') || id.includes('medium') || 
+          dimensions.includes('40x30x20')) return 1;
+      if (name.includes('piccol') || name.includes('small') || 
+          id.includes('piccol') || id.includes('small') || 
+          dimensions.includes('30x20x15')) return 2;
+      return 3;
+    };
+    
+    return getSizeOrder(a) - getSizeOrder(b);
+  });
+  
   const [quantities, setQuantities] = useState<Record<string, number>>(packages.reduce((acc, pkg) => ({
     ...acc,
     [pkg.id]: initialPackage === pkg.id ? 1 : 0
@@ -300,7 +323,7 @@ export const BookingModal = ({
         {/* Scrollable Content Area */}
         <div className="flex-1 overflow-hidden">
           <ScrollArea className="h-full">
-            <div className="p-6">
+            <div className="p-6 pb-20">
               {/* Step 1: Package Selection with Quantities */}
               {step === 1 && (
                 <div className="space-y-6">
@@ -314,7 +337,7 @@ export const BookingModal = ({
                   </div>
                   
                   <div className="grid gap-4">
-                    {packages.map(pkg => (
+                    {sortedPackages.map(pkg => (
                       <Card
                         key={pkg.id}
                         className={`border transition-all duration-200 ${
@@ -560,9 +583,6 @@ export const BookingModal = ({
                   </div>
                 </div>
               )}
-              
-              {/* Add some bottom padding to ensure content doesn't get hidden behind the fixed bottom bar */}
-              <div className="h-32"></div>
             </div>
           </ScrollArea>
         </div>
