@@ -323,7 +323,7 @@ export const BookingModal = ({
         {/* Scrollable Content Area */}
         <div className="flex-1 overflow-hidden">
           <ScrollArea className="h-full">
-            <div className="p-6 pb-20">
+            <div className="p-6 pb-6">
               {/* Step 1: Package Selection with Quantities */}
               {step === 1 && (
                 <div className="space-y-6">
@@ -337,14 +337,14 @@ export const BookingModal = ({
                   </div>
                   
                   <div className="grid gap-4">
-                    {sortedPackages.map(pkg => (
+                    {sortedPackages.map((pkg, index) => (
                       <Card
                         key={pkg.id}
                         className={`border transition-all duration-200 ${
                           quantities[pkg.id] > 0 
                             ? 'border-2 border-blue-500 bg-blue-50' 
                             : 'hover:border-blue-300 hover:bg-gray-50'
-                        }`}
+                        } ${index === sortedPackages.length - 1 ? 'mb-4' : ''}`}
                       >
                         <CardHeader className="pb-3">
                           <div className="flex justify-between items-start">
@@ -426,14 +426,14 @@ export const BookingModal = ({
                   </div>
 
                   <div className="grid gap-4">
-                    {locations.map(location => (
+                    {locations.map((location, index) => (
                       <Card
                         key={location.id}
                         className={`cursor-pointer transition-all duration-200 ${
                           selectedLocation === location.id
                             ? 'border-2 border-blue-500 bg-blue-50'
                             : 'border hover:border-blue-300 hover:bg-gray-50'
-                        }`}
+                        } ${index === locations.length - 1 ? 'mb-4' : ''}`}
                         onClick={() => setSelectedLocation(location.id)}
                       >
                         <CardHeader>
@@ -468,14 +468,14 @@ export const BookingModal = ({
                   </div>
 
                   <div className="grid gap-4">
-                    {availableDates.map(date => (
+                    {availableDates.map((date, index) => (
                       <Card
                         key={date.id}
                         className={`cursor-pointer transition-all duration-200 ${
                           selectedDate === date.id
                             ? 'border-2 border-blue-500 bg-blue-50'
                             : 'border hover:border-blue-300 hover:bg-gray-50'
-                        }`}
+                        } ${index === availableDates.length - 1 ? 'mb-4' : ''}`}
                         onClick={() => setSelectedDate(date.id)}
                       >
                         <CardHeader>
