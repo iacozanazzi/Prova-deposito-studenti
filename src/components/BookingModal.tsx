@@ -137,11 +137,9 @@ export const BookingModal = ({
       return;
     }
 
-    // Prepare webhook data with separate fields for each box type
     const selectedLocationData = locations.find(loc => loc.id === selectedLocation);
     const selectedDateData = availableDates.find(date => date.id === selectedDate);
 
-    // Improved logic to find packages by multiple criteria
     const piccolaPackage = packages.find(pkg => {
       const name = pkg.name.toLowerCase();
       const id = pkg.id.toLowerCase();
@@ -158,7 +156,6 @@ export const BookingModal = ({
       return name.includes('grand') || name.includes('large') || name.includes('big') || id.includes('grand') || id.includes('large') || id.includes('big') || pkg.dimensions.includes('50x40x30');
     });
 
-    // Enhanced debug logging
     console.log('=== PACKAGE IDENTIFICATION DEBUG ===');
     console.log('All available packages:');
     packages.forEach((pkg, index) => {
@@ -187,7 +184,6 @@ export const BookingModal = ({
     } : 'NOT FOUND');
     console.log('\nCurrent quantities object:', quantities);
 
-    // Calculate quantities and prices with fallback logic
     const quantitaPiccole = piccolaPackage ? quantities[piccolaPackage.id] || 0 : 0;
     const quantitaMediae = mediaPackage ? quantities[mediaPackage.id] || 0 : 0;
     const quantitaGrandi = grandePackage ? quantities[grandePackage.id] || 0 : 0;
@@ -199,28 +195,21 @@ export const BookingModal = ({
     console.log('Medie - quantity:', quantitaMediae, 'price:', prezzoMediae);
     console.log('Grandi - quantity:', quantitaGrandi, 'price:', prezzoGrandi);
     const webhookData = {
-      // Customer data
       customer_nome: formData.nome,
       customer_cognome: formData.cognome,
       customer_email: formData.email,
       customer_telefono: formData.telefono,
-      // Location data
       location_id: selectedLocation,
       location_name: selectedLocationData?.name || '',
       location_date: selectedDateData?.label || '',
-      // Box data - Piccole/Small
       quantita_scatole_piccole: quantitaPiccole,
       prezzo_scatole_piccole: prezzoPiccole,
-      // Box data - Medie/Medium
       quantita_scatole_medie: quantitaMediae,
       prezzo_scatole_medie: prezzoMediae,
-      // Box data - Grandi/Large
       quantita_scatole_grandi: quantitaGrandi,
       prezzo_scatole_grandi: prezzoGrandi,
-      // Totals
       totale_quantita: getTotalSelectedQuantity(),
       prezzo_totale: getTotalPrice(),
-      // Metadata
       timestamp: new Date().toISOString()
     };
     console.log('\n=== FINAL WEBHOOK DATA ===');
@@ -239,7 +228,6 @@ export const BookingModal = ({
           description: language === 'en' ? "We'll contact you soon to confirm all details" : "Ti contatteremo presto per confermare tutti i dettagli"
         });
 
-        // Reset form and close modal
         setStep(1);
         setQuantities(packages.reduce((acc, pkg) => ({
           ...acc,
@@ -278,7 +266,6 @@ export const BookingModal = ({
     onClose();
   };
 
-  // Check if navigation should be enabled
   const canContinue = () => {
     if (step === 1) return getTotalSelectedQuantity() > 0;
     if (step === 2) return selectedLocation !== '';
@@ -288,9 +275,9 @@ export const BookingModal = ({
 
   return (
     <Dialog open={isOpen} onOpenChange={handleClose}>
-      <DialogContent className="max-w-2xl max-h-[90vh] flex flex-col p-0">
+      <DialogContent className="max-w-2xl h-[90vh] flex flex-col p-0">
         {/* Fixed Header */}
-        <DialogHeader className="p-6 pb-4 border-b bg-white">
+        <DialogHeader className="flex-shrink-0 p-6 pb-4 border-b bg-white">
           <DialogTitle className="text-2xl font-bold text-center">
             {language === 'en' ? 'Book your deposit' : 'Prenota il tuo deposito'}
           </DialogTitle>
@@ -311,272 +298,277 @@ export const BookingModal = ({
         </DialogHeader>
 
         {/* Scrollable Content Area */}
-        <ScrollArea className="flex-1 px-6">
-          <div className="py-6">
-            {/* Step 1: Package Selection with Quantities */}
-            {step === 1 && (
-              <div className="space-y-6">
-                <div className="text-center">
-                  <h3 className="text-lg font-semibold mb-2">
-                    {language === 'en' ? 'Choose your boxes' : 'Scegli le tue scatole'}
-                  </h3>
-                  <p className="text-gray-600">
-                    {language === 'en' ? 'Select the quantity you need for each type' : 'Seleziona la quantità che ti serve per ogni tipo'}
-                  </p>
-                </div>
-                
-                <div className="grid gap-4">
-                  {packages.map(pkg => (
-                    <Card
-                      key={pkg.id}
-                      className={`border transition-all duration-200 ${
-                        quantities[pkg.id] > 0 
-                          ? 'border-2 border-blue-500 bg-blue-50' 
-                          : 'hover:border-blue-300 hover:bg-gray-50'
-                      }`}
-                    >
-                      <CardHeader className="pb-3">
-                        <div className="flex justify-between items-start">
-                          <div>
-                            <CardTitle className="flex items-center gap-2">
-                              <Package className="w-5 h-5 text-blue-600" />
-                              {pkg.name}
-                              {pkg.popular && (
-                                <Badge variant="secondary">
-                                  {language === 'en' ? 'Popular' : 'Popolare'}
-                                </Badge>
-                              )}
-                            </CardTitle>
-                            <CardDescription>{pkg.dimensions} • {pkg.volume}</CardDescription>
-                          </div>
-                          <div className="text-right">
-                            <div className="text-2xl font-bold text-blue-600">{pkg.price}€</div>
-                            <div className="text-sm text-gray-500">
-                              {language === 'en' ? 'each box' : 'ogni scatola'}
-                            </div>
-                          </div>
-                        </div>
-                      </CardHeader>
-                      <CardContent className="pt-0">
-                        <p className="text-sm text-gray-600 mb-4">{pkg.description}</p>
-                        
-                        <div className="flex items-center justify-between">
-                          <span className="text-sm font-medium">
-                            {language === 'en' ? 'Quantity:' : 'Quantità:'}
-                          </span>
-                          <div className="flex items-center gap-3">
-                            <Button
-                              variant="outline"
-                              size="icon"
-                              className="h-8 w-8"
-                              onClick={() => updateQuantity(pkg.id, -1)}
-                              disabled={quantities[pkg.id] === 0}
-                            >
-                              <Minus className="w-4 h-4" />
-                            </Button>
-                            <span className="w-8 text-center font-semibold">
-                              {quantities[pkg.id] || 0}
-                            </span>
-                            <Button
-                              variant="outline"
-                              size="icon"
-                              className="h-8 w-8"
-                              onClick={() => updateQuantity(pkg.id, 1)}
-                            >
-                              <Plus className="w-4 h-4" />
-                            </Button>
-                          </div>
-                        </div>
-                        
-                        {quantities[pkg.id] > 0 && (
-                          <div className="mt-2 text-right">
-                            <span className="text-sm font-medium text-blue-600">
-                              {language === 'en' ? 'Subtotal:' : 'Subtotale:'} {(pkg.price * quantities[pkg.id]).toFixed(0)}€
-                            </span>
-                          </div>
-                        )}
-                      </CardContent>
-                    </Card>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Step 2: Location Selection */}
-            {step === 2 && (
-              <div className="space-y-6">
-                <div className="text-center">
-                  <h3 className="text-lg font-semibold mb-2">
-                    {language === 'en' ? 'Choose your pickup location' : 'Scegli il tuo punto di ritiro'}
-                  </h3>
-                  <p className="text-gray-600">
-                    {language === 'en' ? 'Where do you want us to pick up your boxes?' : 'Dove vuoi che veniamo a prendere le tue scatole?'}
-                  </p>
-                </div>
-
-                <div className="grid gap-4">
-                  {locations.map(location => (
-                    <Card
-                      key={location.id}
-                      className={`cursor-pointer transition-all duration-200 ${
-                        selectedLocation === location.id
-                          ? 'border-2 border-blue-500 bg-blue-50'
-                          : 'border hover:border-blue-300 hover:bg-gray-50'
-                      }`}
-                      onClick={() => setSelectedLocation(location.id)}
-                    >
-                      <CardHeader>
-                        <div className="flex justify-between items-center">
-                          <div className="flex items-center gap-3">
-                            <MapPin className="w-5 h-5 text-blue-600" />
+        <div className="flex-1 overflow-hidden">
+          <ScrollArea className="h-full">
+            <div className="p-6">
+              {/* Step 1: Package Selection with Quantities */}
+              {step === 1 && (
+                <div className="space-y-6">
+                  <div className="text-center">
+                    <h3 className="text-lg font-semibold mb-2">
+                      {language === 'en' ? 'Choose your boxes' : 'Scegli le tue scatole'}
+                    </h3>
+                    <p className="text-gray-600">
+                      {language === 'en' ? 'Select the quantity you need for each type' : 'Seleziona la quantità che ti serve per ogni tipo'}
+                    </p>
+                  </div>
+                  
+                  <div className="grid gap-4">
+                    {packages.map(pkg => (
+                      <Card
+                        key={pkg.id}
+                        className={`border transition-all duration-200 ${
+                          quantities[pkg.id] > 0 
+                            ? 'border-2 border-blue-500 bg-blue-50' 
+                            : 'hover:border-blue-300 hover:bg-gray-50'
+                        }`}
+                      >
+                        <CardHeader className="pb-3">
+                          <div className="flex justify-between items-start">
                             <div>
-                              <CardTitle className="text-base">{location.name}</CardTitle>
+                              <CardTitle className="flex items-center gap-2">
+                                <Package className="w-5 h-5 text-blue-600" />
+                                {pkg.name}
+                                {pkg.popular && (
+                                  <Badge variant="secondary">
+                                    {language === 'en' ? 'Popular' : 'Popolare'}
+                                  </Badge>
+                                )}
+                              </CardTitle>
+                              <CardDescription>{pkg.dimensions} • {pkg.volume}</CardDescription>
+                            </div>
+                            <div className="text-right">
+                              <div className="text-2xl font-bold text-blue-600">{pkg.price}€</div>
+                              <div className="text-sm text-gray-500">
+                                {language === 'en' ? 'each box' : 'ogni scatola'}
+                              </div>
                             </div>
                           </div>
-                          {location.extra > 0 && (
-                            <Badge variant="outline">+{location.extra}€</Badge>
+                        </CardHeader>
+                        <CardContent className="pt-0">
+                          <p className="text-sm text-gray-600 mb-4">{pkg.description}</p>
+                          
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm font-medium">
+                              {language === 'en' ? 'Quantity:' : 'Quantità:'}
+                            </span>
+                            <div className="flex items-center gap-3">
+                              <Button
+                                variant="outline"
+                                size="icon"
+                                className="h-8 w-8"
+                                onClick={() => updateQuantity(pkg.id, -1)}
+                                disabled={quantities[pkg.id] === 0}
+                              >
+                                <Minus className="w-4 h-4" />
+                              </Button>
+                              <span className="w-8 text-center font-semibold">
+                                {quantities[pkg.id] || 0}
+                              </span>
+                              <Button
+                                variant="outline"
+                                size="icon"
+                                className="h-8 w-8"
+                                onClick={() => updateQuantity(pkg.id, 1)}
+                              >
+                                <Plus className="w-4 h-4" />
+                              </Button>
+                            </div>
+                          </div>
+                          
+                          {quantities[pkg.id] > 0 && (
+                            <div className="mt-2 text-right">
+                              <span className="text-sm font-medium text-blue-600">
+                                {language === 'en' ? 'Subtotal:' : 'Subtotale:'} {(pkg.price * quantities[pkg.id]).toFixed(0)}€
+                              </span>
+                            </div>
                           )}
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Step 2: Location Selection */}
+              {step === 2 && (
+                <div className="space-y-6">
+                  <div className="text-center">
+                    <h3 className="text-lg font-semibold mb-2">
+                      {language === 'en' ? 'Choose your pickup location' : 'Scegli il tuo punto di ritiro'}
+                    </h3>
+                    <p className="text-gray-600">
+                      {language === 'en' ? 'Where do you want us to pick up your boxes?' : 'Dove vuoi che veniamo a prendere le tue scatole?'}
+                    </p>
+                  </div>
+
+                  <div className="grid gap-4">
+                    {locations.map(location => (
+                      <Card
+                        key={location.id}
+                        className={`cursor-pointer transition-all duration-200 ${
+                          selectedLocation === location.id
+                            ? 'border-2 border-blue-500 bg-blue-50'
+                            : 'border hover:border-blue-300 hover:bg-gray-50'
+                        }`}
+                        onClick={() => setSelectedLocation(location.id)}
+                      >
+                        <CardHeader>
+                          <div className="flex justify-between items-center">
+                            <div className="flex items-center gap-3">
+                              <MapPin className="w-5 h-5 text-blue-600" />
+                              <div>
+                                <CardTitle className="text-base">{location.name}</CardTitle>
+                              </div>
+                            </div>
+                            {location.extra > 0 && (
+                              <Badge variant="outline">+{location.extra}€</Badge>
+                            )}
+                          </div>
+                        </CardHeader>
+                      </Card>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Step 3: Date Selection */}
+              {step === 3 && (
+                <div className="space-y-6">
+                  <div className="text-center">
+                    <h3 className="text-lg font-semibold mb-2">
+                      {language === 'en' ? 'Choose your pickup date' : 'Scegli la data di ritiro'}
+                    </h3>
+                    <p className="text-gray-600">
+                      {language === 'en' ? 'When would you like us to pick up your boxes?' : 'Quando vuoi che veniamo a prendere le tue scatole?'}
+                    </p>
+                  </div>
+
+                  <div className="grid gap-4">
+                    {availableDates.map(date => (
+                      <Card
+                        key={date.id}
+                        className={`cursor-pointer transition-all duration-200 ${
+                          selectedDate === date.id
+                            ? 'border-2 border-blue-500 bg-blue-50'
+                            : 'border hover:border-blue-300 hover:bg-gray-50'
+                        }`}
+                        onClick={() => setSelectedDate(date.id)}
+                      >
+                        <CardHeader>
+                          <div className="flex items-center gap-3">
+                            <Calendar className="w-5 h-5 text-blue-600" />
+                            <CardTitle className="text-base">{date.label}</CardTitle>
+                          </div>
+                        </CardHeader>
+                      </Card>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Step 4: User Information */}
+              {step === 4 && (
+                <div className="space-y-6">
+                  <div className="text-center">
+                    <h3 className="text-lg font-semibold mb-2">
+                      {language === 'en' ? 'Your details' : 'I tuoi dati'}
+                    </h3>
+                    <p className="text-gray-600">
+                      {language === 'en' ? 'Fill in your details to complete the booking' : 'Compila i tuoi dati per completare la prenotazione'}
+                    </p>
+                  </div>
+
+                  {/* Order Summary */}
+                  <Card className="bg-gray-50">
+                    <CardHeader className="pb-3">
+                      <CardTitle className="text-base">
+                        {language === 'en' ? 'Order summary' : 'Riepilogo ordine'}
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-2">
+                      {packages.map(pkg => {
+                        const qty = quantities[pkg.id];
+                        if (qty === 0) return null;
+                        return (
+                          <div key={pkg.id} className="flex justify-between text-sm">
+                            <span>{pkg.name} x{qty}</span>
+                            <span>{pkg.price * qty}€</span>
+                          </div>
+                        );
+                      })}
+                      {selectedLocation && locations.find(loc => loc.id === selectedLocation)?.extra && (
+                        <div className="flex justify-between text-sm">
+                          <span>{locations.find(loc => loc.id === selectedLocation)?.name}</span>
+                          <span>+{locations.find(loc => loc.id === selectedLocation)?.extra}€</span>
                         </div>
-                      </CardHeader>
-                    </Card>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Step 3: Date Selection */}
-            {step === 3 && (
-              <div className="space-y-6">
-                <div className="text-center">
-                  <h3 className="text-lg font-semibold mb-2">
-                    {language === 'en' ? 'Choose your pickup date' : 'Scegli la data di ritiro'}
-                  </h3>
-                  <p className="text-gray-600">
-                    {language === 'en' ? 'When would you like us to pick up your boxes?' : 'Quando vuoi che veniamo a prendere le tue scatole?'}
-                  </p>
-                </div>
-
-                <div className="grid gap-4">
-                  {availableDates.map(date => (
-                    <Card
-                      key={date.id}
-                      className={`cursor-pointer transition-all duration-200 ${
-                        selectedDate === date.id
-                          ? 'border-2 border-blue-500 bg-blue-50'
-                          : 'border hover:border-blue-300 hover:bg-gray-50'
-                      }`}
-                      onClick={() => setSelectedDate(date.id)}
-                    >
-                      <CardHeader>
-                        <div className="flex items-center gap-3">
-                          <Calendar className="w-5 h-5 text-blue-600" />
-                          <CardTitle className="text-base">{date.label}</CardTitle>
-                        </div>
-                      </CardHeader>
-                    </Card>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Step 4: User Information */}
-            {step === 4 && (
-              <div className="space-y-6">
-                <div className="text-center">
-                  <h3 className="text-lg font-semibold mb-2">
-                    {language === 'en' ? 'Your details' : 'I tuoi dati'}
-                  </h3>
-                  <p className="text-gray-600">
-                    {language === 'en' ? 'Fill in your details to complete the booking' : 'Compila i tuoi dati per completare la prenotazione'}
-                  </p>
-                </div>
-
-                {/* Order Summary */}
-                <Card className="bg-gray-50">
-                  <CardHeader className="pb-3">
-                    <CardTitle className="text-base">
-                      {language === 'en' ? 'Order summary' : 'Riepilogo ordine'}
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-2">
-                    {packages.map(pkg => {
-                      const qty = quantities[pkg.id];
-                      if (qty === 0) return null;
-                      return (
-                        <div key={pkg.id} className="flex justify-between text-sm">
-                          <span>{pkg.name} x{qty}</span>
-                          <span>{pkg.price * qty}€</span>
-                        </div>
-                      );
-                    })}
-                    {selectedLocation && locations.find(loc => loc.id === selectedLocation)?.extra && (
-                      <div className="flex justify-between text-sm">
-                        <span>{locations.find(loc => loc.id === selectedLocation)?.name}</span>
-                        <span>+{locations.find(loc => loc.id === selectedLocation)?.extra}€</span>
+                      )}
+                      <hr />
+                      <div className="flex justify-between font-semibold">
+                        <span>{language === 'en' ? 'Total' : 'Totale'}</span>
+                        <span>{getTotalPrice()}€</span>
                       </div>
-                    )}
-                    <hr />
-                    <div className="flex justify-between font-semibold">
-                      <span>{language === 'en' ? 'Total' : 'Totale'}</span>
-                      <span>{getTotalPrice()}€</span>
-                    </div>
-                  </CardContent>
-                </Card>
+                    </CardContent>
+                  </Card>
 
-                {/* Form */}
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <Label htmlFor="nome">
-                      {language === 'en' ? 'First name *' : 'Nome *'}
-                    </Label>
-                    <Input
-                      id="nome"
-                      value={formData.nome}
-                      onChange={(e) => setFormData({ ...formData, nome: e.target.value })}
-                      placeholder={language === 'en' ? 'Your first name' : 'Il tuo nome'}
-                    />
-                  </div>
-                  <div>
-                    <Label htmlFor="cognome">
-                      {language === 'en' ? 'Last name *' : 'Cognome *'}
-                    </Label>
-                    <Input
-                      id="cognome"
-                      value={formData.cognome}
-                      onChange={(e) => setFormData({ ...formData, cognome: e.target.value })}
-                      placeholder={language === 'en' ? 'Your last name' : 'Il tuo cognome'}
-                    />
-                  </div>
-                  <div className="col-span-2">
-                    <Label htmlFor="email">Email *</Label>
-                    <Input
-                      id="email"
-                      type="email"
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder={language === 'en' ? 'your-email@example.com' : 'la-tua-email@esempio.com'}
-                    />
-                  </div>
-                  <div className="col-span-2">
-                    <Label htmlFor="telefono">
-                      {language === 'en' ? 'Phone number *' : 'Numero di telefono *'}
-                    </Label>
-                    <Input
-                      id="telefono"
-                      type="tel"
-                      value={formData.telefono}
-                      onChange={(e) => setFormData({ ...formData, telefono: e.target.value })}
-                      placeholder="+39 123 456 7890"
-                    />
+                  {/* Form */}
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <Label htmlFor="nome">
+                        {language === 'en' ? 'First name *' : 'Nome *'}
+                      </Label>
+                      <Input
+                        id="nome"
+                        value={formData.nome}
+                        onChange={(e) => setFormData({ ...formData, nome: e.target.value })}
+                        placeholder={language === 'en' ? 'Your first name' : 'Il tuo nome'}
+                      />
+                    </div>
+                    <div>
+                      <Label htmlFor="cognome">
+                        {language === 'en' ? 'Last name *' : 'Cognome *'}
+                      </Label>
+                      <Input
+                        id="cognome"
+                        value={formData.cognome}
+                        onChange={(e) => setFormData({ ...formData, cognome: e.target.value })}
+                        placeholder={language === 'en' ? 'Your last name' : 'Il tuo cognome'}
+                      />
+                    </div>
+                    <div className="col-span-2">
+                      <Label htmlFor="email">Email *</Label>
+                      <Input
+                        id="email"
+                        type="email"
+                        value={formData.email}
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        placeholder={language === 'en' ? 'your-email@example.com' : 'la-tua-email@esempio.com'}
+                      />
+                    </div>
+                    <div className="col-span-2">
+                      <Label htmlFor="telefono">
+                        {language === 'en' ? 'Phone number *' : 'Numero di telefono *'}
+                      </Label>
+                      <Input
+                        id="telefono"
+                        type="tel"
+                        value={formData.telefono}
+                        onChange={(e) => setFormData({ ...formData, telefono: e.target.value })}
+                        placeholder="+39 123 456 7890"
+                      />
+                    </div>
                   </div>
                 </div>
-              </div>
-            )}
-          </div>
-        </ScrollArea>
+              )}
+              
+              {/* Add some bottom padding to ensure content doesn't get hidden behind the fixed bottom bar */}
+              <div className="h-32"></div>
+            </div>
+          </ScrollArea>
+        </div>
 
         {/* Fixed Bottom Bar */}
-        <div className="border-t bg-white p-6">
+        <div className="flex-shrink-0 border-t bg-white p-6 shadow-lg">
           {/* Price Summary - Always visible when items are selected */}
           {getTotalSelectedQuantity() > 0 && (
             <div className="bg-blue-50 p-4 rounded-lg mb-4 border border-blue-200">
