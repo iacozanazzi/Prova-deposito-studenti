@@ -510,16 +510,17 @@ export const BookingModal = ({
                       </CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-2">
-                      {packages.map(pkg => {
-                        const qty = quantities[pkg.id];
-                        if (qty === 0) return null;
-                        return (
-                          <div key={pkg.id} className="flex justify-between text-sm">
-                            <span>{pkg.name} x{qty}</span>
-                            <span>{pkg.price * qty}€</span>
-                          </div>
-                        );
-                      })}
+                      {packages
+                        .filter(pkg => quantities[pkg.id] > 0)
+                        .map(pkg => {
+                          const qty = quantities[pkg.id];
+                          return (
+                            <div key={pkg.id} className="flex justify-between text-sm">
+                              <span>{pkg.name} x{qty}</span>
+                              <span>{pkg.price * qty}€</span>
+                            </div>
+                          );
+                        })}
                       {selectedLocation && locations.find(loc => loc.id === selectedLocation)?.extra && (
                         <div className="flex justify-between text-sm">
                           <span>{locations.find(loc => loc.id === selectedLocation)?.name}</span>
