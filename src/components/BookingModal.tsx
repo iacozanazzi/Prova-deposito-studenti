@@ -300,12 +300,12 @@ export const BookingModal = ({
     return true;
   };
 
-  // Get filtered packages for order summary
+  // Get filtered packages for order summary - only non-zero quantities
   const getSelectedPackages = () => {
     const selectedPackages = packages.filter(pkg => {
       const qty = quantities[pkg.id] || 0;
       console.log(`Package ${pkg.name}: quantity = ${qty}`);
-      return qty > 0;
+      return qty > 0; // Only include packages with quantity > 0
     });
     console.log('Selected packages for order summary:', selectedPackages);
     return selectedPackages;
@@ -517,36 +517,40 @@ export const BookingModal = ({
                     </p>
                   </div>
 
-                  {/* Order Summary */}
-                  <Card className="bg-gray-50">
-                    <CardHeader className="pb-3">
-                      <CardTitle className="text-base">
-                        {language === 'en' ? 'Order summary' : 'Riepilogo ordine'}
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent className="space-y-2">
-                      {getSelectedPackages().map(pkg => {
-                        const qty = quantities[pkg.id] || 0;
-                        return (
-                          <div key={pkg.id} className="flex justify-between text-sm">
-                            <span>{pkg.name} x{qty}</span>
-                            <span>{pkg.price * qty}€</span>
+                  {/* Order Summary - Only show if there are selected packages */}
+                  {getSelectedPackages().length > 0 && (
+                    <Card className="bg-gray-50">
+                      <CardHeader className="pb-3">
+                        <CardTitle className="text-base">
+                          {language === 'en' ? 'Order summary' : 'Riepilogo ordine'}
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-2">
+                        {getSelectedPackages().map(pkg => {
+                          const qty = quantities[pkg.id] || 0;
+                          // Double check - only render if quantity > 0
+                          if (qty <= 0) return null;
+                          return (
+                            <div key={pkg.id} className="flex justify-between text-sm">
+                              <span>{pkg.name} x{qty}</span>
+                              <span>{pkg.price * qty}€</span>
+                            </div>
+                          );
+                        })}
+                        {selectedLocation && locations.find(loc => loc.id === selectedLocation)?.extra && (
+                          <div className="flex justify-between text-sm">
+                            <span>{locations.find(loc => loc.id === selectedLocation)?.name}</span>
+                            <span>+{locations.find(loc => loc.id === selectedLocation)?.extra}€</span>
                           </div>
-                        );
-                      })}
-                      {selectedLocation && locations.find(loc => loc.id === selectedLocation)?.extra && (
-                        <div className="flex justify-between text-sm">
-                          <span>{locations.find(loc => loc.id === selectedLocation)?.name}</span>
-                          <span>+{locations.find(loc => loc.id === selectedLocation)?.extra}€</span>
+                        )}
+                        <hr />
+                        <div className="flex justify-between font-semibold">
+                          <span>{language === 'en' ? 'Total' : 'Totale'}</span>
+                          <span>{getTotalPrice()}€</span>
                         </div>
-                      )}
-                      <hr />
-                      <div className="flex justify-between font-semibold">
-                        <span>{language === 'en' ? 'Total' : 'Totale'}</span>
-                        <span>{getTotalPrice()}€</span>
-                      </div>
-                    </CardContent>
-                  </Card>
+                      </CardContent>
+                    </Card>
+                  )}
 
                   {/* Form */}
                   <div className="grid grid-cols-2 gap-4">
