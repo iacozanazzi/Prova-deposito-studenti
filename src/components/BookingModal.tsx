@@ -89,13 +89,6 @@ export const BookingModal = ({
   }];
 
   const availableDates = [
-    { id: '21-june', label: language === 'en' ? 'June 21st' : '21 giugno' },
-    { id: '22-june', label: language === 'en' ? 'June 22nd' : '22 giugno' },
-    { id: '23-june', label: language === 'en' ? 'June 23rd' : '23 giugno' },
-    { id: '24-june', label: language === 'en' ? 'June 24th' : '24 giugno' },
-    { id: '29-june', label: language === 'en' ? 'June 29th' : '29 giugno' },
-    { id: '30-june', label: language === 'en' ? 'June 30th' : '30 giugno' },
-    { id: '9-july', label: language === 'en' ? 'July 9th' : '9 luglio' },
     { id: '18-july', label: language === 'en' ? 'July 18th' : '18 luglio' }
   ];
 
