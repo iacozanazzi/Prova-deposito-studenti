@@ -16,7 +16,7 @@ const translations = {
     // Hero section
     'hero.title': 'Svuota la tua stanza,',
     'hero.titleHighlight': 'con zero stress',
-    'hero.subtitle': 'Impacchetta le tue cose, noi veniamo a prenderle, le custodiamo nel nostro deposito tutta l\'estate e a Settembre te le riportiamo!',
+    'hero.subtitle': 'Impacchetta le tue cose, noi veniamo a prenderle, le custodiamo nel nostro deposito e quando torni te le riportiamo!',
     'hero.cta': '👉 Prenota ora, paga alla riconsegna',
     'hero.availability': 'Pochi posti disponibili',
     
