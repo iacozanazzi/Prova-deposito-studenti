@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -6,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { MapPin, Calendar, Package, ArrowLeft, ArrowRight, Plus, Minus } from "lucide-react";
+import { MapPin, Calendar, Package, ArrowLeft, ArrowRight, Plus, Minus, Clock } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/contexts/LanguageContext";
 
@@ -33,6 +34,8 @@ export const BookingModal = ({
 }: BookingModalProps) => {
   const { t, language } = useLanguage();
   const [step, setStep] = useState(1);
+  const [selectedCity, setSelectedCity] = useState('');
+  const [selectedDuration, setSelectedDuration] = useState('');
   const [selectedLocation, setSelectedLocation] = useState('');
   const [selectedDate, setSelectedDate] = useState('');
   
@@ -70,23 +73,68 @@ export const BookingModal = ({
   });
   const { toast } = useToast();
   
-  const locations = [{
-    id: 'san-giobbe',
-    name: 'Campus San Giobbe',
-    extra: 0
+  const cities = [{
+    id: 'venice',
+    name: t('booking.city.venice')
   }, {
-    id: 'santa-fosca',
-    name: 'Campus X Mestre',
-    extra: 0
-  }, {
-    id: 'santa-marta',
-    name: 'Campus Santa Marta',
-    extra: 0
-  }, {
-    id: 'campus-combo',
-    name: 'Campus Combo',
-    extra: 0
+    id: 'gorizia',
+    name: t('booking.city.gorizia')
   }];
+
+  const durations = [{
+    id: '1-3',
+    label: t('booking.duration.1-3'),
+    multiplier: 1.0,
+    discount: null
+  }, {
+    id: '3-6',
+    label: t('booking.duration.3-6'),
+    multiplier: 1.8,
+    discount: t('booking.duration.discount.10')
+  }, {
+    id: '6-9',
+    label: t('booking.duration.6-9'),
+    multiplier: 2.64,
+    discount: t('booking.duration.discount.12')
+  }, {
+    id: '9-12',
+    label: t('booking.duration.9-12'),
+    multiplier: 3.4,
+    discount: t('booking.duration.discount.15')
+  }];
+
+  const getLocationsForCity = (cityId: string) => {
+    if (cityId === 'venice') {
+      return [{
+        id: 'san-giobbe',
+        name: 'Campus San Giobbe',
+        extra: 0
+      }, {
+        id: 'santa-fosca',
+        name: 'Campus X Mestre',
+        extra: 0
+      }, {
+        id: 'santa-marta',
+        name: 'Campus Santa Marta',
+        extra: 0
+      }, {
+        id: 'campus-combo',
+        name: 'Campus Combo',
+        extra: 0
+      }];
+    } else if (cityId === 'gorizia') {
+      return [{
+        id: 'corso-italia',
+        name: t('booking.location.corso-italia'),
+        extra: 0
+      }, {
+        id: 'home-pickup',
+        name: t('booking.location.home-pickup'),
+        extra: 7
+      }];
+    }
+    return [];
+  };
 
   const availableDates = [
     { id: '18-july', label: language === 'en' ? 'July 18th' : '18 luglio' }
@@ -107,11 +155,16 @@ export const BookingModal = ({
     return Object.values(quantities).reduce((sum, qty) => sum + qty, 0);
   };
   
+  const getDurationMultiplier = () => {
+    const duration = durations.find(d => d.id === selectedDuration);
+    return duration ? duration.multiplier : 1.0;
+  };
+  
   const getTotalPrice = () => {
     const packageTotal = packages.reduce((sum, pkg) => {
-      return sum + pkg.price * (quantities[pkg.id] || 0);
+      return sum + (pkg.price * getDurationMultiplier()) * (quantities[pkg.id] || 0);
     }, 0);
-    const selectedLocationData = locations.find(loc => loc.id === selectedLocation);
+    const selectedLocationData = getLocationsForCity(selectedCity).find(loc => loc.id === selectedLocation);
     const locationExtra = selectedLocationData?.extra || 0;
     return packageTotal + (getTotalSelectedQuantity() > 0 ? locationExtra : 0);
   };
@@ -125,7 +178,23 @@ export const BookingModal = ({
       });
       return;
     }
-    if (step === 2 && !selectedLocation) {
+    if (step === 2 && !selectedCity) {
+      toast({
+        title: language === 'en' ? "Select a city" : "Seleziona una città",
+        description: language === 'en' ? "You must select a city to continue" : "Devi selezionare una città per continuare",
+        variant: "destructive"
+      });
+      return;
+    }
+    if (step === 3 && !selectedDuration) {
+      toast({
+        title: language === 'en' ? "Select a duration" : "Seleziona una durata",
+        description: language === 'en' ? "You must select a storage duration to continue" : "Devi selezionare una durata di deposito per continuare",
+        variant: "destructive"
+      });
+      return;
+    }
+    if (step === 4 && !selectedLocation) {
       toast({
         title: language === 'en' ? "Select a location" : "Seleziona una località",
         description: language === 'en' ? "You must select a pickup location to continue" : "Devi selezionare un punto di ritiro per continuare",
@@ -133,7 +202,7 @@ export const BookingModal = ({
       });
       return;
     }
-    if (step === 3 && !selectedDate) {
+    if (step === 5 && !selectedDate) {
       toast({
         title: language === 'en' ? "Select a date" : "Seleziona una data",
         description: language === 'en' ? "You must select a pickup date to continue" : "Devi selezionare una data di ritiro per continuare",
@@ -158,7 +227,9 @@ export const BookingModal = ({
       return;
     }
 
-    const selectedLocationData = locations.find(loc => loc.id === selectedLocation);
+    const selectedCityData = cities.find(city => city.id === selectedCity);
+    const selectedDurationData = durations.find(duration => duration.id === selectedDuration);
+    const selectedLocationData = getLocationsForCity(selectedCity).find(loc => loc.id === selectedLocation);
     const selectedDateData = availableDates.find(date => date.id === selectedDate);
 
     const piccolaPackage = packages.find(pkg => {
@@ -205,23 +276,33 @@ export const BookingModal = ({
     } : 'NOT FOUND');
     console.log('\nCurrent quantities object:', quantities);
 
+    const multiplier = getDurationMultiplier();
     const quantitaPiccole = piccolaPackage ? quantities[piccolaPackage.id] || 0 : 0;
     const quantitaMediae = mediaPackage ? quantities[mediaPackage.id] || 0 : 0;
     const quantitaGrandi = grandePackage ? quantities[grandePackage.id] || 0 : 0;
-    const prezzoPiccole = piccolaPackage ? piccolaPackage.price * quantitaPiccole : 0;
-    const prezzoMediae = mediaPackage ? mediaPackage.price * quantitaMediae : 0;
-    const prezzoGrandi = grandePackage ? grandePackage.price * quantitaGrandi : 0;
+    const prezzoPiccole = piccolaPackage ? piccolaPackage.price * multiplier * quantitaPiccole : 0;
+    const prezzoMediae = mediaPackage ? mediaPackage.price * multiplier * quantitaMediae : 0;
+    const prezzoGrandi = grandePackage ? grandePackage.price * multiplier * quantitaGrandi : 0;
+    
     console.log('\nCalculated values:');
+    console.log('Duration multiplier:', multiplier);
     console.log('Piccole - quantity:', quantitaPiccole, 'price:', prezzoPiccole);
     console.log('Medie - quantity:', quantitaMediae, 'price:', prezzoMediae);
     console.log('Grandi - quantity:', quantitaGrandi, 'price:', prezzoGrandi);
+    
     const webhookData = {
       customer_nome: formData.nome,
       customer_cognome: formData.cognome,
       customer_email: formData.email,
       customer_telefono: formData.telefono,
+      city_id: selectedCity,
+      city_name: selectedCityData?.name || '',
+      duration_id: selectedDuration,
+      duration_name: selectedDurationData?.label || '',
+      duration_multiplier: multiplier,
       location_id: selectedLocation,
       location_name: selectedLocationData?.name || '',
+      location_extra: selectedLocationData?.extra || 0,
       location_date: selectedDateData?.label || '',
       quantita_scatole_piccole: quantitaPiccole,
       prezzo_scatole_piccole: prezzoPiccole,
@@ -233,8 +314,10 @@ export const BookingModal = ({
       prezzo_totale: getTotalPrice(),
       timestamp: new Date().toISOString()
     };
+    
     console.log('\n=== FINAL WEBHOOK DATA ===');
     console.log('Webhook data being sent:', JSON.stringify(webhookData, null, 2));
+    
     try {
       const response = await fetch('https://hook.eu2.make.com/whrew6a5rn4cbnv2gz0gc23fkk69ktfh', {
         method: 'POST',
@@ -254,6 +337,8 @@ export const BookingModal = ({
           ...acc,
           [pkg.id]: 0
         }), {}));
+        setSelectedCity('');
+        setSelectedDuration('');
         setSelectedLocation('');
         setSelectedDate('');
         setFormData({
@@ -282,6 +367,8 @@ export const BookingModal = ({
       ...acc,
       [pkg.id]: initialPackage === pkg.id ? 1 : 0
     }), {}));
+    setSelectedCity('');
+    setSelectedDuration('');
     setSelectedLocation('');
     setSelectedDate('');
     onClose();
@@ -289,8 +376,10 @@ export const BookingModal = ({
 
   const canContinue = () => {
     if (step === 1) return getTotalSelectedQuantity() > 0;
-    if (step === 2) return selectedLocation !== '';
-    if (step === 3) return selectedDate !== '';
+    if (step === 2) return selectedCity !== '';
+    if (step === 3) return selectedDuration !== '';
+    if (step === 4) return selectedLocation !== '';
+    if (step === 5) return selectedDate !== '';
     return true;
   };
 
@@ -315,7 +404,7 @@ export const BookingModal = ({
           </DialogTitle>
           <div className="flex justify-center mt-4">
             <div className="flex space-x-2">
-              {[1, 2, 3, 4].map(num => (
+              {[1, 2, 3, 4, 5, 6].map(num => (
                 <div
                   key={num}
                   className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
@@ -372,7 +461,7 @@ export const BookingModal = ({
                             <div className="text-right">
                               <div className="text-2xl font-bold text-blue-600">{pkg.price}€</div>
                               <div className="text-sm text-gray-500">
-                                {language === 'en' ? 'each box' : 'ogni scatola'}
+                                {language === 'en' ? 'base price' : 'prezzo base'}
                               </div>
                             </div>
                           </div>
@@ -407,14 +496,6 @@ export const BookingModal = ({
                               </Button>
                             </div>
                           </div>
-                          
-                          {quantities[pkg.id] > 0 && (
-                            <div className="mt-2 text-right">
-                              <span className="text-sm font-medium text-blue-600">
-                                {language === 'en' ? 'Subtotal:' : 'Subtotale:'} {(pkg.price * quantities[pkg.id]).toFixed(0)}€
-                              </span>
-                            </div>
-                          )}
                         </CardContent>
                       </Card>
                     ))}
@@ -422,8 +503,90 @@ export const BookingModal = ({
                 </div>
               )}
 
-              {/* Step 2: Location Selection */}
+              {/* Step 2: City Selection */}
               {step === 2 && (
+                <div className="space-y-6">
+                  <div className="text-center">
+                    <h3 className="text-lg font-semibold mb-2">
+                      {t('booking.city.title')}
+                    </h3>
+                    <p className="text-gray-600">
+                      {t('booking.city.subtitle')}
+                    </p>
+                  </div>
+
+                  <div className="grid gap-4">
+                    {cities.map((city, index) => (
+                      <Card
+                        key={city.id}
+                        className={`cursor-pointer transition-all duration-200 ${
+                          selectedCity === city.id
+                            ? 'border-2 border-blue-500 bg-blue-50'
+                            : 'border hover:border-blue-300 hover:bg-gray-50'
+                        } ${index === cities.length - 1 ? 'mb-4' : ''}`}
+                        onClick={() => setSelectedCity(city.id)}
+                      >
+                        <CardHeader>
+                          <div className="flex items-center gap-3">
+                            <MapPin className="w-5 h-5 text-blue-600" />
+                            <CardTitle className="text-base">{city.name}</CardTitle>
+                          </div>
+                        </CardHeader>
+                      </Card>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Step 3: Duration Selection */}
+              {step === 3 && (
+                <div className="space-y-6">
+                  <div className="text-center">
+                    <h3 className="text-lg font-semibold mb-2">
+                      {t('booking.duration.title')}
+                    </h3>
+                    <p className="text-gray-600">
+                      {t('booking.duration.subtitle')}
+                    </p>
+                  </div>
+
+                  <div className="grid gap-4">
+                    {durations.map((duration, index) => (
+                      <Card
+                        key={duration.id}
+                        className={`cursor-pointer transition-all duration-200 ${
+                          selectedDuration === duration.id
+                            ? 'border-2 border-blue-500 bg-blue-50'
+                            : 'border hover:border-blue-300 hover:bg-gray-50'
+                        } ${index === durations.length - 1 ? 'mb-4' : ''}`}
+                        onClick={() => setSelectedDuration(duration.id)}
+                      >
+                        <CardHeader>
+                          <div className="flex justify-between items-center">
+                            <div className="flex items-center gap-3">
+                              <Clock className="w-5 h-5 text-blue-600" />
+                              <div>
+                                <CardTitle className="text-base">{duration.label}</CardTitle>
+                                <CardDescription>
+                                  {language === 'en' ? 'Multiplier' : 'Moltiplicatore'}: {duration.multiplier}x
+                                </CardDescription>
+                              </div>
+                            </div>
+                            {duration.discount && (
+                              <Badge variant="secondary" className="bg-green-100 text-green-800">
+                                {duration.discount}
+                              </Badge>
+                            )}
+                          </div>
+                        </CardHeader>
+                      </Card>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Step 4: Location Selection */}
+              {step === 4 && (
                 <div className="space-y-6">
                   <div className="text-center">
                     <h3 className="text-lg font-semibold mb-2">
@@ -435,14 +598,14 @@ export const BookingModal = ({
                   </div>
 
                   <div className="grid gap-4">
-                    {locations.map((location, index) => (
+                    {getLocationsForCity(selectedCity).map((location, index) => (
                       <Card
                         key={location.id}
                         className={`cursor-pointer transition-all duration-200 ${
                           selectedLocation === location.id
                             ? 'border-2 border-blue-500 bg-blue-50'
                             : 'border hover:border-blue-300 hover:bg-gray-50'
-                        } ${index === locations.length - 1 ? 'mb-4' : ''}`}
+                        } ${index === getLocationsForCity(selectedCity).length - 1 ? 'mb-4' : ''}`}
                         onClick={() => setSelectedLocation(location.id)}
                       >
                         <CardHeader>
@@ -464,8 +627,8 @@ export const BookingModal = ({
                 </div>
               )}
 
-              {/* Step 3: Date Selection */}
-              {step === 3 && (
+              {/* Step 5: Date Selection */}
+              {step === 5 && (
                 <div className="space-y-6">
                   <div className="text-center">
                     <h3 className="text-lg font-semibold mb-2">
@@ -499,8 +662,8 @@ export const BookingModal = ({
                 </div>
               )}
 
-              {/* Step 4: User Information */}
-              {step === 4 && (
+              {/* Step 6: User Information */}
+              {step === 6 && (
                 <div className="space-y-6">
                   <div className="text-center">
                     <h3 className="text-lg font-semibold mb-2">
@@ -520,27 +683,32 @@ export const BookingModal = ({
                         </CardTitle>
                       </CardHeader>
                       <CardContent className="space-y-2">
+                        <div className="text-sm text-gray-600 mb-2">
+                          <strong>{cities.find(c => c.id === selectedCity)?.name}</strong> • {durations.find(d => d.id === selectedDuration)?.label}
+                        </div>
                         {getSelectedPackages().map(pkg => {
                           const qty = quantities[pkg.id] || 0;
+                          const multiplier = getDurationMultiplier();
+                          const finalPrice = pkg.price * multiplier;
                           // Double check - only render if quantity > 0
                           if (qty <= 0) return null;
                           return (
                             <div key={pkg.id} className="flex justify-between text-sm">
-                              <span>{pkg.name} x{qty}</span>
-                              <span>{pkg.price * qty}€</span>
+                              <span>{pkg.name} x{qty} ({multiplier}x)</span>
+                              <span>{(finalPrice * qty).toFixed(0)}€</span>
                             </div>
                           );
                         })}
-                        {selectedLocation && locations.find(loc => loc.id === selectedLocation)?.extra && (
+                        {selectedLocation && getLocationsForCity(selectedCity).find(loc => loc.id === selectedLocation)?.extra && (
                           <div className="flex justify-between text-sm">
-                            <span>{locations.find(loc => loc.id === selectedLocation)?.name}</span>
-                            <span>+{locations.find(loc => loc.id === selectedLocation)?.extra}€</span>
+                            <span>{getLocationsForCity(selectedCity).find(loc => loc.id === selectedLocation)?.name}</span>
+                            <span>+{getLocationsForCity(selectedCity).find(loc => loc.id === selectedLocation)?.extra}€</span>
                           </div>
                         )}
                         <hr />
                         <div className="flex justify-between font-semibold">
                           <span>{language === 'en' ? 'Total' : 'Totale'}</span>
-                          <span>{getTotalPrice()}€</span>
+                          <span>{getTotalPrice().toFixed(0)}€</span>
                         </div>
                       </CardContent>
                     </Card>
@@ -612,7 +780,7 @@ export const BookingModal = ({
               <div></div>
             )}
 
-            {step < 4 ? (
+            {step < 6 ? (
               <Button 
                 onClick={handleNext} 
                 disabled={!canContinue()}

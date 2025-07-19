@@ -69,6 +69,27 @@ const translations = {
     'footer.tagline': 'Il tuo partner per il deposito estivo',
     'footer.privacy': 'Privacy Policy',
     'footer.terms': 'Termini di Servizio',
+    
+    // Booking Modal - City Selection
+    'booking.city.title': 'Scegli la tua città',
+    'booking.city.subtitle': 'In quale città vuoi utilizzare il nostro servizio?',
+    'booking.city.venice': 'Venezia',
+    'booking.city.gorizia': 'Gorizia',
+    
+    // Booking Modal - Duration Selection
+    'booking.duration.title': 'Scegli la durata del deposito',
+    'booking.duration.subtitle': 'Per quanto tempo vuoi depositare le tue scatole?',
+    'booking.duration.1-3': '1-3 mesi',
+    'booking.duration.3-6': '3-6 mesi',
+    'booking.duration.6-9': '6-9 mesi',
+    'booking.duration.9-12': '9-12 mesi',
+    'booking.duration.discount.10': 'sconto 10%',
+    'booking.duration.discount.12': 'sconto 12%',
+    'booking.duration.discount.15': 'sconto 15%',
+    
+    // Booking Modal - Gorizia Locations
+    'booking.location.corso-italia': 'Corso Italia',
+    'booking.location.home-pickup': 'Ritiro a domicilio',
   },
   en: {
     // Hero section
@@ -127,6 +148,27 @@ const translations = {
     'footer.tagline': 'Your partner for summer storage',
     'footer.privacy': 'Privacy Policy',
     'footer.terms': 'Terms of Service',
+    
+    // Booking Modal - City Selection
+    'booking.city.title': 'Choose your city',
+    'booking.city.subtitle': 'In which city do you want to use our service?',
+    'booking.city.venice': 'Venice',
+    'booking.city.gorizia': 'Gorizia',
+    
+    // Booking Modal - Duration Selection
+    'booking.duration.title': 'Choose storage duration',
+    'booking.duration.subtitle': 'How long do you want to store your boxes?',
+    'booking.duration.1-3': '1-3 months',
+    'booking.duration.3-6': '3-6 months',
+    'booking.duration.6-9': '6-9 months',
+    'booking.duration.9-12': '9-12 months',
+    'booking.duration.discount.10': '10% discount',
+    'booking.duration.discount.12': '12% discount',
+    'booking.duration.discount.15': '15% discount',
+    
+    // Booking Modal - Gorizia Locations
+    'booking.location.corso-italia': 'Corso Italia',
+    'booking.location.home-pickup': 'Home pickup',
   }
 };
 
