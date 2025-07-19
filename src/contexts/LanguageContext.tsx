@@ -24,7 +24,7 @@ const translations = {
     'whyChoose.title': 'Perché scegliere DepositoStudenti?',
     'whyChoose.easy.title': 'Prenota in 3 click, al resto pensiamo noi.',
     'whyChoose.easy.desc': 'Prenota online, impacchetta e goditi l\'estate.',
-    'whyChoose.price.title': 'Prezzi bassi e paghi a settembre',
+    'whyChoose.price.title': 'Prezzi bassi e paghi dopo',
     'whyChoose.price.desc': 'Nessun anticipo, paghi quando ti restituiamo le box.',
     'whyChoose.security.title': 'Sicurezza e affidabilità',
     'whyChoose.security.desc': 'Le tue scatole staranno in un magazzino custodito.',
