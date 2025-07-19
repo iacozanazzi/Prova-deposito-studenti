@@ -17,7 +17,7 @@ const translations = {
     'hero.title': 'Svuota la tua stanza,',
     'hero.titleHighlight': 'con zero stress',
     'hero.subtitle': 'Impacchetta le tue cose, noi veniamo a prenderle, le custodiamo nel nostro deposito tutta l\'estate e a Settembre te le riportiamo!',
-    'hero.cta': '👉 Prenota ora, paga a Settembre',
+    'hero.cta': '👉 Prenota ora, paga alla riconsegna',
     'hero.availability': 'Pochi posti disponibili',
     
     // Why choose section
@@ -63,7 +63,7 @@ const translations = {
     // CTA
     'cta.title': 'Prenota oggi il tuo spazio',
     'cta.subtitle': 'Posti limitati disponibili. Non aspettare, prenota ora il tuo deposito estivo!',
-    'cta.button': '👉 Prenota ora, paga a Settembre',
+    'cta.button': '👉 Prenota ora, paga alla riconsegna',
     
     // Footer
     'footer.tagline': 'Il tuo partner per il deposito estivo',
@@ -75,7 +75,7 @@ const translations = {
     'hero.title': 'Empty your room,',
     'hero.titleHighlight': 'stress free',
     'hero.subtitle': 'Pack your things, we\'ll come pick them up, store them in our warehouse all summer, and return them to you in September!',
-    'hero.cta': '👉 Book now, pay in September',
+    'hero.cta': '👉 Book now, pay on delivery',
     'hero.availability': 'Limited spots available for June',
     
     // Why choose section
@@ -121,7 +121,7 @@ const translations = {
     // CTA
     'cta.title': 'Book your space today',
     'cta.subtitle': 'Limited spots available. Don\'t wait, book your summer storage now!',
-    'cta.button': '👉 Book now, pay in September',
+    'cta.button': '👉 Book now, pay on delivery',
     
     // Footer
     'footer.tagline': 'Your partner for summer storage',
