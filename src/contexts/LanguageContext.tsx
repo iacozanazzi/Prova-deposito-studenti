@@ -18,7 +18,7 @@ const translations = {
     'hero.titleHighlight': 'con zero stress',
     'hero.subtitle': 'Impacchetta le tue cose, noi veniamo a prenderle, le custodiamo nel nostro deposito tutta l\'estate e a Settembre te le riportiamo!',
     'hero.cta': '👉 Prenota ora, paga a Settembre',
-    'hero.availability': 'Pochi posti disponibili per Giugno',
+    'hero.availability': 'Pochi posti disponibili',
     
     // Why choose section
     'whyChoose.title': 'Perché scegliere DepositoStudenti?',
