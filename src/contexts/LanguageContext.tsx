@@ -35,7 +35,7 @@ const translations = {
     'howItWorks.step1.desc': 'Scegli il box (Small, Medium o Large) e indica dove ritirarlo.',
     'howItWorks.step2.title': 'Ritiriamo nel tuo campus',
     'howItWorks.step2.desc': 'Il giorno del ritiro fatti trovare fuori dal tuo campus con le scatole che custodiremo.',
-    'howItWorks.step3.title': 'Goditi l\'estate',
+    'howItWorks.step3.title': 'Esplora il mondo e torna qui',
     'howItWorks.step3.desc': 'Ci rivediamo a settembre, con tutto esattamente come l\'hai lasciato.',
     
     // What you can leave
