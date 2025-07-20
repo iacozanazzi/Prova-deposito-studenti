@@ -160,13 +160,19 @@ export const BookingModal = ({
     return duration ? duration.multiplier : 1.0;
   };
   
-  const getTotalPrice = () => {
+  const getPriceForDuration = (durationId: string) => {
+    const duration = durations.find(d => d.id === durationId);
+    const multiplier = duration ? duration.multiplier : 1.0;
     const packageTotal = packages.reduce((sum, pkg) => {
-      return sum + (pkg.price * getDurationMultiplier()) * (quantities[pkg.id] || 0);
+      return sum + (pkg.price * multiplier) * (quantities[pkg.id] || 0);
     }, 0);
     const selectedLocationData = getLocationsForCity(selectedCity).find(loc => loc.id === selectedLocation);
     const locationExtra = selectedLocationData?.extra || 0;
     return packageTotal + (getTotalSelectedQuantity() > 0 ? locationExtra : 0);
+  };
+  
+  const getTotalPrice = () => {
+    return getPriceForDuration(selectedDuration);
   };
 
   const handleNext = () => {
@@ -561,21 +567,28 @@ export const BookingModal = ({
                         } ${index === durations.length - 1 ? 'mb-4' : ''}`}
                         onClick={() => setSelectedDuration(duration.id)}
                       >
-                        <CardHeader>
-                          <div className="flex justify-between items-center">
-                            <div className="flex items-center gap-3">
-                              <Clock className="w-5 h-5 text-blue-600" />
-                              <div>
-                                <CardTitle className="text-base">{duration.label}</CardTitle>
-                              </div>
-                            </div>
-                            {duration.discount && (
-                              <Badge variant="secondary" className="bg-green-100 text-green-800">
-                                {duration.discount}
-                              </Badge>
-                            )}
-                          </div>
-                        </CardHeader>
+                         <CardHeader>
+                           <div className="flex justify-between items-center">
+                             <div className="flex items-center gap-3">
+                               <Clock className="w-5 h-5 text-blue-600" />
+                               <div>
+                                 <CardTitle className="text-base">{duration.label}</CardTitle>
+                               </div>
+                             </div>
+                             <div className="flex items-center gap-2">
+                               {duration.discount && (
+                                 <Badge variant="secondary" className="bg-green-100 text-green-800">
+                                   {duration.discount}
+                                 </Badge>
+                               )}
+                               <div className="text-right">
+                                 <div className="font-bold text-lg">
+                                   €{getPriceForDuration(duration.id)}
+                                 </div>
+                               </div>
+                             </div>
+                           </div>
+                         </CardHeader>
                       </Card>
                     ))}
                   </div>
