@@ -286,9 +286,9 @@ export const BookingModal = ({
     const quantitaPiccole = piccolaPackage ? quantities[piccolaPackage.id] || 0 : 0;
     const quantitaMediae = mediaPackage ? quantities[mediaPackage.id] || 0 : 0;
     const quantitaGrandi = grandePackage ? quantities[grandePackage.id] || 0 : 0;
-    const prezzoPiccole = piccolaPackage ? piccolaPackage.price * multiplier * quantitaPiccole : 0;
-    const prezzoMediae = mediaPackage ? mediaPackage.price * multiplier * quantitaMediae : 0;
-    const prezzoGrandi = grandePackage ? grandePackage.price * multiplier * quantitaGrandi : 0;
+    const prezzoPiccole = piccolaPackage ? Math.ceil(piccolaPackage.price * multiplier * quantitaPiccole) : 0;
+    const prezzoMediae = mediaPackage ? Math.ceil(mediaPackage.price * multiplier * quantitaMediae) : 0;
+    const prezzoGrandi = grandePackage ? Math.ceil(grandePackage.price * multiplier * quantitaGrandi) : 0;
     
     console.log('\nCalculated values:');
     console.log('Duration multiplier:', multiplier);
