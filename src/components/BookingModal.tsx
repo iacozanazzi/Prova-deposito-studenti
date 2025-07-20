@@ -137,7 +137,7 @@ export const BookingModal = ({
   };
 
   const availableDates = [
-    { id: '18-july', label: language === 'en' ? 'July 18th' : '18 luglio' }
+    { id: '28-july', label: language === 'en' ? 'July 28th' : '28 luglio' }
   ];
 
   const updateQuantity = (packageId: string, change: number) => {
@@ -567,9 +567,6 @@ export const BookingModal = ({
                               <Clock className="w-5 h-5 text-blue-600" />
                               <div>
                                 <CardTitle className="text-base">{duration.label}</CardTitle>
-                                <CardDescription>
-                                  {language === 'en' ? 'Multiplier' : 'Moltiplicatore'}: {duration.multiplier}x
-                                </CardDescription>
                               </div>
                             </div>
                             {duration.discount && (
@@ -694,7 +691,7 @@ export const BookingModal = ({
                           if (qty <= 0) return null;
                           return (
                             <div key={pkg.id} className="flex justify-between text-sm">
-                              <span>{pkg.name} x{qty} ({multiplier}x)</span>
+                              <span>{pkg.name} x{qty}</span>
                               <span>{(finalPrice * qty).toFixed(0)}€</span>
                             </div>
                           );
