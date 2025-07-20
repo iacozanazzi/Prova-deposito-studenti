@@ -168,7 +168,7 @@ export const BookingModal = ({
     }, 0);
     const selectedLocationData = getLocationsForCity(selectedCity).find(loc => loc.id === selectedLocation);
     const locationExtra = selectedLocationData?.extra || 0;
-    return packageTotal + (getTotalSelectedQuantity() > 0 ? locationExtra : 0);
+    return Math.ceil(packageTotal + (getTotalSelectedQuantity() > 0 ? locationExtra : 0));
   };
   
   const getTotalPrice = () => {
@@ -705,7 +705,7 @@ export const BookingModal = ({
                           return (
                             <div key={pkg.id} className="flex justify-between text-sm">
                               <span>{pkg.name} x{qty}</span>
-                              <span>{(finalPrice * qty).toFixed(0)}€</span>
+                              <span>{Math.ceil(finalPrice * qty)}€</span>
                             </div>
                           );
                         })}
@@ -718,7 +718,7 @@ export const BookingModal = ({
                         <hr />
                         <div className="flex justify-between font-semibold">
                           <span>{language === 'en' ? 'Total' : 'Totale'}</span>
-                          <span>{getTotalPrice().toFixed(0)}€</span>
+                          <span>{getTotalPrice()}€</span>
                         </div>
                       </CardContent>
                     </Card>
