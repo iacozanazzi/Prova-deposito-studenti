@@ -7,7 +7,9 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { MapPin, Calendar, Package, ArrowLeft, ArrowRight, Plus, Minus, Clock } from "lucide-react";
+import { Calendar } from "@/components/ui/calendar";
+import { format } from "date-fns";
+import { MapPin, Calendar as CalendarIcon, Package, ArrowLeft, ArrowRight, Plus, Minus, Clock } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/contexts/LanguageContext";
 
@@ -37,7 +39,7 @@ export const BookingModal = ({
   const [selectedCity, setSelectedCity] = useState('');
   const [selectedDuration, setSelectedDuration] = useState('');
   const [selectedLocation, setSelectedLocation] = useState('');
-  const [selectedDate, setSelectedDate] = useState('');
+  const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined);
   
   // Sort packages by size: large -> medium -> small
   const sortedPackages = [...packages].sort((a, b) => {
@@ -136,9 +138,6 @@ export const BookingModal = ({
     return [];
   };
 
-  const availableDates = [
-    { id: '28-july', label: language === 'en' ? 'July 28th' : '28 luglio' }
-  ];
 
   const updateQuantity = (packageId: string, change: number) => {
     setQuantities(prev => {
@@ -236,7 +235,7 @@ export const BookingModal = ({
     const selectedCityData = cities.find(city => city.id === selectedCity);
     const selectedDurationData = durations.find(duration => duration.id === selectedDuration);
     const selectedLocationData = getLocationsForCity(selectedCity).find(loc => loc.id === selectedLocation);
-    const selectedDateData = availableDates.find(date => date.id === selectedDate);
+    
 
     const piccolaPackage = packages.find(pkg => {
       const name = pkg.name.toLowerCase();
@@ -309,7 +308,7 @@ export const BookingModal = ({
       location_id: selectedLocation,
       location_name: selectedLocationData?.name || '',
       location_extra: selectedLocationData?.extra || 0,
-      location_date: selectedDateData?.label || '',
+      location_date: selectedDate ? format(selectedDate, 'PPP') : '',
       quantita_scatole_piccole: quantitaPiccole,
       prezzo_scatole_piccole: prezzoPiccole,
       quantita_scatole_medie: quantitaMediae,
@@ -346,7 +345,7 @@ export const BookingModal = ({
         setSelectedCity('');
         setSelectedDuration('');
         setSelectedLocation('');
-        setSelectedDate('');
+        setSelectedDate(undefined);
         setFormData({
           nome: '',
           cognome: '',
@@ -376,7 +375,7 @@ export const BookingModal = ({
     setSelectedCity('');
     setSelectedDuration('');
     setSelectedLocation('');
-    setSelectedDate('');
+    setSelectedDate(undefined);
     onClose();
   };
 
@@ -385,7 +384,7 @@ export const BookingModal = ({
     if (step === 2) return selectedCity !== '';
     if (step === 3) return selectedDuration !== '';
     if (step === 4) return selectedLocation !== '';
-    if (step === 5) return selectedDate !== '';
+    if (step === 5) return selectedDate !== undefined;
     return true;
   };
 
@@ -649,25 +648,31 @@ export const BookingModal = ({
                     </p>
                   </div>
 
-                  <div className="grid gap-4">
-                    {availableDates.map((date, index) => (
-                      <Card
-                        key={date.id}
-                        className={`cursor-pointer transition-all duration-200 ${
-                          selectedDate === date.id
-                            ? 'border-2 border-blue-500 bg-blue-50'
-                            : 'border hover:border-blue-300 hover:bg-gray-50'
-                        } ${index === availableDates.length - 1 ? 'mb-4' : ''}`}
-                        onClick={() => setSelectedDate(date.id)}
-                      >
-                        <CardHeader>
-                          <div className="flex items-center gap-3">
-                            <Calendar className="w-5 h-5 text-blue-600" />
-                            <CardTitle className="text-base">{date.label}</CardTitle>
+                  <div className="flex justify-center">
+                    <div className="p-4 border rounded-lg bg-white">
+                      <Calendar
+                        mode="single"
+                        selected={selectedDate}
+                        onSelect={setSelectedDate}
+                        disabled={(date) => {
+                          const today = new Date();
+                          today.setHours(0, 0, 0, 0);
+                          return date < today;
+                        }}
+                        initialFocus
+                        className="pointer-events-auto"
+                      />
+                      {selectedDate && (
+                        <div className="mt-4 p-3 bg-blue-50 rounded-lg text-center">
+                          <div className="flex items-center justify-center gap-2 text-blue-700">
+                            <CalendarIcon className="w-4 h-4" />
+                            <span className="font-medium">
+                              {format(selectedDate, 'PPP')}
+                            </span>
                           </div>
-                        </CardHeader>
-                      </Card>
-                    ))}
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </div>
               )}
@@ -695,6 +700,9 @@ export const BookingModal = ({
                       <CardContent className="space-y-2">
                         <div className="text-sm text-gray-600 mb-2">
                           <strong>{cities.find(c => c.id === selectedCity)?.name}</strong> • {durations.find(d => d.id === selectedDuration)?.label}
+                          {selectedDate && (
+                            <span> • {format(selectedDate, 'PPP')}</span>
+                          )}
                         </div>
                         {getSelectedPackages().map(pkg => {
                           const qty = quantities[pkg.id] || 0;

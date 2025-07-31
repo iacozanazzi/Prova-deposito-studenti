@@ -90,6 +90,9 @@ const translations = {
     // Booking Modal - Gorizia Locations
     'booking.location.corso-italia': 'Corso Italia',
     'booking.location.home-pickup': 'Ritiro a domicilio',
+    
+    // Calendar
+    'booking.calendar.placeholder': 'Seleziona una data',
   },
   en: {
     // Hero section
@@ -169,6 +172,9 @@ const translations = {
     // Booking Modal - Gorizia Locations
     'booking.location.corso-italia': 'Corso Italia',
     'booking.location.home-pickup': 'Home pickup',
+    
+    // Calendar
+    'booking.calendar.placeholder': 'Select a date',
   }
 };
 
