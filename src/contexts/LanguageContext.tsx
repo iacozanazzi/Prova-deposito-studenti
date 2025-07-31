@@ -88,7 +88,7 @@ const translations = {
     'booking.duration.discount.15': 'sconto 15%',
     
     // Booking Modal - Gorizia Locations
-    'booking.location.corso-italia': 'Corso Italia',
+    'booking.location.corso-italia': 'Corso Verdi',
     'booking.location.home-pickup': 'Ritiro a domicilio',
     
     // Calendar
@@ -170,7 +170,7 @@ const translations = {
     'booking.duration.discount.15': '15% discount',
     
     // Booking Modal - Gorizia Locations
-    'booking.location.corso-italia': 'Corso Italia',
+    'booking.location.corso-italia': 'Corso Verdi',
     'booking.location.home-pickup': 'Home pickup',
     
     // Calendar
