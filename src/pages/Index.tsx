@@ -364,13 +364,26 @@ const Index = () => {
       </section>
 
       {/* Trustpilot Section */}
-      <section className="py-16 bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          {/* TrustBox widget - Review Collector */}
-          <div className="trustpilot-widget" data-locale="it-IT" data-template-id="56278e9abfbbba0bdcd568bc" data-businessunit-id="68b59680870691dd67b8e39c" data-style-height="52px" data-style-width="100%" data-token="58d0f3cb-c58d-4094-8ea9-9247ea50475a">
-            <a href="https://it.trustpilot.com/review/depositostudenti.com" target="_blank" rel="noopener">Trustpilot</a>
+      <section className="py-16 bg-gradient-to-br from-blue-50 to-indigo-50">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-8">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">
+              {language === 'en' ? 'What Our Students Say' : 'Cosa dicono i nostri studenti'}
+            </h2>
+            <p className="text-gray-600">
+              {language === 'en' 
+                ? 'Join thousands of satisfied students who trust us with their belongings' 
+                : 'Unisciti a migliaia di studenti soddisfatti che si affidano a noi per i loro oggetti'}
+            </p>
           </div>
-          {/* End TrustBox widget */}
+          
+          <div className="bg-white rounded-xl shadow-lg p-8 border border-gray-100">
+            {/* TrustBox widget - Review Collector */}
+            <div className="trustpilot-widget" data-locale="it-IT" data-template-id="56278e9abfbbba0bdcd568bc" data-businessunit-id="68b59680870691dd67b8e39c" data-style-height="52px" data-style-width="100%" data-token="58d0f3cb-c58d-4094-8ea9-9247ea50475a">
+              <a href="https://it.trustpilot.com/review/depositostudenti.com" target="_blank" rel="noopener" className="text-blue-600 hover:text-blue-800 transition-colors">Trustpilot</a>
+            </div>
+            {/* End TrustBox widget */}
+          </div>
         </div>
       </section>
 
