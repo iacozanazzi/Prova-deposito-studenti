@@ -363,6 +363,17 @@ const Index = () => {
         </div>
       </section>
 
+      {/* Trustpilot Section */}
+      <section className="py-16 bg-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          {/* TrustBox widget - Review Collector */}
+          <div className="trustpilot-widget" data-locale="it-IT" data-template-id="56278e9abfbbba0bdcd568bc" data-businessunit-id="68b59680870691dd67b8e39c" data-style-height="52px" data-style-width="100%" data-token="58d0f3cb-c58d-4094-8ea9-9247ea50475a">
+            <a href="https://it.trustpilot.com/review/depositostudenti.com" target="_blank" rel="noopener">Trustpilot</a>
+          </div>
+          {/* End TrustBox widget */}
+        </div>
+      </section>
+
       {/* FAQ Section */}
       <section className="py-20 bg-gray-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
