@@ -366,11 +366,6 @@ const Index = () => {
       {/* Trustpilot Section */}
       <section className="py-16 bg-gradient-to-br from-blue-50 to-indigo-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-8">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">
-              {language === 'en' ? 'What Our Students Say' : 'Cosa dicono di noi'}
-            </h2>
-          </div>
           
           <div className="bg-white rounded-xl shadow-lg p-8 border border-gray-100">
             {/* TrustBox widget - Review Collector */}
