@@ -1,0 +1,41 @@
+[
+  {
+    "id": 1,
+    "quote": {
+      "en": "I found this storage service extremely convenient as an out-of-town student. The team was efficient, friendly, and perfectly punctual. I really appreciated the fact that it’s not a rigid service. Before choosing the standard packages on the website, I was contacted and had the chance to chat with them and customize everything according my needs, which is essential since every out-of-town student has different dates and situations. They were super available in answering any question. I also really liked the payment method, as you only pay shortly before the items are returned. The prices are competitive — I would contact them again. Highly recommended!",
+      "it": "Ho trovato questo servizio di deposito comodissimo come studente fuori sede. I ragazzi sono stati efficienti, cordiali e puntualissimi. Mi è piaciuto molto il fatto che non sia un servizio rigido. Prima di scegliere i pacchi standard dal sito, sono stato contattato e ho potuto parlare con loro in chat e personalizzare tutto in base alle mie esigenze, cosa fondamentale visto che ogni fuori sede ha date e situazioni differenti. Super disponibili nel rispondere a qualsiasi domanda. Ho apprezzato molto anche la modalità di pagamento che avviene solo poco prima della riconsegna.\nI prezzi sono competitivi, li ricontatterei. Consigliatissimo!"
+    },
+    "author": "Gianluca",
+    "label": {
+      "en": "Used last summer",
+      "it": "Usato l'estate scorsa"
+    },
+    "rating": 5
+  },
+  {
+    "id": 2,
+    "quote": {
+      "en": "My son has just received the boxes he had stored in June. Excellent organization. These guys pick up and return the boxes that we wouldn’t have known where to store over the summer! A truly useful service.",
+      "it": "Mio figlio ha appena ricevuto la consegna dei pacchi che aveva depositato a giugno. Organizzazione ottima. Questi ragazzi prelevano e riportano gli scatoloni che non avremmo saputo dove mettere durante l’estate! Servizio davvero utile "
+    },
+    "author": "Francesca",
+    "label": {
+      "en": "Used last summer",
+      "it": "Usato l'estate scorsa"
+    },
+    "rating": 5
+  },
+  {
+    "id": 3,
+    "quote": {
+      "en": "A truly positive experience! We handled everything conveniently via messages (since I wasn’t physically in Venice), in a clear and quick way. The team took care of picking up the boxes and had them delivered directly to Camplus for me, without any issues. A punctual, practical, and reliable service — absolutely recommended!",
+      "it": "Esperienza davvero positiva! Abbiamo gestito tutto comodamente via messaggi (dato che non mi trovavo fisicamente a Venezia), in modo chiaro e veloce. I ragazzi si sono occupati di ritirare i pacchi e me li hanno fatti trovare direttamente in Camplus, senza alcun problema. Servizio puntuale, pratico e affidabile: assolutamente consigliato!"
+    },
+    "author": "Adele",
+    "label": {
+      "en": "Used last summer",
+      "it": "Usato l'estate scorsa"
+    },
+    "rating": 5
+  }
+]

@@ -9,10 +9,75 @@ import WhatsAppFloat from "@/components/WhatsAppFloat";
 import LanguageToggle from "@/components/LanguageToggle";
 import DateSelectorModal, { getDateLabel } from "@/components/DateSelector";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { Package, MapPin, Calendar as CalendarIcon, Shield, Truck, Clock, DollarSign, Lock, Check, X, Globe, Menu, ArrowRight, Star, Navigation, Briefcase } from "lucide-react";
+import { Package, MapPin, Calendar as CalendarIcon, Shield, Truck, Clock, DollarSign, Lock, Check, X, Globe, Menu, ArrowRight, Star, Navigation, Briefcase, ChevronLeft, ChevronRight } from "lucide-react";
 import { Linkedin } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
+import testimonials from '@/components/testimonials.json';
 
+// ── Expandable Quote Component ──────────────────────────────────────────────
+const ExpandableQuote = ({ text, language }: { text: string; language: string }) => {
+  const [expanded, setExpanded] = useState(false);
+  const [isClamped, setIsClamped] = useState(false);
+  const textRef = useRef<HTMLParagraphElement>(null);
+
+  useEffect(() => {
+    const el = textRef.current;
+    if (el) {
+      // Temporarily remove clamp to measure true scrollHeight
+      el.style.webkitLineClamp = 'unset';
+      el.style.display = 'block';
+      const fullHeight = el.scrollHeight;
+      el.style.webkitLineClamp = '3';
+      el.style.display = '-webkit-box';
+      // A single line is roughly 1.5em; at ~16px base that's ~24px. 3 lines ≈ 72px
+      setIsClamped(fullHeight > 76);
+    }
+  }, [text]);
+
+  return (
+    <div>
+      {/* Animated container */}
+      <div
+        style={{
+          maxHeight: expanded ? '300px' : '4.8em',
+          overflow: 'hidden',
+          transition: 'max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1)',
+        }}
+      >
+        <p
+          ref={textRef}
+          className="text-gray-700 text-sm italic"
+          style={{
+            lineHeight: '1.6em',
+            display: '-webkit-box',
+            WebkitBoxOrient: 'vertical',
+            WebkitLineClamp: expanded ? 'unset' : 3,
+            overflow: 'hidden',
+          } as React.CSSProperties}
+        >
+          "{text}"
+        </p>
+      </div>
+
+      {/* Read more / less toggle — only shown when text overflows */}
+      {(isClamped || expanded) && (
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            setExpanded((v) => !v);
+          }}
+          className="mt-1 text-xs font-medium text-black-500 hover:text-black-700 underline underline-offset-2 transition-colors duration-200"
+        >
+          {expanded
+            ? (language === 'en' ? 'Read less' : 'Mostra meno')
+            : (language === 'en' ? 'Read more' : 'Leggi tutto')}
+        </button>
+      )}
+    </div>
+  );
+};
+
+// ── Main Page Component ──────────────────────────────────────────────────────
 const Index = () => {
   const { t, language } = useLanguage();
   const navigate = useNavigate();
@@ -24,12 +89,27 @@ const Index = () => {
   const [specificStartDate, setSpecificStartDate] = useState<Date | undefined>(undefined);
   const [specificEndDate, setSpecificEndDate] = useState<Date | undefined>(undefined);
   const [dateModalOpen, setDateModalOpen] = useState(false);
+  const [currentTestimonialIndex, setCurrentTestimonialIndex] = useState(0);
 
-  // Ref to the date trigger button so we can position the modal near it
   const dateTriggerRef = useRef<HTMLButtonElement>(null);
   const [modalPosition, setModalPosition] = useState<{ top: number; left: number } | null>(null);
+  const autoRotateRef = useRef<NodeJS.Timeout | null>(null);
 
   const isMobile = useIsMobile();
+
+  const startAutoRotate = () => {
+    if (autoRotateRef.current) clearInterval(autoRotateRef.current);
+    autoRotateRef.current = setInterval(() => {
+      setCurrentTestimonialIndex((prev) => (prev + 1) % 5);
+    }, 5000);
+  };
+
+  useEffect(() => {
+    startAutoRotate();
+    return () => {
+      if (autoRotateRef.current) clearInterval(autoRotateRef.current);
+    };
+  }, []);
 
   const openDateModal = () => {
     if (!isMobile && dateTriggerRef.current) {
@@ -97,7 +177,19 @@ const Index = () => {
     navigate(`/booking?package=${packageId}`, { state: { city, dateMode, startDate, endDate, specificStartDate, specificEndDate } });
   };
 
-  // Team member data with translations
+  const quote = testimonials[currentTestimonialIndex].quote[language === 'en' ? 'en' : 'it'];
+  const label = testimonials[currentTestimonialIndex].label[language === 'en' ? 'en' : 'it'];
+
+  const nextTestimonial = () => {
+    setCurrentTestimonialIndex((prev) => (prev + 1) % testimonials.length);
+    startAutoRotate();
+  };
+
+  const prevTestimonial = () => {
+    setCurrentTestimonialIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
+    startAutoRotate();
+  };
+
   const teamMembers = [
     {
       name: 'Niccolò Venier',
@@ -123,7 +215,6 @@ const Index = () => {
     }
   ];
 
-  // FAQ data with translations
   const faqItems = [
     {
       icon: '🧳',
@@ -172,15 +263,13 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-gray-50">
 
-      {/* ── DATE MODAL PORTAL — rendered at root level, outside all stacking contexts ── */}
+      {/* ── DATE MODAL PORTAL ── */}
       {dateModalOpen && (
         <>
-              {/* Full-screen backdrop to catch outside clicks */}
           <div
             style={{ position: 'fixed', inset: 0, zIndex: 99998 }}
             onClick={() => setDateModalOpen(false)}
           />
-          {/* Desktop: modal anchored near trigger; mobile will handle full-screen internally */}
           {isMobile ? (
             <DateSelectorModal
               language={language === 'en' ? 'en' : 'it'}
@@ -233,12 +322,9 @@ const Index = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2">
           {/* Top Navigation Bar */}
           <div className="flex items-center justify-between mb-12">
-            {/* Logo */}
             <div className="flex items-center gap-2">
               <img src="/logo-1-nobg.png" alt="DepositoStudenti" className="h-20 w-auto" />
             </div>
-
-            {/* Right Side Icons */}
             <div className="flex items-center gap-4">
               <LanguageToggle />
               <button className="p-2 hover:bg-white/20 rounded-lg transition-colors">
@@ -281,7 +367,7 @@ const Index = () => {
                     <Navigation className="w-5 h-5 text-gray-600" />
                   </div>
 
-                  {/* Date Selector trigger — no relative wrapper, no portal here */}
+                  {/* Date Selector */}
                   <div className="flex items-center gap-3 p-4 bg-gray-50 rounded-xl border border-gray-200">
                     <CalendarIcon className="w-5 h-5 text-gray-600 flex-shrink-0" />
                     <button
@@ -332,29 +418,50 @@ const Index = () => {
               </div>
 
               {/* Stats */}
-              <h2 className="text-3xl font-bold text-gray-900">
-                {t('hero.bagsStored')}
-              </h2>
               <p className="text-2xl font-semibold text-gray-800">
                 {t('hero.rating')}
               </p>
 
-              {/* Testimonial */}
-              <div className="bg-white/70 backdrop-blur-sm rounded-2xl p-6 max-w-sm mx-auto shadow-md">
-                <p className="text-gray-700 text-sm italic mb-3">
-                  "{t('hero.testimonial')}"
-                </p>
-                <p className="text-gray-900 font-semibold text-sm">
-                  {t('hero.traveler')}
-                </p>
-                <p className="text-gray-600 text-xs">
-                  {t('hero.usedToday')}
-                </p>
-                <div className="flex items-center justify-center gap-1 mt-2">
-                  {[1, 2, 3, 4, 5].map((star) => (
-                    <Star key={star} className="w-4 h-4 fill-yellow-500 text-yellow-500" />
-                  ))}
+              {/* Testimonial Carousel */}
+              <div className="flex items-start justify-center gap-4 max-w-sm mx-auto">
+                {/* Left Arrow */}
+                <button
+                  onClick={prevTestimonial}
+                  className="p-2 hover:bg-white/20 rounded-full transition-all hover:scale-110 flex-shrink-0 mt-1"
+                  aria-label="Previous testimonial"
+                >
+                  <ChevronLeft className="w-6 h-6 text-gray-700" />
+                </button>
+
+                {/* Testimonial Content */}
+                <div className="flex-1 min-w-0 text-center">
+                  {/* Key forces remount (reset expanded state) on slide change */}
+                  <ExpandableQuote
+                    key={currentTestimonialIndex}
+                    text={quote}
+                    language={language}
+                  />
+                  <p className="text-gray-900 font-semibold text-sm mt-3">
+                    {testimonials[currentTestimonialIndex].author}
+                  </p>
+                  <p className="text-gray-600 text-xs">
+                    {label}
+                  </p>
+                  <div className="flex items-center justify-center gap-1 mt-2">
+                    {[...Array(testimonials[currentTestimonialIndex].rating)].map((_, i) => (
+                      <Star key={i} className="w-4 h-4 fill-yellow-500 text-yellow-500" />
+                    ))}
+                  </div>
                 </div>
+
+                {/* Right Arrow */}
+                <button
+                  onClick={nextTestimonial}
+                  className="p-2 hover:bg-white/20 rounded-full transition-all hover:scale-110 flex-shrink-0 mt-1"
+                  aria-label="Next testimonial"
+                >
+                  <ChevronRight className="w-6 h-6 text-gray-700" />
+                </button>
               </div>
             </div>
           </div>
@@ -506,10 +613,13 @@ const Index = () => {
           </div>
           
           <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-            {packages.map(pkg => <Card key={pkg.id} className={`relative overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 ${pkg.popular ? 'border-2 border-brand-orange shadow-lg' : 'border hover:border-brand-blue-700'}`}>
-                {pkg.popular && <div className="absolute top-0 right-0 bg-brand-orange text-white px-3 py-1 text-sm font-semibold rounded-bl-lg">
+            {packages.map(pkg => (
+              <Card key={pkg.id} className={`relative overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 ${pkg.popular ? 'border-2 border-brand-orange shadow-lg' : 'border hover:border-brand-blue-700'}`}>
+                {pkg.popular && (
+                  <div className="absolute top-0 right-0 bg-brand-orange text-white px-3 py-1 text-sm font-semibold rounded-bl-lg">
                     {t('pricing.popular')}
-                  </div>}
+                  </div>
+                )}
                 <CardHeader className="text-center pb-4">
                   <div className="w-16 h-16 bg-brand-blue-50 rounded-full flex items-center justify-center mx-auto mb-4">
                     <Package className="w-8 h-8 text-brand-blue" />
@@ -532,11 +642,15 @@ const Index = () => {
                       {pkg.description}
                     </div>
                   </div>
-                  <Button className={`w-full ${pkg.popular ? 'bg-brand-orange hover:bg-brand-orange-700' : 'bg-brand-blue hover:bg-brand-blue-800'} transition-colors duration-200`} onClick={() => handleBookNow(pkg.id)}>
+                  <Button
+                    className={`w-full ${pkg.popular ? 'bg-brand-orange hover:bg-brand-orange-700' : 'bg-brand-blue hover:bg-brand-blue-800'} transition-colors duration-200`}
+                    onClick={() => handleBookNow(pkg.id)}
+                  >
                     {t('pricing.choose')} {pkg.name}
                   </Button>
                 </CardContent>
-              </Card>)}
+              </Card>
+            ))}
           </div>
         </div>
       </section>
@@ -632,7 +746,13 @@ const Index = () => {
           <p className="text-xl mb-8 text-brand-blue-50">
             {t('cta.subtitle')}
           </p>
-          <Button size="lg" className="bg-brand-orange hover:bg-brand-orange-700 text-white font-semibold px-8 py-4 text-lg rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105" onClick={() => navigate('/booking')}>{t('cta.button')}</Button>
+          <Button
+            size="lg"
+            className="bg-brand-orange hover:bg-brand-orange-700 text-white font-semibold px-8 py-4 text-lg rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+            onClick={() => navigate('/booking')}
+          >
+            {t('cta.button')}
+          </Button>
         </div>
       </section>
 

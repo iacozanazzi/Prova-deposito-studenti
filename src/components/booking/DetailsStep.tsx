@@ -130,7 +130,7 @@ const DetailsStep = ({
   return (
     <div className="w-full max-w-lg mx-auto font-sans pb-8">
       {/* ── HERO: Preview image ── */}
-      <div className="relative w-full rounded-2xl overflow-hidden mb-0 bg-gradient-to-br from-slate-800 to-slate-900 shadow-xl"
+      <div className="relative max-w-fit mx-auto rounded-2xl overflow-hidden mb-0 bg-gradient-to-br from-slate-800 to-slate-900 shadow-xl"
            style={{ maxHeight: 200 }}>
         {/* Back arrow */}
         {onGoBack && (
@@ -147,7 +147,7 @@ const DetailsStep = ({
         <img
           src={previewImage}
           alt="Selected boxes"
-          className="w-full object-contain"
+          className="object-contain"
           style={{ maxHeight: 280, minHeight: 180 }}
         />
 
