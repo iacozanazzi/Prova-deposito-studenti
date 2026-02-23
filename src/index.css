@@ -50,6 +50,18 @@
     --sidebar-border: 220 13% 91%;
 
     --sidebar-ring: 217.2 91.2% 59.8%;
+
+    /* Brand colors (used by components via Tailwind tokens) */
+    --brand-blue-50: 218.4 100% 96%;
+    --brand-blue: 218.4 100% 50%;
+    --brand-blue-600: 218.4 100% 45%;
+    --brand-blue-700: 218.4 100% 40%;
+    --brand-blue-800: 218.4 100% 30%;
+
+    --brand-orange-50: 24 100% 96%;
+    --brand-orange: 24 100% 50%;
+    --brand-orange-600: 24 100% 45%;
+    --brand-orange-700: 24 100% 40%;
   }
 
   .dark {
@@ -88,6 +100,18 @@
     --sidebar-accent-foreground: 240 4.8% 95.9%;
     --sidebar-border: 240 3.7% 15.9%;
     --sidebar-ring: 217.2 91.2% 59.8%;
+
+    /* Brand colors (dark mode) */
+    --brand-blue-50: 218.4 100% 96%;
+    --brand-blue: 218.4 100% 50%;
+    --brand-blue-600: 218.4 100% 45%;
+    --brand-blue-700: 218.4 100% 40%;
+    --brand-blue-800: 218.4 100% 30%;
+
+    --brand-orange-50: 24 100% 96%;
+    --brand-orange: 24 100% 50%;
+    --brand-orange-600: 24 100% 45%;
+    --brand-orange-700: 24 100% 40%;
   }
 }
 
@@ -159,5 +183,21 @@
   /* Transizioni per dropdown */
   .dropdown-content {
     transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+  }
+
+  /* Luggage preview fade-in */
+  @keyframes luggageFadeIn {
+    from {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .luggage-fade-in {
+    animation: luggageFadeIn 0.35s ease-out;
   }
 }

@@ -413,7 +413,7 @@ export const BookingModal = ({
                 <div
                   key={num}
                   className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
-                    step >= num ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-400'
+                    step >= num ? 'bg-brand-blue-600 text-white' : 'bg-gray-200 text-gray-400'
                   }`}
                 >
                   {num}
@@ -445,15 +445,15 @@ export const BookingModal = ({
                         key={pkg.id}
                         className={`border transition-all duration-200 ${
                           quantities[pkg.id] > 0 
-                            ? 'border-2 border-blue-500 bg-blue-50' 
-                            : 'hover:border-blue-300 hover:bg-gray-50'
+                            ? 'border-2 border-brand-blue bg-brand-blue-50' 
+                            : 'hover:border-brand-blue-600 hover:bg-gray-50'
                         } ${index === sortedPackages.length - 1 ? 'mb-4' : ''}`}
                       >
                         <CardHeader className="pb-3">
                           <div className="flex justify-between items-start">
                             <div>
                               <CardTitle className="flex items-center gap-2">
-                                <Package className="w-5 h-5 text-blue-600" />
+                                <Package className="w-5 h-5 text-brand-blue" />
                                 {pkg.name}
                                 {pkg.popular && (
                                   <Badge variant="secondary">
@@ -464,7 +464,7 @@ export const BookingModal = ({
                               <CardDescription>{pkg.dimensions} • {pkg.volume}</CardDescription>
                             </div>
                             <div className="text-right">
-                              <div className="text-2xl font-bold text-blue-600">{pkg.price}€</div>
+                              <div className="text-2xl font-bold text-brand-blue">{pkg.price}€</div>
                               <div className="text-sm text-gray-500">
                                 {language === 'en' ? 'base price' : 'prezzo base'}
                               </div>
@@ -526,14 +526,14 @@ export const BookingModal = ({
                         key={city.id}
                         className={`cursor-pointer transition-all duration-200 ${
                           selectedCity === city.id
-                            ? 'border-2 border-blue-500 bg-blue-50'
-                            : 'border hover:border-blue-300 hover:bg-gray-50'
+                            ? 'border-2 border-brand-blue bg-brand-blue-50'
+                            : 'border hover:border-brand-blue-600 hover:bg-gray-50'
                         } ${index === cities.length - 1 ? 'mb-4' : ''}`}
                         onClick={() => setSelectedCity(city.id)}
                       >
                         <CardHeader>
                           <div className="flex items-center gap-3">
-                            <MapPin className="w-5 h-5 text-blue-600" />
+                            <MapPin className="w-5 h-5 text-brand-blue" />
                             <CardTitle className="text-base">{city.name}</CardTitle>
                           </div>
                         </CardHeader>
@@ -561,15 +561,15 @@ export const BookingModal = ({
                         key={duration.id}
                         className={`cursor-pointer transition-all duration-200 ${
                           selectedDuration === duration.id
-                            ? 'border-2 border-blue-500 bg-blue-50'
-                            : 'border hover:border-blue-300 hover:bg-gray-50'
+                            ? 'border-2 border-brand-blue bg-brand-blue-50'
+                            : 'border hover:border-brand-blue-600 hover:bg-gray-50'
                         } ${index === durations.length - 1 ? 'mb-4' : ''}`}
                         onClick={() => setSelectedDuration(duration.id)}
                       >
                          <CardHeader>
                            <div className="flex justify-between items-center">
                              <div className="flex items-center gap-3">
-                               <Clock className="w-5 h-5 text-blue-600" />
+                               <Clock className="w-5 h-5 text-brand-blue" />
                                <div>
                                  <CardTitle className="text-base">{duration.label}</CardTitle>
                                </div>
@@ -612,15 +612,15 @@ export const BookingModal = ({
                         key={location.id}
                         className={`cursor-pointer transition-all duration-200 ${
                           selectedLocation === location.id
-                            ? 'border-2 border-blue-500 bg-blue-50'
-                            : 'border hover:border-blue-300 hover:bg-gray-50'
+                            ? 'border-2 border-brand-blue bg-brand-blue-50'
+                            : 'border hover:border-brand-blue-600 hover:bg-gray-50'
                         } ${index === getLocationsForCity(selectedCity).length - 1 ? 'mb-4' : ''}`}
                         onClick={() => setSelectedLocation(location.id)}
                       >
                         <CardHeader>
                           <div className="flex justify-between items-center">
                             <div className="flex items-center gap-3">
-                              <MapPin className="w-5 h-5 text-blue-600" />
+                              <MapPin className="w-5 h-5 text-brand-blue" />
                               <div>
                                 <CardTitle className="text-base">{location.name}</CardTitle>
                               </div>
@@ -663,8 +663,8 @@ export const BookingModal = ({
                         className="pointer-events-auto"
                       />
                       {selectedDate && (
-                        <div className="mt-4 p-3 bg-blue-50 rounded-lg text-center">
-                          <div className="flex items-center justify-center gap-2 text-blue-700">
+                        <div className="mt-4 p-3 bg-brand-blue-50 rounded-lg text-center">
+                          <div className="flex items-center justify-center gap-2 text-brand-blue-700">
                             <CalendarIcon className="w-4 h-4" />
                             <span className="font-medium">
                               {format(selectedDate, 'PPP')}

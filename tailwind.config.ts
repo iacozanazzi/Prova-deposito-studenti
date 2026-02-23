@@ -44,6 +44,20 @@ export default {
 					DEFAULT: 'hsl(var(--accent))',
 					foreground: 'hsl(var(--accent-foreground))'
 				},
+
+				'brand-blue': {
+					50: 'hsl(var(--brand-blue-50))',
+					DEFAULT: 'hsl(var(--brand-blue))',
+					600: 'hsl(var(--brand-blue-600))',
+					700: 'hsl(var(--brand-blue-700))',
+					800: 'hsl(var(--brand-blue-800))'
+				},
+				'brand-orange': {
+					50: 'hsl(var(--brand-orange-50))',
+					DEFAULT: 'hsl(var(--brand-orange))',
+					600: 'hsl(var(--brand-orange-600))',
+					700: 'hsl(var(--brand-orange-700))'
+				},
 				popover: {
 					DEFAULT: 'hsl(var(--popover))',
 					foreground: 'hsl(var(--popover-foreground))'

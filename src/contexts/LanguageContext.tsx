@@ -13,7 +13,23 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 // Traduzioni
 const translations = {
   it: {
+    // Navigation
+    'nav.hourlyDaily': 'Tariffa oraria / giornaliera',
+    'nav.coverage': 'Copertura globale',
+    
     // Hero section
+    'hero.storage': 'Deposito Bagagli',
+    'hero.city': 'Venezia',
+    'hero.pricing': 'A partire da 0,80€/giorno. Prenota in meno di 2 minuti.',
+    'hero.searchPlaceholder': 'Cerca città...',
+    'hero.today': 'Oggi',
+    'hero.bags': '2 Borse',
+    'hero.findStorage': 'Trova deposito',
+    'hero.bagsStored': '+2M borse custodite in sicurezza',
+    'hero.rating': '4.7 (270k+)',
+    'hero.testimonial': 'Ottimo servizio - Molto cordiali e disponibili, ci hanno anche permesso di usare i loro servizi',
+    'hero.traveler': 'Viaggiatore',
+    'hero.usedToday': 'Ha usato DepositoHero oggi',
     'hero.title': 'Svuota la tua stanza,',
     'hero.titleHighlight': 'con zero stress',
     'hero.subtitle': 'Impacchetta le tue cose, noi veniamo a prenderle, le custodiamo nel nostro deposito e quando torni te le riportiamo!',
@@ -75,6 +91,9 @@ const translations = {
     'booking.city.subtitle': 'In quale città vuoi utilizzare il nostro servizio?',
     'booking.city.venice': 'Venezia',
     'booking.city.gorizia': 'Gorizia',
+    'booking.city.milan': 'Milano',
+    'booking.city.bologna': 'Bologna',
+    'booking.city.padova': 'Padova',
     
     // Booking Modal - Duration Selection
     'booking.duration.title': 'Scegli la durata del deposito',
@@ -95,7 +114,23 @@ const translations = {
     'booking.calendar.placeholder': 'Seleziona una data',
   },
   en: {
+    // Navigation
+    'nav.hourlyDaily': 'Hourly / Daily Rates',
+    'nav.coverage': 'Global Coverage',
+    
     // Hero section
+    'hero.storage': 'Luggage Storage',
+    'hero.city': 'Venice',
+    'hero.pricing': 'Starting from €0.80/day. Book in under 2 minutes.',
+    'hero.searchPlaceholder': 'Search city...',
+    'hero.today': 'Today',
+    'hero.bags': '2 Bags',
+    'hero.findStorage': 'Find storage',
+    'hero.bagsStored': '+2M bags safely stored',
+    'hero.rating': '4.7 (270k+)',
+    'hero.testimonial': 'Great service – They were very friendly and helpful even allowed us to use their facilities',
+    'hero.traveler': 'Traveler',
+    'hero.usedToday': 'Used DepositoHero Today',
     'hero.title': 'Empty your room,',
     'hero.titleHighlight': 'stress free',
     'hero.subtitle': 'Pack your things, we\'ll come pick them up, store them in our warehouse all summer, and return them to you in September!',
@@ -157,6 +192,9 @@ const translations = {
     'booking.city.subtitle': 'In which city do you want to use our service?',
     'booking.city.venice': 'Venice',
     'booking.city.gorizia': 'Gorizia',
+    'booking.city.milan': 'Milan',
+    'booking.city.bologna': 'Bologna',
+    'booking.city.padova': 'Padova',
     
     // Booking Modal - Duration Selection
     'booking.duration.title': 'Choose storage duration',

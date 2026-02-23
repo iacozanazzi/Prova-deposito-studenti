@@ -1,0 +1,84 @@
+[
+    { 
+        "id": "venice", 
+        "name": "Venice",
+        "locations": [
+            {
+                "id": "venice-piazzale-roma",
+                "name": "Piazzale Roma",
+                "image": "/public/ca-foscari.jpg"
+            },
+            {
+                "id": "venice-santa-lucia",
+                "name": "Santa Lucia",
+                "image": "/public/ca-foscari.jpg"
+            },
+            {
+                "id": "venice-tronchetto",
+                "name": "Tronchetto",
+                "image": "/public/ca-foscari.jpg"
+            }
+        ]
+        
+    },
+    { 
+        "id": "gorizia", 
+        "name": "Gorizia",
+        "locations": [
+            {
+                "id": "gorizia-centro",
+                "name": "Centro"
+            },
+            {
+                "id": "gorizia-stazione",
+                "name": "Stazione"
+            }
+        ]
+    },
+    { 
+        "id": "milan", 
+        "name": "Milan",
+        "locations": [
+            {
+                "id": "bocconi",
+                "name": "Bocconi"
+            },
+            {
+                "id": "poli-leo",
+                "name": "Politecnico - Leonardo"
+            },
+            {
+                "id": "poli-bovi",
+                "name": "Politecnico - Bovisa"
+            }
+        ]
+    },
+    { 
+        "id": "bologna", 
+        "name": "Bologna",
+        "locations": [
+            {
+                "id": "bologna-fiera",
+                "name": "Fiera"
+            },
+            {
+                "id": "bologna-stazione",
+                "name": "Stazione"
+            }
+        ] 
+    },
+    { 
+        "id": "padova", 
+        "name": "Padova",
+        "locations": [
+            {
+                "id": "padova-centro",
+                "name": "Centro"
+            },
+            {
+                "id": "padova-stazione",
+                "name": "Stazione"
+            }
+        ] 
+    }
+]
