@@ -100,7 +100,7 @@ const Index = () => {
   const startAutoRotate = () => {
     if (autoRotateRef.current) clearInterval(autoRotateRef.current);
     autoRotateRef.current = setInterval(() => {
-      setCurrentTestimonialIndex((prev) => (prev + 1) % 5);
+      setCurrentTestimonialIndex((prev) => (prev + 1) % testimonials.length);
     }, 5000);
   };
 
@@ -177,8 +177,9 @@ const Index = () => {
     navigate(`/booking?package=${packageId}`, { state: { city, dateMode, startDate, endDate, specificStartDate, specificEndDate } });
   };
 
-  const quote = testimonials[currentTestimonialIndex].quote[language === 'en' ? 'en' : 'it'];
-  const label = testimonials[currentTestimonialIndex].label[language === 'en' ? 'en' : 'it'];
+  const currentTestimonial = testimonials[currentTestimonialIndex];
+  const quote = currentTestimonial?.quote?.[language === 'en' ? 'en' : 'it'] ?? '';
+  const label = currentTestimonial?.label?.[language === 'en' ? 'en' : 'it'] ?? '';
 
   const nextTestimonial = () => {
     setCurrentTestimonialIndex((prev) => (prev + 1) % testimonials.length);
@@ -469,32 +470,53 @@ const Index = () => {
       </section>
 
       {/* Why Choose DepositoStudenti Section */}
-      <section className="py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-center mb-12 text-gray-900">
+      <section className="py-20 bg-white">
+        <div className="max-w-xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl lg:text-4xl font-bold text-center mb-16 text-gray-900">
             {t('whyChoose.title')}
           </h2>
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="text-center p-6">
-              <div className="w-16 h-16 bg-brand-blue-50 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Clock className="w-8 h-8 text-brand-blue" />
+
+          <div className="space-y-8">
+            <div className="flex items-center gap-5">
+              <div className="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center shrink-0">
+                <Clock className="w-6 h-6 text-brand-blue" />
               </div>
-              <h3 className="text-xl font-semibold mb-3">{t('whyChoose.easy.title')}</h3>
-              <p className="text-gray-600">{t('whyChoose.easy.desc')}</p>
+              <div>
+                <p className="text-xl font-semibold text-gray-900 leading-snug">
+                  {language === 'en' ? 'Booked in 3 clicks.' : 'Prenoti in 3 click.'}
+                </p>
+                <p className="text-gray-400 text-base">
+                  {language === 'en' ? 'We handle the rest.' : 'Al resto pensiamo noi.'}
+                </p>
+              </div>
             </div>
-            <div className="text-center p-6">
-              <div className="w-16 h-16 bg-brand-orange-50 rounded-full flex items-center justify-center mx-auto mb-4">
-                <DollarSign className="w-8 h-8 text-brand-orange" />
+
+            <div className="flex items-center gap-5">
+              <div className="w-12 h-12 bg-orange-50 rounded-xl flex items-center justify-center shrink-0">
+                <DollarSign className="w-6 h-6 text-brand-orange" />
               </div>
-              <h3 className="text-xl font-semibold mb-3">{t('whyChoose.price.title')}</h3>
-              <p className="text-gray-600">{t('whyChoose.price.desc')}</p>
+              <div>
+                <p className="text-xl font-semibold text-gray-900 leading-snug">
+                  {language === 'en' ? 'Zero upfront.' : 'Zero anticipo.'}
+                </p>
+                <p className="text-gray-400 text-base">
+                  {language === 'en' ? 'Pay only when we bring it back.' : 'Paghi solo alla riconsegna.'}
+                </p>
+              </div>
             </div>
-            <div className="text-center p-6">
-              <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Lock className="w-8 h-8 text-green-600" />
+
+            <div className="flex items-center gap-5">
+              <div className="w-12 h-12 bg-green-50 rounded-xl flex items-center justify-center shrink-0">
+                <Lock className="w-6 h-6 text-green-600" />
               </div>
-              <h3 className="text-xl font-semibold mb-3">{t('whyChoose.security.title')}</h3>
-              <p className="text-gray-600 my-[41px]">{t('whyChoose.security.desc')}</p>
+              <div>
+                <p className="text-xl font-semibold text-gray-900 leading-snug">
+                  {language === 'en' ? 'Monitored and safe.' : 'Sorvegliato e sicuro.'}
+                </p>
+                <p className="text-gray-400 text-base">
+                  {language === 'en' ? 'Always.' : 'Sempre.'}
+                </p>
+              </div>
             </div>
           </div>
         </div>
