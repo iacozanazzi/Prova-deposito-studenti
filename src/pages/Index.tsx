@@ -13,6 +13,7 @@ import { Package, MapPin, Calendar as CalendarIcon, Shield, Truck, Clock, Dollar
 import { Linkedin } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import testimonials from '@/components/testimonials.json';
+import { useUserCity, CITY_MAP } from "@/hooks/useLocation";
 
 // ── Expandable Quote Component ──────────────────────────────────────────────
 const ExpandableQuote = ({ text, language }: { text: string; language: string }) => {
@@ -82,7 +83,6 @@ const Index = () => {
   const { t, language } = useLanguage();
   const navigate = useNavigate();
 
-  const [city, setCity] = useState('venice');
   const [dateMode, setDateMode] = useState<'flexible' | 'specific'>('flexible');
   const [startDate, setStartDate] = useState('june');
   const [endDate, setEndDate] = useState('september');
@@ -90,6 +90,15 @@ const Index = () => {
   const [specificEndDate, setSpecificEndDate] = useState<Date | undefined>(undefined);
   const [dateModalOpen, setDateModalOpen] = useState(false);
   const [currentTestimonialIndex, setCurrentTestimonialIndex] = useState(0);
+
+  const cityId = useUserCity();
+  const [city, setCity] = useState<string>(() => {
+    return sessionStorage.getItem('userCity') ?? 'milan';
+  });
+
+  useEffect(() => {
+    if (cityId) setCity(cityId);
+  }, [cityId]);
 
   const dateTriggerRef = useRef<HTMLButtonElement>(null);
   const [modalPosition, setModalPosition] = useState<{ top: number; left: number } | null>(null);
@@ -340,7 +349,7 @@ const Index = () => {
               {t('hero.storage')}
             </p>
             <h1 className="text-6xl lg:text-7xl font-bold mb-4 text-gray-900">
-              {citiesList.find(c => c.id === city)?.name || t('hero.storage')}
+              {citiesList.find(c => c.id === city)?.name ?? t('hero.storage')}
             </h1>
             <p className="text-lg text-gray-800 mb-8">
               {t('hero.pricing')}
