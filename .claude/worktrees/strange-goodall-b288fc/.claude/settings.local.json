@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git worktree *)",
+      "Bash(git -C \"C:\\\\Users\\\\Iacop\\\\Documents\\\\Deposito studenti - site\" log --oneline -5)",
+      "Bash(git -C \"C:\\\\Users\\\\Iacop\\\\Documents\\\\Deposito studenti - site\" status -sb)",
+      "Bash(git -C \"C:\\\\Users\\\\Iacop\\\\Documents\\\\Deposito studenti - site\" remote add origin https://github.com/deposito-studenti/Deposito-Studenti---iaco.git)",
+      "Bash(git -C \"C:\\\\Users\\\\Iacop\\\\Documents\\\\Deposito studenti - site\" push -u origin master)",
+      "Bash(git -C \"C:\\\\Users\\\\Iacop\\\\Documents\\\\Deposito studenti - site\" branch -M main)",
+      "Bash(git -C \"C:\\\\Users\\\\Iacop\\\\Documents\\\\Deposito studenti - site\" push -u origin main)",
+      "Bash(git -C \"C:\\\\Users\\\\Iacop\\\\Documents\\\\Deposito studenti - site\" remote remove origin)",
+      "Bash(gh auth *)",
+      "Bash(git -C \"C:\\\\Users\\\\Iacop\\\\Documents\\\\Deposito studenti - site\" remote add origin git@github.com:deposito-studenti/Deposito-Studenti---iaco.git)"
+    ]
+  }
+}

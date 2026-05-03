@@ -1,0 +1,11 @@
+import { createServerClient } from '@supabase/ssr'
+import type { Database } from './types'
+
+// Service role client — bypasses RLS. Server-side only.
+export function createAdminClient() {
+  return createServerClient<Database>(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.SUPABASE_SERVICE_ROLE_KEY!,
+    { cookies: { getAll: () => [], setAll: () => {} } }
+  )
+}

@@ -1,0 +1,226 @@
+{
+  "version": 3,
+  "pages404": true,
+  "caseSensitive": false,
+  "basePath": "",
+  "redirects": [
+    {
+      "source": "/:path+/",
+      "destination": "/:path+",
+      "internal": true,
+      "statusCode": 308,
+      "regex": "^(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))/$"
+    }
+  ],
+  "headers": [],
+  "rewrites": {
+    "beforeFiles": [],
+    "afterFiles": [],
+    "fallback": []
+  },
+  "dynamicRoutes": [
+    {
+      "page": "/gestione/ordini/[orderId]",
+      "regex": "^/gestione/ordini/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPorderId": "nxtPorderId"
+      },
+      "namedRegex": "^/gestione/ordini/(?<nxtPorderId>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/ordini/[orderId]",
+      "regex": "^/ordini/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPorderId": "nxtPorderId"
+      },
+      "namedRegex": "^/ordini/(?<nxtPorderId>[^/]+?)(?:/)?$"
+    }
+  ],
+  "staticRoutes": [
+    {
+      "page": "/",
+      "regex": "^/(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/(?:/)?$"
+    },
+    {
+      "page": "/_not-found",
+      "regex": "^/_not\\-found(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_not\\-found(?:/)?$"
+    },
+    {
+      "page": "/admin",
+      "regex": "^/admin(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin(?:/)?$"
+    },
+    {
+      "page": "/admin/analytics",
+      "regex": "^/admin/analytics(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/analytics(?:/)?$"
+    },
+    {
+      "page": "/admin/citta",
+      "regex": "^/admin/citta(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/citta(?:/)?$"
+    },
+    {
+      "page": "/admin/manager",
+      "regex": "^/admin/manager(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/manager(?:/)?$"
+    },
+    {
+      "page": "/admin/sconti",
+      "regex": "^/admin/sconti(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/sconti(?:/)?$"
+    },
+    {
+      "page": "/auth/callback",
+      "regex": "^/auth/callback(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/auth/callback(?:/)?$"
+    },
+    {
+      "page": "/chi-siamo",
+      "regex": "^/chi\\-siamo(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/chi\\-siamo(?:/)?$"
+    },
+    {
+      "page": "/come-funziona",
+      "regex": "^/come\\-funziona(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/come\\-funziona(?:/)?$"
+    },
+    {
+      "page": "/dashboard",
+      "regex": "^/dashboard(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard(?:/)?$"
+    },
+    {
+      "page": "/gestione",
+      "regex": "^/gestione(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/gestione(?:/)?$"
+    },
+    {
+      "page": "/gestione/admin/pagamenti",
+      "regex": "^/gestione/admin/pagamenti(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/gestione/admin/pagamenti(?:/)?$"
+    },
+    {
+      "page": "/gestione/consegne",
+      "regex": "^/gestione/consegne(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/gestione/consegne(?:/)?$"
+    },
+    {
+      "page": "/gestione/ordini",
+      "regex": "^/gestione/ordini(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/gestione/ordini(?:/)?$"
+    },
+    {
+      "page": "/gestione/riepilogo",
+      "regex": "^/gestione/riepilogo(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/gestione/riepilogo(?:/)?$"
+    },
+    {
+      "page": "/gestione/ritiri",
+      "regex": "^/gestione/ritiri(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/gestione/ritiri(?:/)?$"
+    },
+    {
+      "page": "/gestione/scanner",
+      "regex": "^/gestione/scanner(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/gestione/scanner(?:/)?$"
+    },
+    {
+      "page": "/icon.png",
+      "regex": "^/icon\\.png(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/icon\\.png(?:/)?$"
+    },
+    {
+      "page": "/login",
+      "regex": "^/login(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/login(?:/)?$"
+    },
+    {
+      "page": "/ordini",
+      "regex": "^/ordini(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/ordini(?:/)?$"
+    },
+    {
+      "page": "/prenota",
+      "regex": "^/prenota(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/prenota(?:/)?$"
+    },
+    {
+      "page": "/prezzi",
+      "regex": "^/prezzi(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/prezzi(?:/)?$"
+    },
+    {
+      "page": "/privacy",
+      "regex": "^/privacy(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/privacy(?:/)?$"
+    },
+    {
+      "page": "/profilo",
+      "regex": "^/profilo(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/profilo(?:/)?$"
+    },
+    {
+      "page": "/recupera-password",
+      "regex": "^/recupera\\-password(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/recupera\\-password(?:/)?$"
+    },
+    {
+      "page": "/registrati",
+      "regex": "^/registrati(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/registrati(?:/)?$"
+    },
+    {
+      "page": "/termini",
+      "regex": "^/termini(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/termini(?:/)?$"
+    }
+  ],
+  "dataRoutes": [],
+  "rsc": {
+    "header": "rsc",
+    "varyHeader": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+    "prefetchHeader": "next-router-prefetch",
+    "didPostponeHeader": "x-nextjs-postponed",
+    "contentTypeHeader": "text/x-component",
+    "suffix": ".rsc",
+    "prefetchSuffix": ".prefetch.rsc",
+    "prefetchSegmentHeader": "next-router-segment-prefetch",
+    "prefetchSegmentSuffix": ".segment.rsc",
+    "prefetchSegmentDirSuffix": ".segments"
+  },
+  "rewriteHeaders": {
+    "pathHeader": "x-nextjs-rewritten-path",
+    "queryHeader": "x-nextjs-rewritten-query"
+  }
+}

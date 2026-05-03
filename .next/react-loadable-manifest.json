@@ -1,0 +1,61 @@
+{
+  "app\\(manager)\\gestione\\scanner\\page.tsx -> html5-qrcode": {
+    "id": 41514,
+    "files": [
+      "static/chunks/7cb1fa1f.9c1d16e5e8123936.js",
+      "static/chunks/1514.0e117ab6af122b60.js"
+    ]
+  },
+  "components\\admin\\analytics\\AnalyticsCharts.tsx -> ./BoxDistribution": {
+    "id": 68610,
+    "files": [
+      "static/chunks/4909-472194aeb0cec234.js",
+      "static/chunks/5376-04a3d57f5f04927f.js",
+      "static/chunks/9840-8a382004a796f3ef.js",
+      "static/chunks/4851.824c74478754adeb.js",
+      "static/chunks/3288.3990b1ae8b815bc5.js",
+      "static/chunks/8610.5e8d55951286c291.js"
+    ]
+  },
+  "components\\admin\\analytics\\AnalyticsCharts.tsx -> ./ForecastCard": {
+    "id": 78943,
+    "files": [
+      "static/chunks/4909-472194aeb0cec234.js",
+      "static/chunks/8943.e91e2a58f11eb6df.js"
+    ]
+  },
+  "components\\admin\\analytics\\AnalyticsCharts.tsx -> ./OrdersByStatus": {
+    "id": 32623,
+    "files": [
+      "static/chunks/4909-472194aeb0cec234.js",
+      "static/chunks/5376-04a3d57f5f04927f.js",
+      "static/chunks/9840-8a382004a796f3ef.js",
+      "static/chunks/4851.824c74478754adeb.js",
+      "static/chunks/5765.44f2f53e49ac77fa.js",
+      "static/chunks/5004.0e3c61749c1ae7f5.js"
+    ]
+  },
+  "components\\admin\\analytics\\AnalyticsCharts.tsx -> ./RevenueByCity": {
+    "id": 96609,
+    "files": [
+      "static/chunks/4909-472194aeb0cec234.js",
+      "static/chunks/5376-04a3d57f5f04927f.js",
+      "static/chunks/9840-8a382004a796f3ef.js",
+      "static/chunks/4851.824c74478754adeb.js",
+      "static/chunks/3288.3990b1ae8b815bc5.js",
+      "static/chunks/6609.f6e51f1ba349dc09.js"
+    ]
+  },
+  "node_modules\\next\\dist\\client\\index.js -> ../pages/_app": {
+    "id": 45139,
+    "files": [
+      "static/chunks/5139.e4ff9cc3669129ed.js"
+    ]
+  },
+  "node_modules\\next\\dist\\client\\index.js -> ../pages/_error": {
+    "id": 31646,
+    "files": [
+      "static/chunks/1646.a93085a0445ba909.js"
+    ]
+  }
+}
